@@ -60,15 +60,16 @@
             <a href="/?route=%2Fitems">Items</a>
             <a href="/?route=%2Fevents">Events</a>
             <a href="/?route=%2Fpromo-codes">Promo Codes</a>
+            <a href="/?route=%2Ftips-and-tricks">Tips and Tricks</a>
             <a href="/?route=%2Fprivacy">Privacy Policy</a>
         </nav>
     </main>
     <script>
         (function () {
-            const pages = new Set(['weapons', 'vehicles', 'gun-crates', 'missions', 'npcs', 'locations', 'atms', 'valuables', 'store', 'items', 'events', 'promo-codes', 'privacy']);
+            const pages = new Set(['weapons', 'vehicles', 'gun-crates', 'missions', 'npcs', 'locations', 'atms', 'valuables', 'store', 'items', 'events', 'promo-codes', 'tips-and-tricks', 'privacy']);
             const page = window.location.pathname.replace(/^\/+|\/+$/g, '');
-            if (pages.has(page) && !window.location.hash) {
-                window.location.replace(`/?route=${encodeURIComponent('/' + page)}`);
+            if (pages.has(page)) {
+                window.location.replace(`/?route=${encodeURIComponent('/' + page)}${window.location.hash || ''}`);
                 return;
             }
             document.body.style.visibility = 'visible';
