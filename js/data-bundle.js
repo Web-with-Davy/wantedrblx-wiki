@@ -149,7 +149,7 @@ window.GUN_CRATE_ARX_160 = [
     id: "arx-160-crate",
     name: "ARX-160 Crate",
     gun: "ARX-160",
-    cooldown: null,
+    cooldown: "2 Hours",
     location: "Bayview - Back of the Laundromat next to Ofy's Value Pawn"
   },
 
@@ -287,7 +287,7 @@ window.GUN_CRATE_SKORPION = [
     id: "skorpion-crate",
     name: "Skorpion Crate",
     gun: "Skorpion",
-    cooldown: null,
+    cooldown: "1 Hour",
     location: "Bayview - Behind Ofy's Value Pawn, inside the middle storage room"
   },
 
