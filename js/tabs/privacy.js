@@ -21,14 +21,14 @@ function renderPrivacy() {
 
             <section class="policy-section">
                 <h2>Advertising</h2>
-                <p>Advertising is currently disabled while we configure the required consent controls. If advertising is enabled, Google AdSense and its advertising partners may use cookies or similar technologies to serve, measure, and limit advertising, subject to your choices and applicable law.</p>
+                <p>Wanted Wiki displays Google AdSense advertisements on eligible game-reference pages. Google and its advertising partners may use cookies or similar technologies to serve, measure, and limit advertising, subject to your choices and applicable law.</p>
                 <p>Google may use information about your visits to this and other websites to provide advertising. You can learn more about Google's advertising practices and manage available settings at <a href="https://adssettings.google.com/" target="_blank" rel="noopener">Google Ad Settings</a>.</p>
-                <p>If advertising is enabled, ads will be labeled and kept separate from the site's editorial content. We do not control the content of individual advertisements.</p>
+                <p>Ads are labeled and kept separate from the site's editorial content. We do not control the content of individual advertisements.</p>
             </section>
 
             <section class="policy-section">
                 <h2>Cookies and consent</h2>
-                <p>No advertising or consent-management scripts are currently loaded by the site. Before advertising is enabled, we will configure a Google-certified consent management platform for visitors in the EEA, UK, and Switzerland and update this policy to describe the active controls.</p>
+                <p>Google AdSense is loaded only on eligible game-reference pages; this privacy page does not request an advertisement. Advertising and consent controls may vary by visitor location and applicable requirements. Use Google's Ad Settings to manage available advertising preferences.</p>
                 <p>Disabling cookies or using an ad blocker may affect advertising, but it does not prevent you from using the wiki.</p>
             </section>
 

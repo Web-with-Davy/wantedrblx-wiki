@@ -507,7 +507,21 @@ function renderHome() {
     `;
 }
 
-function initAdSense() {
+function initAdSense(page) {
+    const adEligiblePages = new Set([
+        'home', 'valuables', 'atms', 'weapons', 'vehicles', 'gun-crates',
+        'missions', 'npcs', 'locations', 'store', 'items', 'events',
+        'promo-codes', 'tips-and-tricks'
+    ]);
+    const content = document.getElementById('page-container');
+    const hasRenderedContent = Boolean(content && content.textContent.trim())
+        && !content.querySelector('.loading, .page-render-error, .ip-not-found');
+    const shouldShowAds = adEligiblePages.has(page) && hasRenderedContent;
+    document.querySelectorAll('.wiki-ad').forEach(adBox => {
+        adBox.hidden = !shouldShowAds;
+    });
+    if (!shouldShowAds) return;
+
     const config = window.ADSENSE_CONFIG || {};
     const ads = [...document.querySelectorAll('.wiki-ad ins.adsbygoogle')];
     if (!ads.length || !config.publisherId || !config.slotId) return;

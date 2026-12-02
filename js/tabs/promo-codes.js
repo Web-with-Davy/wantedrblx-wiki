@@ -35,11 +35,32 @@ function renderPromoCodes(filter = promoCodeFilter) {
     { label: 'Active',   value: 'active',   onClick: "filterPromoCodes('active')"   },
     { label: 'Inactive', value: 'inactive', onClick: "filterPromoCodes('inactive')" }
   ], filter);
+  const activeCount = PROMO_CODES_DATA.filter(item => item.active).length;
 
   return `
-    <h2>PROMO CODES</h2>
+    <article class="promo-codes-page">
+      <header class="promo-codes-intro">
+        <h1>Wanted Promo Codes</h1>
+        <p>Browse the codes currently marked active by the Wanted Wiki, check each listed reward, and copy a code before entering it in the game.</p>
+        <p><strong>${activeCount} codes are currently marked active.</strong> Code availability is controlled by the game and can change without notice.</p>
+      </header>
     ${filterButtons}
     <div class="val-grid">${cards}</div>
+      <section class="promo-codes-guide">
+        <h2>How to Redeem a Code</h2>
+        <ol>
+          <li>Open Wanted in Roblox and find the game's code-redemption control.</li>
+          <li>Copy an active code from this list, then enter it in the redemption field.</li>
+          <li>Submit the code and check the in-game confirmation and reward.</li>
+        </ol>
+        <p>The game's interface can change, so use the current in-game menu if the redemption control has moved.</p>
+      </section>
+      <section class="promo-codes-guide">
+        <h2>If a Code Is Rejected</h2>
+        <p>Check that the copied text has no extra spaces, confirm that the code is still listed as active, and review the game's response. A code may already have been redeemed on your account, may have expired since our last update, or may have a game-specific eligibility requirement.</p>
+        <p>The active and inactive filters reflect the entries maintained in this wiki; they are not a guarantee that a code will be accepted by the game. Listed rewards are the rewards recorded for each code.</p>
+      </section>
+    </article>
   `;
 }
 

@@ -74,6 +74,7 @@ window.getCurrentPage = getCurrentPage;
 
 function loadPage(page, saveToHistory = true, sectionId = null) {
     if (!container) return;
+    if (typeof initAdSense === 'function') initAdSense(null);
 
     const currentPath = window.location.pathname.replace(/^\/+|\/+$/g, '');
     const currentHash = window.location.hash.replace(/^#/, '');
@@ -127,7 +128,7 @@ function loadPage(page, saveToHistory = true, sectionId = null) {
             }
         } catch (e) {
             console.error("Error rendering page:", page, e);
-            content = `<h2>ERROR</h2><p>Failed to load ${page}. Check console for details.</p>`;
+            content = `<section class="page-render-error"><h2>ERROR</h2><p>Failed to load ${page}. Check console for details.</p></section>`;
         }
 
         container.innerHTML = content;
@@ -159,7 +160,7 @@ function loadPage(page, saveToHistory = true, sectionId = null) {
             if (typeof initCountdownTimer === "function") initCountdownTimer();
             if (typeof initVaultGuesser === "function") initVaultGuesser();
         }
-        if (typeof initAdSense === "function") initAdSense();
+        if (typeof initAdSense === "function") initAdSense(page);
 
         const cards = container.querySelectorAll('.val-card');
 
@@ -305,8 +306,6 @@ function initApp() {
     };
 
     initGlobalSounds();
-    if (typeof initAdSense === 'function') initAdSense();
-
     if (bgm && volumeSlider) {
         const savedVol = localStorage.getItem("bgmVolume") || 0.05;
         volumeSlider.value = savedVol;

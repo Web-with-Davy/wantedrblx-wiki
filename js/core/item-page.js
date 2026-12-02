@@ -1302,6 +1302,7 @@ function loadItemPage(category, id, returnTab) {
 window.loadItemPage = loadItemPage;
 
 function _renderItemPage(category, id, back) {
+  if (typeof initAdSense === 'function') initAdSense(null);
   const container = document.getElementById('page-container');
   if (!container) return;
 
