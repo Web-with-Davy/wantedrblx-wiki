@@ -141,10 +141,26 @@ window.VAULTS_DATA = [
     ],
     'promo-codes': [
       {
-        title: 'Checking and redeeming codes',
+        title: 'Redeem a Wanted code',
+        steps: [
+          'Complete the Wanted tutorial first; current code walkthroughs report that the code menu unlocks after the tutorial.',
+          'Open Menu in the top-right of the game, choose Shop, then open Codes.',
+          'Enter the code in the code field and select Redeem. Check the in-game response to confirm whether the reward was granted.'
+        ],
         paragraphs: [
-          'The active list reflects the codes currently marked active in the wiki data. Copy a code exactly, enter it in the game’s redemption control, and check the in-game response; the game controls whether a code is accepted on your account.',
-          'Codes can expire, be account-limited, or already have been redeemed. The wiki records the listed reward and status but cannot guarantee a code will still work when you try it.'
+          'This menu path was cross-checked against current Wanted code walkthroughs on December 4, 2026. Roblox or DevvGames may change the game interface; if the labels move, follow the current in-game menu.'
+        ],
+        links: [
+          { label: 'Wanted on Roblox', href: 'https://www.roblox.com/games/14438406081/Wanted' },
+          { label: 'Beebom redemption walkthrough', href: 'https://beebom.com/roblox-wanted-codes/' },
+          { label: 'Try Hard Guides redemption walkthrough', href: 'https://tryhardguides.com/wanted-codes/' }
+        ]
+      },
+      {
+        title: 'Why a code may be rejected',
+        paragraphs: [
+          'Check the spelling and capitalization, remove any accidental spaces, and confirm the code is in the Active list. It may have expired since the wiki last checked it, already been redeemed on your account, or have an eligibility condition set by the game.',
+          'Active is the status recorded by this wiki, not a guarantee of acceptance. The game’s response is authoritative for your account; rewards shown here are the rewards recorded by contributors.'
         ]
       }
     ],
@@ -172,7 +188,9 @@ window.VAULTS_DATA = [
     return `<div class="wiki-reference-guides" aria-label="${escapeHtml(category.replace(/-/g, ' '))} guide">${sections.map((section, index) => `
       <section class="tips-guide-section" aria-labelledby="wiki-guide-${escapeHtml(category)}-${index}">
         <h3 id="wiki-guide-${escapeHtml(category)}-${index}">${escapeHtml(section.title)}</h3>
+        ${section.steps?.length ? `<ol>${section.steps.map(step => `<li>${escapeHtml(step)}</li>`).join('')}</ol>` : ''}
         ${section.paragraphs.map(paragraph => `<p>${escapeHtml(paragraph)}</p>`).join('')}
+        ${section.links?.length ? `<p class="wiki-guide-sources"><strong>Procedure checked against:</strong> ${section.links.map(link => `<a href="${escapeHtml(link.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(link.label)}</a>`).join(' · ')}</p>` : ''}
       </section>`).join('')}
     </div>`;
   }

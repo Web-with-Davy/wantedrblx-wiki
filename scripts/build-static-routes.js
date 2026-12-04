@@ -179,8 +179,10 @@ function makeCategoryGuides(route) {
   if (!sections.length) return '';
   const renderedSections = sections.map((section, index) => {
     const sectionId = `route-guide-${route.path}-${index}`;
+    const steps = section.steps?.length ? `<ol>${section.steps.map(step => `<li>${escapeHtml(step)}</li>`).join('')}</ol>` : '';
     const paragraphs = section.paragraphs.map(paragraph => `<p>${escapeHtml(paragraph)}</p>`).join('');
-    return `<section class="tips-guide-section" aria-labelledby="${sectionId}"><h2 id="${sectionId}">${escapeHtml(section.title)}</h2>${paragraphs}</section>`;
+    const links = section.links?.length ? `<p class="wiki-guide-sources"><strong>Procedure checked against:</strong> ${section.links.map(link => `<a href="${escapeHtml(link.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(link.label)}</a>`).join(' · ')}</p>` : '';
+    return `<section class="tips-guide-section" aria-labelledby="${sectionId}"><h2 id="${sectionId}">${escapeHtml(section.title)}</h2>${steps}${paragraphs}${links}</section>`;
   }).join('');
   return `<div class="wiki-reference-guides">${renderedSections}</div>`;
 }
