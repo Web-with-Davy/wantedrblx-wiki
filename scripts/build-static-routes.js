@@ -223,6 +223,8 @@ function buildRoute(template, route, itemData, bundleData = {}) {
   const catalogDirectory = makeCatalogDirectory(route, itemData, bundleData);
   const staticContent = route.path === 'creator-program'
     ? `<article class="creator-program-page"><header class="creator-program-header"><h1>${escapeHtml(title.split(' - ')[0])}</h1><p>${escapeHtml(route.intro)}</p></header>${routeSections}<footer class="creator-program-action"><p>Already verified by the official Wanted community?</p><a class="creator-program-discord" href="https://discord.gg/3NqFCz5sRx" target="_blank" rel="noopener">Open Wanted Wiki Discord</a></footer></article>`
+    : route.path === 'promo-codes'
+      ? `<section class="route-intro">${catalogDirectory}${categoryGuide}</section>`
     : `<section class="route-intro">\n          <p>WANTED WIKI REFERENCE</p>\n          <h1>${escapeHtml(title.split(' - ')[0])}</h1>\n          <p>${escapeHtml(route.intro)}</p>${catalogDirectory}${routeSections}${categoryGuide}\n          <nav aria-label="Related wiki guides">\n            ${relatedLinks}\n          </nav>\n        </section>`;
   html = html.replace(/<div id="static-hero-shell"[\s\S]*?<\/div>\s*<\/div>\s*<\/div>/, staticContent);
 

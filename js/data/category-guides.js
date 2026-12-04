@@ -115,11 +115,6 @@
         ],
         paragraphs: [
           'This menu path was cross-checked against current Wanted code walkthroughs on December 4, 2026. Roblox or DevvGames may change the game interface; if the labels move, follow the current in-game menu.'
-        ],
-        links: [
-          { label: 'Wanted on Roblox', href: 'https://www.roblox.com/games/14438406081/Wanted' },
-          { label: 'Beebom redemption walkthrough', href: 'https://beebom.com/roblox-wanted-codes/' },
-          { label: 'Try Hard Guides redemption walkthrough', href: 'https://tryhardguides.com/wanted-codes/' }
         ]
       },
       {

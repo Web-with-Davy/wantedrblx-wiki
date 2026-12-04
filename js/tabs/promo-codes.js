@@ -35,15 +35,8 @@ function renderPromoCodes(filter = promoCodeFilter) {
     { label: 'Active',   value: 'active',   onClick: "filterPromoCodes('active')"   },
     { label: 'Inactive', value: 'inactive', onClick: "filterPromoCodes('inactive')" }
   ], filter);
-  const activeCount = PROMO_CODES_DATA.filter(item => item.active).length;
-
   return `
     <article class="promo-codes-page">
-      <header class="promo-codes-intro">
-        <h1>Wanted Promo Codes</h1>
-        <p>Browse the codes currently marked active by the Wanted Wiki, check each listed reward, and copy a code before entering it in the game.</p>
-        <p><strong>${activeCount} codes are currently marked active.</strong> Code availability is controlled by the game and can change without notice.</p>
-      </header>
     ${filterButtons}
     <div class="val-grid">${cards}</div>
       ${window.renderCategoryGuide?.('promo-codes') || ''}
