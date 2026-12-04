@@ -1,0 +1,170 @@
+#!/usr/bin/env node
+
+const fs = require('fs');
+const path = require('path');
+
+const root = path.resolve(__dirname, '..');
+const templatePath = path.join(root, 'index.html');
+const itemDataPath = path.join(root, 'items-data.json');
+const site = 'https://wantedrblx.com';
+
+const routes = [
+  {
+    path: 'weapons', title: 'Weapons - Wanted Wiki',
+    description: 'Compare Roblox Wanted weapons by damage, ammunition, fire rate, price, attachments and other recorded stats.',
+    intro: 'A reference for comparing weapons before spending cash. Check damage by body region, ammunition, reload time, attachments and listed prices; values reflect the latest data maintained by the wiki community.',
+    dataKey: 'weapons', related: ['vehicles', 'gun-crates', 'missions']
+  },
+  {
+    path: 'vehicles', title: 'Vehicles - Wanted Wiki',
+    description: 'Compare Roblox Wanted vehicles using their listed prices, performance data, locations and other recorded details.',
+    intro: 'Use the vehicle catalog to compare contract prices and recorded performance before choosing what to unlock. Vehicle availability and stats can change with game updates, so the wiki tracks the values currently documented by contributors.',
+    dataKey: 'vehicles', related: ['weapons', 'locations', 'missions']
+  },
+  {
+    path: 'missions', title: 'Missions - Wanted Wiki',
+    description: 'Browse Roblox Wanted missions, difficulty, objectives, teams and rewards in one reference.',
+    intro: 'Mission records bring together the objective, difficulty, team requirements and rewards where those details are known. Compare missions before starting, and use the listed difficulty as a guide rather than a guarantee of how a run will feel.',
+    dataKey: 'missions', related: ['weapons', 'vehicles', 'promo-codes']
+  },
+  {
+    path: 'locations', title: 'Locations - Wanted Wiki',
+    description: 'Explore the Roblox Wanted map and find documented locations, landmarks and activity points.',
+    intro: 'The location guide helps players orient themselves around the Wanted map and find documented landmarks and activity points. Open the interactive map for spatial browsing, and use the location records to identify what each point is used for.',
+    related: ['atms', 'npcs', 'gun-crates']
+  },
+  {
+    path: 'npcs', title: 'NPCs - Wanted Wiki',
+    description: 'Find Roblox Wanted NPC roles, dialogue, services and documented locations.',
+    intro: 'NPC entries explain who a character is, what service or interaction they provide, and where the wiki has documented finding them. This is useful when planning a sale, purchase or mission without searching the whole map.',
+    dataKey: 'npcs', related: ['locations', 'items', 'missions']
+  },
+  {
+    path: 'atms', title: 'ATMs & Vaults - Wanted Wiki',
+    description: 'Reference Roblox Wanted ATM and vault locations, types, cash limits and recorded details.',
+    intro: 'This guide brings ATM and vault records together, including documented locations, types and cash limits. Use it to plan a route and distinguish ordinary cash points from vault activities; reported details are maintained as the game changes.',
+    dataKey: 'atms', related: ['locations', 'valuables', 'missions']
+  },
+  {
+    path: 'valuables', title: 'Valuables - Wanted Wiki',
+    description: 'Compare Roblox Wanted valuables by rarity, weight, sell price and documented source.',
+    intro: 'Valuables are easier to compare when their weight and sell price are considered together. Browse the recorded rarity, value and source details to decide what is worth carrying and where it can be sold.',
+    dataKey: 'valuables', related: ['npcs', 'locations', 'missions']
+  },
+  {
+    path: 'gun-crates', title: 'Gun Crates - Wanted Wiki',
+    description: 'Browse Roblox Wanted gun crates, contents, cooldowns, prices and known spawn locations.',
+    intro: 'Gun crate records show which weapon is associated with each crate and include its known price, cooldown and location when those details have been verified. Compare the crate reward with direct weapon prices before making a detour.',
+    dataKey: 'gun-crates', related: ['weapons', 'locations', 'vehicles']
+  },
+  {
+    path: 'store', title: 'Store - Wanted Wiki',
+    description: 'Review Roblox Wanted store items, bundle contents and listed prices before purchasing.',
+    intro: 'The store reference documents listed bundles and their contents so players can compare what an offer includes before purchasing. Prices and availability are controlled by the game and may change; verify the current offer in-game.',
+    related: ['items', 'vehicles', 'weapons']
+  },
+  {
+    path: 'items', title: 'Items - Wanted Wiki',
+    description: 'Browse Roblox Wanted items with recorded uses, descriptions, prices and related game data.',
+    intro: 'Use the item catalog to look up tools and equipment by their documented purpose, price and related stats. Item details are collected from the game and updated by wiki contributors as new information is verified.',
+    dataKey: 'items', related: ['store', 'npcs', 'missions']
+  },
+  {
+    path: 'promo-codes', title: 'Promo Codes - Wanted Wiki',
+    description: 'Check Roblox Wanted promo code status, recorded rewards and update notes.',
+    intro: 'Promo codes can expire or change without notice. The code list records the latest status checked by the wiki; a code marked active may still be subject to in-game limits, and expired codes are kept separate from currently usable rewards.',
+    related: ['events', 'tips-and-tricks', 'missions']
+  },
+  {
+    path: 'tips-and-tricks', title: 'Tips and Tricks - Wanted Wiki',
+    description: 'Practical Roblox Wanted guides for earning cash, choosing starter vehicles, missions and loot.',
+    intro: 'These guides turn the wiki data into practical decisions: how to compare starter vehicles, plan mission progression, judge crate detours and think about loot weight versus selling value. Game strategies can change, so check the linked item and mission records alongside each tip.',
+    related: ['missions', 'vehicles', 'valuables']
+  },
+  {
+    path: 'events', title: 'Events - Wanted Wiki',
+    description: 'Review Roblox Wanted event history, dates, rewards and participation details.',
+    intro: 'Event records collect the dates, rewards and participation details that have been documented for Wanted. Past events can explain limited items and returning activities; current availability should always be confirmed in-game.',
+    dataKey: 'events', related: ['items', 'promo-codes', 'missions']
+  },
+  {
+    path: 'privacy', title: 'Privacy Policy - Wanted Wiki',
+    description: 'Read the Wanted Wiki privacy policy covering advertising, cookies, local storage and third-party services.',
+    intro: 'Read how Wanted Wiki handles advertising, cookies, browser storage and third-party services.',
+    related: ['']
+  }
+];
+
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, character => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  })[character]);
+}
+
+function replaceMeta(html, selector, value) {
+  const escaped = escapeHtml(value);
+  return html.replace(selector, (_match, prefix, suffix) => `${prefix}${escaped}${suffix}`);
+}
+
+function makeCatalogSample(route, itemData) {
+  const entries = Object.entries(itemData[route.dataKey] || {})
+    .map(([id, item]) => ({ id, ...item }))
+    .sort((left, right) => left.n.localeCompare(right.n));
+  if (!entries.length) return '';
+
+  const samples = entries.slice(0, 6).map(item => {
+    const description = String(item.d || '').trim();
+    const stats = Object.entries(item.s || {})
+      .filter(([, value]) => ['string', 'number'].includes(typeof value) && String(value).trim())
+      .slice(0, 2)
+      .map(([label, value]) => `${label}: ${value}`)
+      .join(' · ');
+    const detail = [description, stats].filter(Boolean).join(' ');
+    return `      <li><a href="/item/${encodeURIComponent(route.dataKey)}/${encodeURIComponent(item.id)}/">${escapeHtml(item.n)}</a>${detail ? `: ${escapeHtml(detail)}` : ''}</li>`;
+  }).join('\n');
+
+  return `\n        <section aria-labelledby="route-sample-title">\n          <h2 id="route-sample-title">Catalog sample (${entries.length} documented entries)</h2>\n          <ul>\n${samples}\n          </ul>\n        </section>`;
+}
+
+function buildRoute(template, route, itemData) {
+  const routeUrl = `/${route.path}`;
+  const title = route.title;
+  const description = route.description;
+  let html = template
+    .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(title)}</title>`)
+    .replace(/(<link rel="canonical" href=")[^"]*(">)/, `$1${site}${routeUrl}$2`);
+
+  html = replaceMeta(html, /(<meta name="description"\s+content=")[^"]*(">)/, description);
+  html = replaceMeta(html, /(<meta property="og:title"\s+content=")[^"]*(">)/, title);
+  html = replaceMeta(html, /(<meta name="twitter:title"\s+content=")[^"]*(">)/, title);
+  html = replaceMeta(html, /(<meta property="og:description"\s+content=")[^"]*(">)/, description);
+  html = replaceMeta(html, /(<meta name="twitter:description"\s+content=")[^"]*(">)/, description);
+  html = html.replace(/(<meta property="og:url"\s+content=")[^"]*(">)/, `$1${site}${routeUrl}$2`);
+
+  const relatedLinks = route.related.map(id => {
+    const related = routes.find(candidate => candidate.path === id);
+    return `<a href="/${id || ''}">${escapeHtml(related ? related.title.split(' - ')[0] : 'Home')}</a>`;
+  }).join('\n            ');
+  const staticContent = `<section class="route-intro">\n          <p>WANTED WIKI REFERENCE</p>\n          <h1>${escapeHtml(title.split(' - ')[0])}</h1>\n          <p>${escapeHtml(route.intro)}</p>${makeCatalogSample(route, itemData)}\n          <nav aria-label="Related wiki guides">\n            ${relatedLinks}\n          </nav>\n        </section>`;
+  html = html.replace(/<div id="static-hero-shell"[\s\S]*?<\/div>\s*<\/div>\s*<\/div>/, staticContent);
+
+  html = html
+    .replace(/(href|src)="(css|js|sounds)\//g, '$1="/$2/')
+    .replace(/href="site\.webmanifest"/g, 'href="/site.webmanifest"');
+  return html;
+}
+
+function run() {
+  const template = fs.readFileSync(templatePath, 'utf8');
+  const itemData = JSON.parse(fs.readFileSync(itemDataPath, 'utf8'));
+  for (const route of routes) {
+    const outputDir = path.join(root, route.path);
+    fs.mkdirSync(outputDir, { recursive: true });
+    fs.writeFileSync(path.join(outputDir, 'index.html'), buildRoute(template, route, itemData), 'utf8');
+  }
+  console.log(`Generated ${routes.length} static routes.`);
+}
+
+if (require.main === module) run();
+
+module.exports = { buildRoute, routes };

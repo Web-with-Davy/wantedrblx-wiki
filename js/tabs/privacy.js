@@ -4,7 +4,7 @@ function renderPrivacy() {
             <header class="policy-header">
                 <p class="policy-eyebrow">SITE POLICY</p>
                 <h1>Privacy Policy</h1>
-                <p class="policy-updated">Last updated: November 15, 2026</p>
+                <p class="policy-updated">Last updated: December 4, 2026</p>
             </header>
 
             <section class="policy-section">
@@ -21,14 +21,14 @@ function renderPrivacy() {
 
             <section class="policy-section">
                 <h2>Advertising</h2>
-                <p>Wanted Wiki displays Google AdSense advertisements on eligible game-reference pages. Google and its advertising partners may use cookies or similar technologies to serve, measure, and limit advertising, subject to your choices and applicable law.</p>
-                <p>Google may use information about your visits to this and other websites to provide advertising. You can learn more about Google's advertising practices and manage available settings at <a href="https://adssettings.google.com/" target="_blank" rel="noopener">Google Ad Settings</a>.</p>
+                <p>Wanted Wiki displays Google AdSense advertisements on eligible game-reference pages. Google and its advertising partners may process information such as your IP address, browser or device information, page URL, and ad interactions to serve, measure, limit, and protect advertising. They may use cookies, web beacons, or similar technologies. Third parties may place or read cookies in your browser or use web beacons or IP addresses as a result of ad serving.</p>
+                <p>Read <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">how Google uses data when you use partner sites or apps</a>. You can manage available advertising personalisation settings at <a href="https://adssettings.google.com/" target="_blank" rel="noopener">Google Ad Settings</a>.</p>
                 <p>Ads are labeled and kept separate from the site's editorial content. We do not control the content of individual advertisements.</p>
             </section>
 
             <section class="policy-section">
                 <h2>Cookies and consent</h2>
-                <p>Google AdSense is loaded only on eligible game-reference pages; this privacy page does not request an advertisement. Advertising and consent controls may vary by visitor location and applicable requirements. Use Google's Ad Settings to manage available advertising preferences.</p>
+                <p>Google AdSense is loaded only on eligible game-reference pages; this privacy page does not request an advertisement. Available advertising personalisation and consent options depend on Google's controls and your location. Ad Settings can change personalisation preferences but may not disable all advertising.</p>
                 <p>Disabling cookies or using an ad blocker may affect advertising, but it does not prevent you from using the wiki.</p>
             </section>
 

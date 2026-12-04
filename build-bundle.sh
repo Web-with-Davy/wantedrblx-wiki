@@ -58,3 +58,10 @@ if [ -f "$WIKI_DIR/scripts/update-version.js" ]; then
     echo "Updating site version and cache-busting asset tags..."
     node "$WIKI_DIR/scripts/update-version.js"
 fi
+
+# Emit real directory-index pages because GitHub Pages does not process _redirects.
+if [ -f "$WIKI_DIR/scripts/build-static-routes.js" ]; then
+    echo ""
+    echo "Generating static category routes..."
+    node "$WIKI_DIR/scripts/build-static-routes.js"
+fi

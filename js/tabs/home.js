@@ -419,14 +419,6 @@ function renderHome() {
     </div>
 </div>
 
-<div class="sidebar-block wiki-ad" aria-label="Advertisement">
-    <span class="ad-label">ADVERTISEMENT</span>
-    <ins class="adsbygoogle"
-        style="display:block"
-        data-ad-format="auto"
-        data-full-width-responsive="true"></ins>
-</div>
-
 <div class="sidebar-block">
     <h2 class="sidebar-title">SUPPORT THE WIKI</h2>
     <div class="discord-widget-box bmac-widget-box">
@@ -509,12 +501,12 @@ function renderHome() {
 
 function initAdSense(page) {
     const adEligiblePages = new Set([
-        'home', 'valuables', 'atms', 'weapons', 'vehicles', 'gun-crates',
-        'missions', 'npcs', 'locations', 'store', 'items', 'events',
-        'promo-codes', 'tips-and-tricks'
+        'valuables', 'weapons', 'vehicles', 'gun-crates',
+        'missions', 'npcs', 'tips-and-tricks'
     ]);
     const content = document.getElementById('page-container');
-    const hasRenderedContent = Boolean(content && content.textContent.trim())
+    const publisherText = content?.textContent.replace(/\s+/g, ' ').trim() || '';
+    const hasRenderedContent = publisherText.length >= 800
         && !content.querySelector('.loading, .page-render-error, .ip-not-found');
     const shouldShowAds = adEligiblePages.has(page) && hasRenderedContent;
     document.querySelectorAll('.wiki-ad').forEach(adBox => {
