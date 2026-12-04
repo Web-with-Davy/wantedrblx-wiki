@@ -75,6 +75,7 @@ function renderMissions(order = "hard") {
     ${sortButtons}
     <div class="page-jump-nav">${jumpLinks}</div>
     ${sections}
+    ${window.renderCategoryGuide?.('missions') || ''}
   `;
 }
 

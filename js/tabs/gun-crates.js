@@ -31,6 +31,7 @@ function renderGunCrates(sort = "a-z") {
     <h2>GUN CRATES</h2>
     ${sortButtons}
     <div class="val-grid">${cards}</div>
+    ${window.renderCategoryGuide?.('gun-crates') || ''}
   `;
 }
 

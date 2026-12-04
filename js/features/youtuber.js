@@ -4,7 +4,7 @@ const YOUTUBER_TEST_MODE = false;
 (function () {
     'use strict';
 
-    if (!YOUTUBER_ENABLED) return;
+    if (!YOUTUBER_ENABLED || window.location.protocol === 'file:') return;
 
     const CHANNEL_HANDLES = ['Borgaboo', 'CeeJay_', 'ZDMD'];
     const LIVE_TITLE_MATCH = 'wanted';

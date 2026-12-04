@@ -286,6 +286,7 @@ function renderLocations(sort = locationsSort) {
     </div>
   </div>
 </div>
+${window.renderCategoryGuide?.('locations') || ''}
 `;
 }
 

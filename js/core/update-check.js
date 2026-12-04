@@ -1,4 +1,6 @@
 (() => {
+    if (window.location.protocol === 'file:') return;
+
     const VERSION_KEY = 'wanted-wiki-deployment-version';
     const RELOAD_PARAM = '__wanted_version';
     const SESSION_RELOAD_KEY = '__wanted_reloaded_for';

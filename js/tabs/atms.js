@@ -84,6 +84,7 @@ function renderATMs(sort = "high") {
       <span class="val-section-count">${sortedVaults.length} items</span>
     </div>
     <div class="val-grid">${vaultCards}</div>
+    ${window.renderCategoryGuide?.('atms') || ''}
   `;
 }
 

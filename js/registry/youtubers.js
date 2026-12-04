@@ -98,6 +98,12 @@ window.__WANTED_LOADERS.push(window.YOUTUBER_DATA_READY);
 
 // Videos are merged only once their stats are complete, then a single update event fires.
 window.YOUTUBER_VIDEOS_READY = window.YOUTUBER_DATA_READY.then(async youtubers => {
+  if (window.location.protocol === 'file:') {
+    window.YOUTUBER_VIDEOS_STATUS = 'unavailable';
+    document.dispatchEvent(new CustomEvent('youtuberVideosUpdated'));
+    return youtubers;
+  }
+
   const hasUsableResults = await refreshYoutuberVideos(youtubers);
   window.YOUTUBER_VIDEOS_STATUS = hasUsableResults ? 'ready' : 'error';
   document.dispatchEvent(new CustomEvent('youtuberVideosUpdated'));

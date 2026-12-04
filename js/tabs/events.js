@@ -69,6 +69,7 @@ function renderEvents(sort = 'az') {
     <h2>EVENTS</h2>
     ${sortButtons}
     <div class="val-grid val-grid-events">${cards}</div>
+    ${window.renderCategoryGuide?.('events') || ''}
   `;
 }
 

@@ -96,6 +96,7 @@ function renderVehicles(sort = "high") {
       <span class="val-section-count">${sortedFlying.length} items</span>
     </div>
     <div class="val-grid">${flyingCards}</div>
+    ${window.renderCategoryGuide?.('vehicles') || ''}
   `;
 }
 

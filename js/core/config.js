@@ -39,7 +39,7 @@ const generateSlug = (name) => {
 const assetUrl = (path) => {
   const assetPath = String(path).replace(/^\/+/, '');
   if (typeof window !== 'undefined' && window.location.protocol === 'file:') {
-    return new URL(assetPath, window.location.href).href;
+    return new URL(assetPath, document.baseURI).href;
   }
   return `/${assetPath}`;
 };

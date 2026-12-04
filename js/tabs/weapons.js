@@ -113,6 +113,7 @@ function renderWeapons(sort = "high") {
     ${sortButtons}
     ${jumpNav}
     ${sectionsHtml}
+    ${window.renderCategoryGuide?.('weapons') || ''}
   `;
 }
 

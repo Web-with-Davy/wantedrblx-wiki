@@ -81,7 +81,7 @@ function renderYoutubersHTML() {
             <div class="youtuber-block">
                 <a href="${escapeHTML(youtuber.channelUrl)}" target="_blank" rel="noopener" class="youtuber-header">
                     <img src="${escapeHTML(youtuber.avatar)}" alt="${escapeHTML(youtuber.name)}" class="youtuber-avatar"
-                        onerror="this.src='/images/logo.webp'">
+                        onerror="this.src='${assetUrl('images/logo.webp')}'">
                     <div class="youtuber-info">
                         <div class="youtuber-name">${escapeHTML(youtuber.name)}</div>
                         <div class="youtuber-subtext">VIEW CHANNEL <span class="yt-arrow">&#8599;</span></div>
@@ -339,7 +339,7 @@ function renderHome() {
                 <div class="hero-section">
                     <div class="hero-bg"></div>
                     <div class="hero-logo-container">
-                        <img src="/images/logo.webp" alt="WANTED Logo" class="hero-logo" width="1066" height="852">
+                        <img src="${assetUrl('images/logo.webp')}" alt="WANTED Logo" class="hero-logo" width="1066" height="852">
                     </div>
                     <p class="hero-title">WANTED WIKI</p>
                     <p class="hero-text">

@@ -40,6 +40,7 @@ function renderStore(sort = "high") {
     <h2>STORE</h2>
     ${sortButtons}
     <div class="val-grid">${cards}</div>
+    ${window.renderCategoryGuide?.('store') || ''}
   `;
 }
 

@@ -34,6 +34,7 @@ function renderNPCs(order = "az") {
     <h2>NPCs</h2>
     ${sortButtons}
     <div class="val-grid">${cards}</div>
+    ${window.renderCategoryGuide?.('npcs') || ''}
   `;
 }
 

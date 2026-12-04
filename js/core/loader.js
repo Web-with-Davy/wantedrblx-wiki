@@ -10,7 +10,7 @@ function loadScripts(paths) {
     filteredPaths.map(
       (rawSrc) =>
         new Promise((resolve) => {
-          let src = rawSrc.startsWith('/') ? rawSrc : `/${rawSrc}`;
+          let src = new URL(rawSrc.replace(/^\/+/, ''), document.baseURI).href;
           if (version) {
             const hasQuery = src.includes('?');
             if (/[?&]v=/.test(src)) {

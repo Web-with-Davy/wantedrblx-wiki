@@ -63,11 +63,22 @@ function setPageMeta(page) {
     if (ogUrl) ogUrl.content = `https://wantedrblx.com${meta.path}`;
 }
 
+function getRoutePath() {
+    let path = window.location.pathname;
+    if (window.location.protocol === 'file:') {
+        const basePath = new URL(document.baseURI).pathname;
+        if (path.startsWith(basePath)) path = path.slice(basePath.length);
+        path = path.replace(/(^|\/)index\.html$/i, '');
+    }
+    return path.replace(/^\/+|\/+$/g, '');
+}
+
 function getCurrentPage() {
-    const path = window.location.pathname.replace(/^\/+|\/+$/g, '');
-    if (VALID_PAGES.includes(path)) return path;
     const hash = window.location.hash.replace(/^#/, '');
     if (hash.startsWith('item/')) return null;
+    if (window.location.protocol === 'file:' && VALID_PAGES.includes(hash)) return hash;
+    const path = getRoutePath();
+    if (VALID_PAGES.includes(path)) return path;
     if (VALID_PAGES.includes(hash)) return hash;
     return 'home';
 }
@@ -77,7 +88,7 @@ function loadPage(page, saveToHistory = true, sectionId = null) {
     if (!container) return;
     if (typeof initAdSense === 'function') initAdSense(null);
 
-    const currentPath = window.location.pathname.replace(/^\/+|\/+$/g, '');
+    const currentPath = getRoutePath();
     const currentHash = window.location.hash.replace(/^#/, '');
     if (window.location.protocol !== 'file:' && !saveToHistory && !VALID_PAGES.includes(currentPath) && VALID_PAGES.includes(currentHash)) {
         window.history.replaceState({ page }, '', page === 'home' ? '/' : `/${page}`);
@@ -205,7 +216,7 @@ window.addEventListener("popstate", (event) => {
         if (_handleItemPageHash(hash)) return;
     }
 
-    const path = window.location.pathname.replace(/^\/+|\/+$/g, '');
+    const path = getRoutePath();
     let page = (event.state && event.state.page) || (VALID_PAGES.includes(path) ? path : null);
     if (!page) {
         page = VALID_PAGES.includes(hash) ? hash : "home";
@@ -215,7 +226,7 @@ window.addEventListener("popstate", (event) => {
 });
 
 function initApp() {
-    const bootPath = window.location.pathname.replace(/^\/+|\/+$/g, '');
+    const bootPath = getRoutePath();
     const bootHash = window.location.hash.replace(/^#/, '');
     if (window.location.protocol !== 'file:' && !VALID_PAGES.includes(bootPath) && VALID_PAGES.includes(bootHash)) {
         window.history.replaceState({ page: bootHash }, '', bootHash === 'home' ? '/' : `/${bootHash}`);
@@ -381,11 +392,13 @@ function initApp() {
                 return;
             }
 
-            const path = window.location.pathname.replace(/^\/+|\/+$/g, '');
+            const path = getRoutePath();
             if (window.location.protocol !== 'file:' && !VALID_PAGES.includes(path) && VALID_PAGES.includes(hash)) {
                 window.history.replaceState({ page: hash }, '', hash === 'home' ? '/' : `/${hash}`);
             }
-            const initialPage = VALID_PAGES.includes(path) ? path : VALID_PAGES.includes(hash) ? hash : "home";
+            const initialPage = window.location.protocol === 'file:' && VALID_PAGES.includes(hash)
+                ? hash
+                : VALID_PAGES.includes(path) ? path : VALID_PAGES.includes(hash) ? hash : "home";
             const initialSectionId = initialPage === 'weapons' && hash
                 ? (hash.startsWith('weapons-') ? hash : `weapons-${hash}`)
                 : null;

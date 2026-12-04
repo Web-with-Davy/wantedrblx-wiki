@@ -149,7 +149,8 @@ function renderValuables(sort = 'high') {
     ${jumpNav}
     ${sections}
     ${christmasSection}
-    ${fourthOfJulySection}`;
+    ${fourthOfJulySection}
+    ${window.renderCategoryGuide?.('valuables') || ''}`;
 }
 
 function sortValuables(order) {

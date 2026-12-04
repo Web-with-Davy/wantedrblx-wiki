@@ -42,7 +42,7 @@ function renderItems(sort = 'high') {
     </div>${content}`;
   }).join('');
 
-  return `<h2>ITEMS</h2>${sortButtons}<div class="page-jump-nav">${categories.map(category => `<a onclick="scrollToPageSection('items-${category.toLowerCase()}')">${category}</a>`).join('')}</div>${sections}`;
+  return `<h2>ITEMS</h2>${sortButtons}<div class="page-jump-nav">${categories.map(category => `<a onclick="scrollToPageSection('items-${category.toLowerCase()}')">${category}</a>`).join('')}</div>${sections}${window.renderCategoryGuide?.('items') || ''}`;
 }
 
 function sortItems(order) {

@@ -21,6 +21,16 @@ body.christmas-theme {
     --xmas-lit: linear-gradient(135deg, #9a4236, #2f5a43);
     --xmas-glow: 0 0 16px rgba(240, 180, 90, 0.22);
     --xmas-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --creator-ink: var(--xmas-ink);
+    --creator-muted: var(--xmas-soft);
+    --creator-panel: var(--xmas-gloss), var(--xmas-plate);
+    --creator-edge: var(--xmas-edge);
+    --creator-edge-hover: var(--xmas-gold-hi);
+    --creator-button-bg: var(--xmas-lit);
+    --creator-button-hover: var(--xmas-wood-btn-hover);
+    --creator-button-ink: var(--xmas-ink);
+    --creator-shadow: var(--xmas-shadow), var(--xmas-rim-soft);
+    --creator-link: var(--xmas-gold-hi);
     color: var(--xmas-ink);
     background-color: var(--xmas-wood);
     background-image:
@@ -321,6 +331,43 @@ body.christmas-theme .tips-guide-section a {
 
 body.christmas-theme .tips-guide-section a:hover {
     color: #fff8e9;
+}
+
+body.christmas-theme .creator-program-header {
+    border-color: var(--xmas-edge);
+    border-radius: 12px;
+    background: var(--xmas-grain), var(--xmas-gloss), var(--xmas-plate);
+    box-shadow: var(--xmas-shadow), var(--xmas-rim-soft);
+}
+
+body.christmas-theme .creator-program-page section {
+    border-color: var(--xmas-edge);
+    border-radius: 12px;
+    background: var(--xmas-grain), var(--xmas-gloss), var(--xmas-plate);
+    box-shadow: var(--xmas-shadow), var(--xmas-rim-soft);
+}
+
+body.christmas-theme .content .creator-program-page :is(h1, h2, p, li, strong) {
+    color: var(--creator-ink);
+    text-shadow: none;
+}
+
+body.christmas-theme .content .creator-program-page :is(p, li) {
+    color: var(--creator-muted);
+}
+
+body.christmas-theme .creator-program-cta,
+body.christmas-theme .creator-program-discord {
+    border: 1px solid var(--xmas-edge-hi);
+    border-radius: 10px;
+    box-shadow: var(--xmas-shadow), var(--xmas-rim-soft);
+    clip-path: none;
+}
+
+body.christmas-theme .creator-program-cta:hover,
+body.christmas-theme .creator-program-discord:hover {
+    border-color: var(--xmas-gold-hi);
+    box-shadow: var(--xmas-shadow), var(--xmas-glow);
 }
 
 body.christmas-theme .content h1,
