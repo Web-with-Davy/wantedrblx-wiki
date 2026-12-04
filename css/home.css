@@ -238,7 +238,122 @@
     padding-left: 2px;
 }
 
+.creator-program-cta,
+.creator-program-discord {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    max-width: 100%;
+    margin-top: 24px;
+    padding: 14px 18px;
+    border: 2px solid rgba(255, 40, 40, 0.72);
+    color: #fff;
+    background: rgba(255, 0, 0, 0.08);
+    font: inherit;
+    font-weight: 800;
+    text-decoration: none;
+    text-transform: uppercase;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
+    transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.creator-program-cta:hover,
+.creator-program-cta:focus-visible,
+.creator-program-discord:hover,
+.creator-program-discord:focus-visible {
+    border-color: #ff6b6b;
+    background: rgba(255, 0, 0, 0.18);
+    transform: translateY(-2px);
+}
+
+.creator-program-cta:focus-visible,
+.creator-program-discord:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 4px;
+}
+
+.creator-program-cta-mark {
+    width: 10px;
+    height: 10px;
+    flex: 0 0 10px;
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+    transform: rotate(45deg);
+}
+
+.creator-program-page {
+    width: min(100%, 980px);
+    margin: 0 auto;
+    padding: clamp(24px, 5vw, 64px) clamp(18px, 4vw, 48px) 56px;
+    color: #f5f5f5;
+    font-family: 'Geist Pixel', system-ui;
+    line-height: 1.7;
+}
+
+.creator-program-header {
+    padding-bottom: 28px;
+    border-bottom: 2px solid rgba(255, 40, 40, 0.65);
+}
+
+.creator-program-header h1 {
+    max-width: 16ch;
+    margin: 0 0 16px;
+    font-size: 2.6rem;
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+
+.creator-program-header p,
+.creator-program-page section p,
+.creator-program-action p {
+    max-width: 72ch;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.creator-program-page section {
+    padding: 28px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.creator-program-page h2 {
+    margin: 0 0 14px;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+}
+
+.creator-program-steps ol {
+    display: grid;
+    gap: 16px;
+    margin: 0 0 20px;
+    padding-left: 1.5rem;
+}
+
+.creator-program-steps li {
+    padding-left: 6px;
+    max-width: 75ch;
+}
+
+.creator-program-action {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding-top: 28px;
+}
+
+.creator-program-discord {
+    margin: 0;
+    background: #d91f35;
+}
+
 @media (max-width: 600px) {
+
+    .creator-program-header h1 {
+        font-size: 1.8rem;
+    }
 
     .youtuber-list {
         gap: 18px;
@@ -264,6 +379,15 @@
 
     .youtuber-videos {
         justify-content: center;
+    }
+
+    .creator-program-cta,
+    .creator-program-discord {
+        width: 100%;
+    }
+
+    .creator-program-action {
+        align-items: stretch;
     }
 }
 

@@ -82,6 +82,29 @@ const routes = [
     related: ['missions', 'vehicles', 'valuables']
   },
   {
+    path: 'creator-program', title: 'Become a Wiki Content Creator - Wanted Wiki',
+    description: 'Learn the verified Wanted creator eligibility and how to apply to join the Wanted Wiki content creator team.',
+    intro: 'Share your Wanted videos, streams, and original game content with the wiki community.',
+    sections: [
+      {
+        title: 'Who can apply?',
+        className: 'creator-program-eligibility',
+        paragraphs: ['Applicants must already have the verified Wanted creator role in the official Wanted game community. The Wiki creator group is separate, and every application is reviewed by the Wanted Wiki team.']
+      },
+      {
+        title: 'How to join',
+        className: 'creator-program-steps',
+        steps: [
+          'Confirm that the official Wanted creator role is visible on your account in the game community.',
+          'Join the Wanted Wiki Discord and contact a Wiki staff member about joining the creator team.',
+          'Share your creator profile, examples of your Wanted content, and enough information for staff to confirm your official creator role.'
+        ],
+        paragraphs: ['The Wiki team reviews applications individually. If accepted, staff will explain how to join the Wiki\'s creator group. Applying does not guarantee acceptance.']
+      }
+    ],
+    related: ['']
+  },
+  {
     path: 'events', title: 'Events - Wanted Wiki',
     description: 'Review Roblox Wanted event history, dates, rewards and participation details.',
     intro: 'Event records collect the dates, rewards and participation details that have been documented for Wanted. Past events can explain limited items and returning activities; current availability should always be confirmed in-game.',
@@ -126,6 +149,16 @@ function makeCatalogSample(route, itemData) {
   return `\n        <section aria-labelledby="route-sample-title">\n          <h2 id="route-sample-title">Catalog sample (${entries.length} documented entries)</h2>\n          <ul>\n${samples}\n          </ul>\n        </section>`;
 }
 
+function makeRouteSections(route) {
+  return (route.sections || []).map(section => {
+    const steps = section.steps?.length
+      ? `<ol>${section.steps.map(step => `<li>${escapeHtml(step)}</li>`).join('')}</ol>`
+      : '';
+    const paragraphs = (section.paragraphs || []).map(paragraph => `<p>${escapeHtml(paragraph)}</p>`).join('');
+    return `<section${section.className ? ` class="${escapeHtml(section.className)}"` : ''} aria-labelledby="${escapeHtml(route.path)}-${escapeHtml(section.title.toLowerCase().replace(/[^a-z0-9]+/g, '-'))}"><h2 id="${escapeHtml(route.path)}-${escapeHtml(section.title.toLowerCase().replace(/[^a-z0-9]+/g, '-'))}">${escapeHtml(section.title)}</h2>${steps}${paragraphs}</section>`;
+  }).join('');
+}
+
 function buildRoute(template, route, itemData) {
   const routeUrl = `/${route.path}`;
   const title = route.title;
@@ -145,7 +178,10 @@ function buildRoute(template, route, itemData) {
     const related = routes.find(candidate => candidate.path === id);
     return `<a href="/${id || ''}">${escapeHtml(related ? related.title.split(' - ')[0] : 'Home')}</a>`;
   }).join('\n            ');
-  const staticContent = `<section class="route-intro">\n          <p>WANTED WIKI REFERENCE</p>\n          <h1>${escapeHtml(title.split(' - ')[0])}</h1>\n          <p>${escapeHtml(route.intro)}</p>${makeCatalogSample(route, itemData)}\n          <nav aria-label="Related wiki guides">\n            ${relatedLinks}\n          </nav>\n        </section>`;
+  const routeSections = makeRouteSections(route);
+  const staticContent = route.path === 'creator-program'
+    ? `<article class="creator-program-page"><header class="creator-program-header"><h1>${escapeHtml(title.split(' - ')[0])}</h1><p>${escapeHtml(route.intro)}</p></header>${routeSections}<footer class="creator-program-action"><p>Already verified by the official Wanted community?</p><a class="creator-program-discord" href="https://discord.gg/3NqFCz5sRx" target="_blank" rel="noopener">Open Wanted Wiki Discord</a></footer></article>`
+    : `<section class="route-intro">\n          <p>WANTED WIKI REFERENCE</p>\n          <h1>${escapeHtml(title.split(' - ')[0])}</h1>\n          <p>${escapeHtml(route.intro)}</p>${makeCatalogSample(route, itemData)}${routeSections}\n          <nav aria-label="Related wiki guides">\n            ${relatedLinks}\n          </nav>\n        </section>`;
   html = html.replace(/<div id="static-hero-shell"[\s\S]*?<\/div>\s*<\/div>\s*<\/div>/, staticContent);
 
   html = html

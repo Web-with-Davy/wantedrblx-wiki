@@ -93,6 +93,37 @@ function renderYoutubersHTML() {
     }).join('');
 }
 
+function renderCreatorProgram() {
+    return `
+        <article class="creator-program-page">
+            <header class="creator-program-header">
+                <h1>Become a Wiki Content Creator</h1>
+                <p>Help Wanted players find creators making videos, streams, and other original content about the game.</p>
+            </header>
+
+            <section class="creator-program-eligibility" aria-labelledby="creator-eligibility-title">
+                <h2 id="creator-eligibility-title">Who can apply?</h2>
+                <p>You must already be a <strong>verified Wanted creator</strong> with the creator role in the official Wanted game community. The Wiki creator group is separate, and each application is reviewed by the Wanted Wiki team.</p>
+            </section>
+
+            <section class="creator-program-steps" aria-labelledby="creator-steps-title">
+                <h2 id="creator-steps-title">How to join</h2>
+                <ol>
+                    <li><strong>Confirm your verified creator role.</strong> Make sure the official Wanted creator role is visible on your account in the game community.</li>
+                    <li><strong>Join the Wanted Wiki Discord.</strong> Use the application link below, then contact a Wiki staff member about joining the creator team.</li>
+                    <li><strong>Share your channel and Wanted work.</strong> Send your creator profile, examples of your Wanted content, and enough information for staff to confirm your official creator role.</li>
+                </ol>
+                <p>The Wiki team reviews applications individually. If accepted, staff will explain how to join the Wiki's creator group. Applying does not guarantee acceptance.</p>
+            </section>
+
+            <footer class="creator-program-action">
+                <p>Already verified by the official Wanted community?</p>
+                <a class="creator-program-discord" href="https://discord.gg/3NqFCz5sRx" target="_blank" rel="noopener">Open Wanted Wiki Discord</a>
+            </footer>
+        </article>
+    `;
+}
+
 document.addEventListener('click', (event) => {
     const videoLink = event.target.closest('.featured-video-card[data-video-id]');
     const videoId = videoLink?.dataset.videoId;
@@ -374,6 +405,10 @@ function renderHome() {
                         <div class="youtuber-list">
                             ${videoCreatorsHTML}
                         </div>
+                        <a class="creator-program-cta" href="/creator-program" data-page="creator-program">
+                            <span>Become a Wiki Content Creator</span>
+                            <span class="creator-program-cta-mark" aria-hidden="true"></span>
+                        </a>
                     </div>
                 </div>
             </div>

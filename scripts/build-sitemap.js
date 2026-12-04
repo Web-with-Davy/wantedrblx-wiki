@@ -20,6 +20,7 @@ const sections = [
   ['/items', 'weekly', '0.7'],
   ['/promo-codes', 'daily', '0.9'],
   ['/tips-and-tricks', 'monthly', '0.8'],
+  ['/creator-program', 'monthly', '0.5'],
   ['/events', 'monthly', '0.6'],
 ];
 
