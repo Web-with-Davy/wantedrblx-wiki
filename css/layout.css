@@ -813,8 +813,8 @@ body.always-show-more .card-details-toggle {
 }
 
 .card-overlay-item-value {
-    color: #0f0;
-    text-shadow: 0 0 5px #0f0;
+    color: #fff;
+    text-shadow: none;
     font-weight: bold;
 }
 

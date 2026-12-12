@@ -1,15 +1,15 @@
 :root {
-    --bg: #0c1010;
-    --fg: #edf3ef;
-    --fg2: #090e0d;
-    --muted: #b0bbb6;
-    --panel: #151b1a;
-    --panel-raised: #1d2523;
-    --border: #3b4641;
-    --accent: #82c5a1;
-    --accent-strong: #b9e2cb;
-    --accent-ink: #0c1b13;
-    --focus: #b9e2cb;
+    --bg: #000;
+    --fg: #fff;
+    --fg2: #000;
+    --muted: #aaa;
+    --panel: #111;
+    --panel-raised: #1c1c1c;
+    --border: #444;
+    --accent: #fff;
+    --accent-strong: #fff;
+    --accent-ink: #000;
+    --focus: #fff;
     --shadow-panel: 0 6px 20px rgba(0, 0, 0, 0.26);
     --shadow-control: 0 2px 8px rgba(0, 0, 0, 0.22);
     --radius-sm: 4px;
@@ -66,6 +66,10 @@ body {
     background: var(--bg);
 }
 
+body:not(.christmas-theme):not(.frutiger-aero) img[src*="images/cash.webp"] {
+    filter: grayscale(1);
+}
+
 :where(h1, h2, h3, h4, h5, h6) {
     font-family: var(--font-display);
     line-height: var(--line-heading);
@@ -92,11 +96,11 @@ body {
 }
 
 .police-flash-red {
-    background: radial-gradient(circle at 20% 50%, rgba(255, 0, 0, .12), transparent 40%);
+    background: radial-gradient(circle at 20% 50%, rgba(255, 255, 255, .12), transparent 40%);
 }
 
 .police-flash-blue {
-    background: radial-gradient(circle at 80% 50%, rgba(0, 100, 255, .12), transparent 40%);
+    background: radial-gradient(circle at 80% 50%, rgba(255, 255, 255, .12), transparent 40%);
     animation-delay: 4s;
 }
 

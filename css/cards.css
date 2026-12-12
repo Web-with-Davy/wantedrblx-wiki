@@ -103,15 +103,15 @@
 
 .price-tag {
     left: 6px;
-    color: #0f0;
-    border-color: #0f0;
-    box-shadow: 0 0 8px #0f0;
-    text-shadow: 0 0 5px #0f0
+    color: var(--accent-strong);
+    border-color: var(--accent);
+    box-shadow: none;
+    text-shadow: none
 }
 
 .rarity-mission {
-    color: #c4c6f4;
-    border-color: #7779bd;
+    color: #ddd;
+    border-color: #999;
 }
 
 .rarity-common {
@@ -120,33 +120,33 @@
 }
 
 .rarity-uncommon {
-    color: #a9ddb9;
-    border-color: #5d8c6b;
+    color: #bbb;
+    border-color: #888;
 }
 
 .rarity-rare {
-    color: #9dc9ec;
-    border-color: #527b9a;
+    color: #ddd;
+    border-color: #aaa;
 }
 
 .rarity-epic {
-    color: #d3a9df;
-    border-color: #805c8a
+    color: #ccc;
+    border-color: #888
 }
 
 .rarity-mythic {
-    color: #e8a4a4;
-    border-color: #985e5e
+    color: #aaa;
+    border-color: #777
 }
 
 .rarity-legendary {
-    color: #eadb9d;
-    border-color: #9a8b4e
+    color: #fff;
+    border-color: #bbb
 }
 
 .rarity-exotic {
-    color: #e2b3d5;
-    border-color: #946c8b
+    color: #ccc;
+    border-color: #999
 }
 
 .rarity-unobtainable {
@@ -156,63 +156,63 @@
 }
 
 .rarity-easy {
-    color: #0f0;
-    border-color: #0f0;
-    text-shadow: 0 0 10px #0f0
+    color: #fff;
+    border-color: #fff;
+    text-shadow: none
 }
 
 .rarity-medium {
-    color: #ff0;
-    border-color: #ff0;
-    text-shadow: 0 0 15px #ff0
+    color: #ccc;
+    border-color: #888;
+    text-shadow: none
 }
 
 .rarity-hard {
-    color: #f00;
-    border-color: #f00;
-    text-shadow: 0 0 10px #f00
+    color: #999;
+    border-color: #666;
+    text-shadow: none
 }
 
 .rarity-neutral {
-    color: #0f0;
-    border-color: #0f0;
-    text-shadow: 0 0 10px #0f0
+    color: #fff;
+    border-color: #fff;
+    text-shadow: none
 }
 
 .rarity-police {
-    color: #00f;
-    border-color: #00f;
-    text-shadow: 0 0 10px #00f
+    color: #ddd;
+    border-color: #aaa;
+    text-shadow: none
 }
 
 .rarity-criminal {
-    color: #f00;
-    border-color: #f00;
-    text-shadow: 0 0 10px #f00
+    color: #aaa;
+    border-color: #777;
+    text-shadow: none
 }
 
 .rarity-christmas-limited {
-    color: #0f0;
-    border-color: #f00;
-    text-shadow: 0 0 10px #f00
+    color: #eee;
+    border-color: #aaa;
+    text-shadow: none
 }
 
 .rarity-easter {
-    color: rgb(255, 80, 194);
-    border-color: rgb(255, 80, 194);
-    text-shadow: 0 0 10px rgb(255, 80, 194)
+    color: #bbb;
+    border-color: #888;
+    text-shadow: none
 }
 
 .rarity-4th-of-july {
-    color: #e53935;
-    border-color: #e53935;
-    text-shadow: 0 0 10px #e53935;
+    color: #ccc;
+    border-color: #888;
+    text-shadow: none;
 }
 
 .rarity-halloween {
-    color: #ff7518;
-    border-color: #ff7518;
-    text-shadow: 0 0 10px #ff7518;
+    color: #999;
+    border-color: #666;
+    text-shadow: none;
 }
 
 .sort-buttons {
@@ -374,8 +374,8 @@ body.always-show-more .card-details-toggle {
 }
 
 .card-overlay-item-value {
-    color: #0f0;
-    text-shadow: 0 0 5px #0f0;
+    color: #fff;
+    text-shadow: none;
     font-weight: bold;
 }
 

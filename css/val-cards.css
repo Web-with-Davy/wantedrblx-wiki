@@ -91,31 +91,31 @@
 }
 
 .val-rarity-bar.rarity-uncommon {
-    background: #84b994;
+    background: #999;
 }
 
 .val-rarity-bar.rarity-rare {
-    background: #7eafd1;
+    background: #bbb;
 }
 
 .val-rarity-bar.rarity-epic {
-    background: #b68bc4;
+    background: #ccc;
 }
 
 .val-rarity-bar.rarity-mythic {
-    background: #c97b7b;
+    background: #777;
 }
 
 .val-rarity-bar.rarity-legendary {
-    background: #c6b56f;
+    background: #fff;
 }
 
 .val-rarity-bar.rarity-exotic {
-    background: #b78eaf;
+    background: #aaa;
 }
 
 .val-rarity-bar.rarity-mission {
-    background: #9c9ecc;
+    background: #ddd;
 }
 
 .val-rarity-bar.rarity-unobtainable {
@@ -123,19 +123,19 @@
 }
 
 .val-rarity-bar.rarity-christmas-limited {
-    background: #88b393;
+    background: #888;
 }
 
 .val-rarity-bar.rarity-easter {
-    background: #c885ad;
+    background: #bbb;
 }
 
 .val-rarity-bar.rarity-4th-of-july {
-    background: #b4767a;
+    background: #999;
 }
 
 .val-rarity-bar.rarity-halloween {
-    background: #c59068;
+    background: #666;
 }
 
 .val-img-wrap {
@@ -567,8 +567,8 @@ body.low-end-mode .val-rarity-bar {
 }
 
 .val-stat-highlight {
-    color: #39ff14;
-    text-shadow: 0 0 8px rgba(57, 255, 20, 0.4);
+    color: #fff;
+    text-shadow: none;
     -webkit-text-stroke: 0;
 }
 
