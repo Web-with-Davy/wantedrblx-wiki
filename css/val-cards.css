@@ -47,32 +47,33 @@
     overflow: visible;
     margin-bottom: 8px;
 }
-    min-height: var(--control-height);
-    margin: 0;
-    padding: var(--space-2) var(--space-3);
-    background: var(--panel-raised);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-sm);
-    color: var(--muted);
-    font-family: var(--font-body);
-    font-size: var(--text-sm);
-    background: transparent;
+
+.val-card {
+    margin-left: 2px;
+    margin-right: 2px;
+    position: relative;
     border: 1px solid var(--border);
     border-radius: var(--radius-md);
     background: var(--panel);
     display: flex;
+    flex-direction: column;
     transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
     transform: none;
+}
 
 .val-card::before {
     display: none;
-    background: var(--panel);
+}
+
+.val-card:hover {
+    background: var(--panel-raised);
     border-color: var(--accent);
     color: var(--fg);
     box-shadow: none;
-    background: var(--panel-raised);
     transform: translateY(-2px);
-    box-shadow: none;
+}
+
+.val-card:active {
     background: var(--accent);
     border-color: var(--accent);
     color: var(--accent-ink);
@@ -349,14 +350,30 @@ body.always-show-more .val-toggle {
     flex-shrink: 0;
 }
 
+.val-stat:has(.val-stat-highlight) .val-stat-label {
+    min-width: 0;
+    flex-shrink: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
 .val-stat-value {
     font-size: var(--text-sm);
     color: var(--fg);
     font-family: 'Geist Pixel', system-ui;
     text-align: right;
-    word-break: break-word;
-    overflow-wrap: anywhere;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    word-break: normal;
+    overflow-wrap: normal;
     min-width: 0;
+}
+
+.val-stat-value:has(.val-stat-highlight) {
+    flex-shrink: 0;
+    max-width: calc(100% - 8px);
 }
 
 .val-badge {
@@ -550,9 +567,9 @@ body.low-end-mode .val-rarity-bar {
 }
 
 .val-stat-highlight {
-    color: #39ff14 !important;
+    color: #39ff14;
     text-shadow: 0 0 8px rgba(57, 255, 20, 0.4);
-    -webkit-text-stroke: 0 !important;
+    -webkit-text-stroke: 0;
 }
 
 .val-card .val-overlay-btn {
@@ -569,7 +586,6 @@ body.low-end-mode .val-rarity-bar {
     border-radius: 1px;
     cursor: pointer;
     text-transform: uppercase;
-}
 }
 
 .val-card .val-overlay-panel {
