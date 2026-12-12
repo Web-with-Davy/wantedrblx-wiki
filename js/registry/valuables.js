@@ -6,6 +6,7 @@ const __MANIFEST_valuables = [
   "js/data/valuables/gems.js",
   "js/data/valuables/halloween.js",
   "js/data/valuables/jewelry.js",
+  "js/data/valuables/military.js",
   "js/data/valuables/miscellaneous.js",
   "js/data/valuables/mission-items.js",
   "js/data/valuables/shoes.js",

@@ -3,21 +3,22 @@
     top: 20px;
     right: 20px;
     z-index: 1000;
-    background: #000;
-    border: 1px solid #444;
-    color: #fff;
-    padding: 10px 14px;
+    min-width: var(--control-height);
+    min-height: var(--control-height);
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    color: var(--fg);
+    padding: var(--space-2);
     cursor: pointer;
     font-size: 20px;
     transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease, opacity 0.2s ease, width 0.2s ease;
-    border-radius: 0;
 }
 
 .settings-toggle:hover {
-    background: #fff;
-    color: #000;
-    border-color: #fff;
-    transform: rotate(90deg);
+    background: var(--panel-raised);
+    color: var(--fg);
+    border-color: var(--accent);
 }
 
 .settings-panel {
@@ -51,11 +52,13 @@
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%) scale(0.95);
-    background: #000;
-    border: 1px solid #fff;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-panel);
     max-width: 500px;
     width: 90%;
-    max-height: 80vh;
+    max-height: min(80vh, 720px);
     overflow-y: auto;
     transition: transform 0.2s ease;
 }
@@ -65,8 +68,8 @@
 }
 
 .settings-header {
-    padding: 20px;
-    border-bottom: 1px solid #444;
+    padding: var(--space-4) var(--space-6);
+    border-bottom: 1px solid var(--border);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -74,39 +77,41 @@
 
 .settings-header h2 {
     margin: 0;
-    font-family: monospace;
-    color: #fff;
-    font-size: 20px;
-    letter-spacing: 3px;
+    font-family: var(--font-display);
+    color: var(--fg);
+    font-size: var(--text-lg);
+    letter-spacing: 0;
 }
 
 .settings-close {
     background: transparent;
-    border: 1px solid #444;
-    color: #fff;
+    min-width: var(--control-height);
+    min-height: var(--control-height);
+    background: var(--panel-raised);
+    border: 1px solid var(--border);
+    color: var(--fg);
     font-size: 24px;
     width: 32px;
     height: 32px;
     cursor: pointer;
     transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease, opacity 0.2s ease, width 0.2s ease;
-    border-radius: 0;
+    border-radius: var(--radius-md);
     line-height: 1;
     padding: 0;
 }
 
 .settings-close:hover {
-    border-color: #fff;
-    background: #fff;
-    color: #000;
-    transform: rotate(90deg);
+    border-color: var(--accent);
+    background: var(--panel);
+    color: var(--accent-strong);
 }
 
 .settings-body {
-    padding: 20px;
+    padding: var(--space-4) var(--space-6) var(--space-6);
 }
 
 .setting-item {
-    margin-bottom: 25px;
+    margin-bottom: var(--space-6);
 }
 
 .setting-item:last-child {
@@ -116,13 +121,13 @@
 .setting-label {
     display: flex;
     align-items: center;
-    gap: 10px;
-    margin-bottom: 10px;
-    font-family: monospace;
-    color: #fff;
-    font-size: 14px;
+    gap: var(--space-2);
+    margin-bottom: var(--space-2);
+    font-family: var(--font-body);
+    color: var(--fg);
+    font-size: var(--text-sm);
     text-transform: uppercase;
-    letter-spacing: 1px;
+    letter-spacing: 0;
 }
 
 .setting-icon {
@@ -134,23 +139,25 @@
 .setting-slider {
     width: 100%;
     height: 6px;
-    background: #222;
-    border: 1px solid #444;
+    background: var(--panel-raised);
+    border: 1px solid var(--border);
     outline: none;
     cursor: pointer;
-    accent-color: #fff;
+    accent-color: var(--accent);
 }
 
 .setting-select {
     width: 100%;
-    padding: 10px;
-    background: #000;
-    border: 1px solid #444;
-    color: #fff;
-    font-family: monospace;
-    font-size: 14px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
+    min-height: var(--control-height);
+    padding: var(--space-2) var(--space-3);
+    background: var(--panel-raised);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    text-transform: none;
+    letter-spacing: 0;
     cursor: pointer;
     outline: none;
     transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease, opacity 0.2s ease, width 0.2s ease;
@@ -158,13 +165,13 @@
 
 .setting-select:focus,
 .setting-select:hover {
-    border-color: #fff;
-    background: #111;
+    border-color: var(--accent);
+    background: var(--panel);
 }
 
 .setting-select option {
-    background: #000;
-    color: #fff;
+    background: var(--panel);
+    color: var(--fg);
 }
 
 .setting-item-toggle {
@@ -179,20 +186,22 @@
     width: 100%;
     position: static;
     margin: 0;
-    padding: 12px;
-    background: #000;
-    border: 1px solid #444;
-    color: #fff;
-    font-family: monospace;
-    font-size: 14px;
+    min-height: var(--control-height);
+    padding: var(--space-2) var(--space-3);
+    background: var(--panel-raised);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
     text-transform: uppercase;
-    letter-spacing: 2px;
+    letter-spacing: 0;
     cursor: pointer;
     transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease, opacity 0.2s ease, width 0.2s ease;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
+    gap: var(--space-2);
 }
 
 .setting-item > .setting-toggle-btn {
@@ -200,39 +209,46 @@
 }
 
 .setting-toggle-btn:hover {
-    border-color: #fff;
-    background: #fff;
-    color: #000;
+    border-color: var(--accent);
+    background: var(--panel);
+    color: var(--fg);
 }
 
 .setting-toggle-btn.active {
-    background: #fff;
-    border-color: #fff;
-    color: #000;
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
 }
 
 .toggle-text {
-    font-family: monospace;
+    font-family: var(--font-body);
     text-transform: uppercase;
-    letter-spacing: 2px;
+    letter-spacing: 0;
 }
 
 .toggle-icon {
     filter: grayscale(100%) brightness(1000%);
-    color: #fff;
+    color: var(--fg);
+}
+
+.settings-content :is(button, input, select):disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
 }
 
 @media (max-width: 768px) {
     .settings-toggle {
         top: 15px;
         right: 15px;
-        padding: 8px 12px;
+        min-width: var(--control-height);
+        min-height: var(--control-height);
+        padding: var(--space-2);
         font-size: 18px;
     }
 
     .settings-content {
-        width: 95%;
-        max-height: 90vh;
+        width: min(95%, 500px);
+        max-height: calc(100dvh - 24px);
     }
 
     .settings-header h2 {

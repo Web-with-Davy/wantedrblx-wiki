@@ -8,7 +8,8 @@ window.VEHICLE_BLADE = [
     obtaining: "Syndicate Level 5",
     repairPrice: 3000,
     repairPriceGarage: 900,
-    contractPrice: "Un-Buyable",
+    contractPrice: 5000000,
+    requirement: "Syndicate LVL 40",
     stats: {
       vehicleType: "Sport",
       seats: 2,

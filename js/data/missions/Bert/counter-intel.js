@@ -2,6 +2,7 @@ window.MISSIONS_BERT_COUNTER_INTEL = [
 
   {
     id: "counter-intel",
+    image: "counter-intel",
     title: "Counter-Intel",
     location: "Police Station – Talk to Bert",
     description: "Ofy is an agent of a much larger criminal organization known as the Syndicate. We need to learn more, so it is time for you to go undercover. Infiltrate the Syndicate hideout and make a copy of any useful information you find.",

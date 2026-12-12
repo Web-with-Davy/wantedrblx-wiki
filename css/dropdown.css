@@ -20,23 +20,21 @@
     visibility: hidden;
     pointer-events: none;
     position: absolute;
-    background-color: rgba(8, 8, 8, 0.96);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    background-color: var(--panel-raised);
     min-width: 195px;
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.08);
+    box-shadow: var(--shadow-panel);
     z-index: 999999;
     top: calc(100% + 6px);
     left: 0;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    border: 1px solid var(--border);
+    border-top: 1px solid var(--accent);
     flex-direction: column;
     padding: 6px 0;
     margin-top: 0;
     transform: translateY(-8px) scale(0.98);
     transition: opacity 0.16s ease, transform 0.16s cubic-bezier(0.23, 1, 0.32, 1), visibility 0.16s;
     display: flex;
-    border-radius: 8px;
+    border-radius: var(--radius-md);
 }
 
 .dropdown-content::before {
@@ -55,7 +53,8 @@
     border: none;
     border-bottom: 1px solid rgba(255, 255, 255, 0.05);
     transform: none;
-    padding: 12px 18px;
+    min-height: 44px;
+    padding: var(--space-2) var(--space-4);
     background: transparent;
     font-size: 0.75rem;
     height: auto;
@@ -65,7 +64,8 @@
     transition: background 0.15s ease, color 0.15s ease, padding-left 0.12s ease;
     box-sizing: border-box;
     position: relative;
-    letter-spacing: 1px;
+    letter-spacing: 0;
+    color: var(--fg);
     border-radius: 0;
 }
 
@@ -90,10 +90,10 @@
 }
 
 .dropdown-content .dropdown-tab:hover {
-    background-color: rgba(255, 255, 255, 0.08);
+    background-color: var(--panel);
     transform: none;
-    padding-left: 26px;
-    color: #fff;
+    color: var(--fg);
+    padding-left: var(--space-4);
 }
 
 .dropdown-content .dropdown-tab::after {
@@ -174,12 +174,13 @@ body.left-sidebar-mode .dropdown-content .dropdown-tab {
     justify-content: flex-start;
     text-align: left;
     width: 100%;
-    padding: 15px 20px;
+    min-height: 44px;
+    padding: var(--space-2) var(--space-3);
     transition: background 0.15s ease, color 0.15s ease, padding-left 0.15s ease;
 }
 
 body.left-sidebar-mode .dropdown-content .dropdown-tab:hover {
-    padding-left: 26px;
+    padding-left: var(--space-3);
 }
 
 body.left-sidebar-mode .dropdown-content .dropdown-tab::after {

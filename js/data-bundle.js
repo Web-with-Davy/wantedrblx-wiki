@@ -45,7 +45,7 @@ window.VAULTS_DATA = [
       {
         title: 'Weapon categories and records',
         paragraphs: [
-          'The index groups light and medium weapons, heavy weapons, explosives, equipment, and airdrop entries using the wiki category data. Airdrop availability and purchase availability are different: check the obtaining and price fields instead of assuming every listed weapon can be bought.'
+          'The index groups light and medium weapons, heavy weapons, explosives, equipment, and golden entries using the wiki category data. Golden availability and purchase availability are different: check the obtaining and price fields instead of assuming every listed weapon can be bought.'
         ]
       }
     ],
@@ -604,6 +604,7 @@ window.MISSIONS_BERT_AIR_SUPPORT = [
 
   {
     id: "air-support",
+    image: "air-support",
     title: "Air Support",
     location: "Police Station – Talk to Bert",
     description: "There's a lot of reasons to have a bird in the air. From rapid response to search and rescue and everything in between, a helicopter just makes everything easier.",
@@ -611,7 +612,7 @@ window.MISSIONS_BERT_AIR_SUPPORT = [
     difficulty: "EASY",
     missionType: "Bert",
     rewards: ["800 Police XP", "$30,000"],
-    tipsAndInfo: []
+    tipsAndInfo: [],
   },
 
 ];
@@ -621,6 +622,7 @@ window.MISSIONS_BERT_ALL_POINTS_BULLETIN = [
 
   {
     id: "all-points-bulletin",
+    image: "all-points-bulletin",
     title: "All Points Bulletin - Part 1",
     location: "Police Station – Talk to Bert",
     description: "These are the criminals on the Most Wanted list: they're the most dangerous of the bunch.\n\nIf you can manage to take them down, the reward is massive. Be careful though.",
@@ -638,6 +640,7 @@ window.MISSIONS_BERT_BANG_AND_CLEAR = [
 
   {
     id: "bang-and-clear",
+    image: "bang-and-clear",
     title: "Bang & Clear - Part 1",
     location: "Police Station – Talk to Bert",
     description: "Every raid is a risk: that's why we have to use every tool at our disposal. We use these non-lethal munitions to keep ourselves safe. Every once in a while a stun grenade ends up in a crib and people complain. That's life though. The baby probably had it coming to them.",
@@ -667,6 +670,7 @@ window.MISSIONS_BERT_BULLETPROOF = [
 
   {
     id: "bulletproof",
+    image: "bulletproof",
     title: "Bulletproof",
     location: "Police Station – Talk to Bert",
     description: "The real weight of your armor doesn't come from the gear and ceramic plates, it's about what it does to your mind. It's a constant, physical reminder that you might be killed today. It warps your reality - and, pretty soon, everyone looks like an enemy, like a target. And that's how you look like to everyone else.",
@@ -674,7 +678,7 @@ window.MISSIONS_BERT_BULLETPROOF = [
     difficulty: "EASY",
     missionType: "Bert",
     rewards: ["400 Police XP", "$7,500"],
-    tipsAndInfo: []
+    tipsAndInfo: [],
   },
 
 ];
@@ -683,6 +687,7 @@ window.MISSIONS_BERT_BULLETPROOF = [
 window.MISSIONS_BERT_CALLING_ALL_UNITS = [
   {
     id: "calling-all-units",
+    image: "calling-all-units",
     title: "Calling All Units",
     location: "Police Station – Talk to Bert",
     description: "We're seeing new reports of increased Syndicate activity. They're running together in bigger numbers now. You're going to need a big squad in order to deal with them safely.",
@@ -699,6 +704,7 @@ window.MISSIONS_BERT_COMMUNITY_OUTREACH = [
 
   {
     id: "community-outreach",
+    image: "community-outreach",
     title: "Community Outreach",
     location: "Police Station – Talk to Bert",
     description: "A big part of the job is putting on a friendly face for the community. Being there for your neighbors. Go out there, knock on some doors, and shake some hands. Get to know the people you're fighting for.",
@@ -706,7 +712,7 @@ window.MISSIONS_BERT_COMMUNITY_OUTREACH = [
     difficulty: "EASY",
     missionType: "Bert",
     rewards: ["150 Police XP", "$3,000"],
-    tipsAndInfo: []
+    tipsAndInfo: [],
   },
 
 ];
@@ -716,6 +722,7 @@ window.MISSIONS_BERT_CON_AIR = [
 
   {
     id: "con-air",
+    image: "con-air",
     title: "Con Air",
     location: "Police Station – Talk to Bert",
     description: "We need you down at the airport ASAP: there's been a hijacking. A crew snuck into the cargo plane as it was refueling and took the controls.\n\nMake your way on before takeoff and thwart the robbery before they get away with the plane and everything in it.",
@@ -723,7 +730,7 @@ window.MISSIONS_BERT_CON_AIR = [
     difficulty: "HARD",
     missionType: "Bert",
     rewards: ["1,100 Police XP", "$60,000"],
-    tipsAndInfo: []
+    tipsAndInfo: [],
   },
 
 ];
@@ -733,6 +740,7 @@ window.MISSIONS_BERT_COP_KILLER = [
 
   {
     id: "cop-killer",
+    image: "cop-killer",
     title: "Cop Killer",
     location: "Police Station – Talk to Bert",
     description: "Cops aren't exactly popular. You never know who has it out for you. If you're not looking over your shoulder, one day someone will walk right up and shoot you in the back.",
@@ -740,7 +748,7 @@ window.MISSIONS_BERT_COP_KILLER = [
     difficulty: "EASY",
     missionType: "Bert",
     rewards: ["400 Police XP", "$7,500"],
-    tipsAndInfo: []
+    tipsAndInfo: [],
   },
 
 ];
@@ -750,6 +758,7 @@ window.MISSIONS_BERT_COUNTER_INTEL = [
 
   {
     id: "counter-intel",
+    image: "counter-intel",
     title: "Counter-Intel",
     location: "Police Station – Talk to Bert",
     description: "Ofy is an agent of a much larger criminal organization known as the Syndicate. We need to learn more, so it is time for you to go undercover. Infiltrate the Syndicate hideout and make a copy of any useful information you find.",
@@ -764,9 +773,9 @@ window.MISSIONS_BERT_COUNTER_INTEL = [
 
 /* --- js/data/missions/Bert/dirty-money.js --- */
 window.MISSIONS_BERT_DIRTY_MONEY = [
-
   {
     id: "dirty-money-1",
+    image: "dirty-money-1",
     title: "Dirty Money - Part 1",
     location: "Police Station – Talk to Bert",
     description: "The intel you gathered suggests that Buck Moneymaker has ties to the Syndicate. He owns two banks: one downtown and one smaller bank in the Badlands. Raid them both.",
@@ -774,10 +783,11 @@ window.MISSIONS_BERT_DIRTY_MONEY = [
     difficulty: "EASY",
     missionType: "Bert",
     rewards: ["500 Police XP", "$5,000"],
-    tipsAndInfo: []
+    tipsAndInfo: [],
   },
   {
     id: "dirty-money-2",
+    image: "dirty-money-2",
     title: "Dirty Money - Part 2",
     location: "Police Station – Talk to Bert",
     description: "A lot of money moves through this city - and not all of it is legitimate. Seize the inventory manifests for the Jewelry Store and the City Port. Let's see what they're hiding.",
@@ -785,10 +795,11 @@ window.MISSIONS_BERT_DIRTY_MONEY = [
     difficulty: "EASY",
     missionType: "Bert",
     rewards: ["750 Police XP", "$10,500"],
-    tipsAndInfo: []
+    tipsAndInfo: [],
   },
   {
     id: "dirty-money-3",
+    image: "dirty-money-3",
     title: "Dirty Money - Part 3",
     location: "Police Station – Talk to Bert",
     description: "Buck is using the bank to launder his dirty money. Every so often he gets a big shipment of rare jewels and stores them in the main vault downtown. Raid the vault and bring back any evidence you find.",
@@ -796,7 +807,7 @@ window.MISSIONS_BERT_DIRTY_MONEY = [
     difficulty: "EASY",
     missionType: "Bert",
     rewards: ["1,500 Police XP", "$50,500"],
-    tipsAndInfo: []
+    tipsAndInfo: [],
   },
 ];
 
@@ -805,6 +816,7 @@ window.MISSIONS_BERT_FIRST_RESPONDER = [
 
   {
     id: "first-responder",
+    image: "first-responder",
     title: "First Responder - Part 1",
     location: "Police Station – Talk to Bert",
     description: "Sometimes you're gonna be first on the scene. You won't have time to wait - you'll just have to act. People will need you to step up. Their lives will be in your hands.",
@@ -847,6 +859,7 @@ window.MISSIONS_BERT_HOT_PURSUIT = [
 
   {
     id: "hot-pursuit",
+    image: "hot-pursuit",
     title: "Hot Pursuit",
     location: "Police Station – Talk to Bert",
     description: "If you want to be effective in a high speed chase, you're going to have to master the pit maneuver. Position yourself behind their vehicle and slam their rear: they'll go spinning.",
@@ -854,7 +867,7 @@ window.MISSIONS_BERT_HOT_PURSUIT = [
     difficulty: "EASY",
     missionType: "Bert",
     rewards: ["150 Police XP", "$3,000"],
-    tipsAndInfo: []
+    tipsAndInfo: [],
   },
 
 ];
@@ -864,6 +877,7 @@ window.MISSIONS_BERT_INTRODUCTION = [
 
   {
     id: "introduction-bert",
+    image: "introduction-bert",
     title: "Introduction - Bert",
     location: "Police Station – Talk to Bert",
     description: "Bert is the Captain of the Oasis City Police. Word is he's been looking for you specifically. Go meet him up at the Police Station and see what he wants. If it was that bad, you'd be in cuffs already.",
@@ -871,7 +885,7 @@ window.MISSIONS_BERT_INTRODUCTION = [
     difficulty: "EASY",
     missionType: "Bert",
     rewards: ["150 Police XP", "$10,000"],
-    tipsAndInfo: []
+    tipsAndInfo: [],
   },
 
 ];
@@ -881,6 +895,7 @@ window.MISSIONS_BERT_LOSS_PREVENTION = [
 
   {
     id: "loss-prevention",
+    image: "loss-prevention",
     title: "Loss Prevention - Part 1",
     location: "Police Station – Talk to Bert",
     description: "We got a tip that a crew is going to hit the Pear Store. Go stake it out and roll in when they least expect it.",
@@ -910,6 +925,7 @@ window.MISSIONS_BERT_NIGHT_SHIFT = [
 
   {
     id: "night-shift",
+    image: "night-shift",
     title: "Night Shift",
     location: "Police Station – Talk to Bert",
     description: "Night-time is when all the real dangerous types come out. You're going to have to keep your wits about you. Go take a look around downtown at night and you'll see what I mean.",
@@ -917,7 +933,7 @@ window.MISSIONS_BERT_NIGHT_SHIFT = [
     difficulty: "EASY",
     missionType: "Bert",
     rewards: ["900 Police XP", "$50,000"],
-    tipsAndInfo: []
+    tipsAndInfo: [],
   },
 
 ];
@@ -927,6 +943,7 @@ window.MISSIONS_BERT_OASIS_EIGHT = [
 
   {
     id: "oasis-eight",
+    image: "oasis-eight",
     title: "Oasis Eight",
     location: "Police Station – Talk to Bert",
     description: "There's a robbery in progress at the jewelry store. Manager tells us they're after the store's most prized possession: a huge diamond. Get down there and stop them before it's too late.",
@@ -934,7 +951,7 @@ window.MISSIONS_BERT_OASIS_EIGHT = [
     difficulty: "MEDIUM",
     missionType: "Bert",
     rewards: ["1,400 Police XP", "$100,000"],
-    tipsAndInfo: []
+    tipsAndInfo: [],
   },
 
 ];
@@ -944,6 +961,7 @@ window.MISSIONS_BERT_OFFICER_DOWN = [
 
   {
     id: "officer-down",
+    image: "officer-down",
     title: "Officer Down - Part 1",
     location: "Police Station – Talk to Bert",
     description: "Fight or flight. That's when your stomach overrides your brain - and forces you to act. No matter how bad it looks, no matter how afraid you get: never leave your brothers and sisters behind. That's our code.",
@@ -961,6 +979,7 @@ window.MISSIONS_BERT_ON_PATROL = [
 
   {
     id: "on-patrol",
+    image: "on-patrol",
     title: "On Patrol - Part 1",
     location: "Police Station – Talk to Bert",
     description: "You're only as effective as the man sitting next to you. Surround yourself with the best and you will become the best. Build a crew of people that have your back, soldiers you trust. Then you'll be invincible.",
@@ -1016,6 +1035,7 @@ window.MISSIONS_BERT_ON_PATROL = [
 window.MISSIONS_BERT_POLICE_SHARPSHOOTER = [
   {
     id: "police-sharpshooter",
+    image: "police-sharpshooter",
     title: "Police Sharpshooter - Part 1",
     location: "Police Station – Talk to Bert",
     description: "It's time to prove your marksmanship. Take out targets from over 100m away using a high-powered rifle. You know what Whitman and Oswald had in common? They were both marine snipers, trained right here in the U.S. of A. With a little training, you'll be able to do the same thing.",
@@ -1032,6 +1052,7 @@ window.MISSIONS_BERT_PUBLIC_RELATIONS = [
 
   {
     id: "public-relations-1",
+    image: "public-relations-1",
     title: "Public Relations - Part 1",
     location: "Police Station – Talk to Bert",
     description: "It's time to trade in that boring cruiser of yours for something more exciting. Our image, as a department, is important. What else are we going to do with all that tax money?",
@@ -1044,6 +1065,7 @@ window.MISSIONS_BERT_PUBLIC_RELATIONS = [
 
   {
     id: "public-relations-2",
+    image: "public-relations-2",
     title: "Public Relations - Part 2",
     location: "Police Station – Talk to Bert",
     description: "It's time to trade in that boring cruiser of yours for something more exciting. Our image, as a department, is important. What else are we going to do with all that tax money?",
@@ -1056,6 +1078,7 @@ window.MISSIONS_BERT_PUBLIC_RELATIONS = [
 
   {
     id: "public-relations-3",
+    image: "public-relations-3",
     title: "Public Relations - Part 3",
     location: "Police Station – Talk to Bert",
     description: "It's time to trade in that boring cruiser of yours for something more exciting. Our image, as a department, is important. What else are we going to do with all that tax money?",
@@ -1068,6 +1091,7 @@ window.MISSIONS_BERT_PUBLIC_RELATIONS = [
 
   {
     id: "public-relations-4",
+    image: "public-relations-4",
     title: "Public Relations - Part 4",
     location: "Police Station – Talk to Bert",
     description: "It's time to trade in that boring cruiser of yours for something more exciting. Our image, as a department, is important. What else are we going to do with all that tax money?",
@@ -1084,6 +1108,7 @@ window.MISSIONS_BERT_ROUGH_CARGO = [
 
   {
     id: "rough-cargo",
+    image: "rough-cargo",
     title: "Rough Cargo",
     location: "Police Station – Talk to Bert",
     description: "Word around town is the Syndicate is going after military airdrops. We can't let them get access to that kind of hardware. Go to the airport and seize the flight log so we can make it there first.",
@@ -1091,7 +1116,7 @@ window.MISSIONS_BERT_ROUGH_CARGO = [
     difficulty: "EASY",
     missionType: "Bert",
     rewards: ["1700 Police XP", "$100,000"],
-    tipsAndInfo: []
+    tipsAndInfo: [],
   },
 
 ];
@@ -1101,6 +1126,7 @@ window.MISSIONS_BERT_SEARCH_AND_SEIZURE = [
 
   {
     id: "search-and-seizure",
+    image: "search-and-seizure",
     title: "Search & Seizure - Part 1",
     location: "Police Station – Talk to Bert",
     description: "These scumbags are just running around with bags of stolen gear - as if we don't have eyes. Go out there and shake them down. If they ask you for a warrant, just give me a call.",
@@ -1108,7 +1134,7 @@ window.MISSIONS_BERT_SEARCH_AND_SEIZURE = [
     difficulty: "EASY",
     missionType: "Bert",
     rewards: ["800 Police XP", "$5,000"],
-    tipsAndInfo: []
+    tipsAndInfo: [],
   },
 
 ];
@@ -1118,6 +1144,7 @@ window.MISSIONS_BERT_SERVICE_FEE = [
 
   {
     id: "service-fee",
+    image: "service-fee",
     title: "Service Fee",
     location: "Police Station – Talk to Bert",
     description: "Gas station ATMs are a prime target for criminals. It's easy money - until you get caught. Patrol gas stations and look for any suspicious activity.",
@@ -1125,7 +1152,7 @@ window.MISSIONS_BERT_SERVICE_FEE = [
     difficulty: "EASY",
     missionType: "Bert",
     rewards: ["150 Police XP", "$3,000"],
-    tipsAndInfo: []
+    tipsAndInfo: [],
   },
 
 ];
@@ -1135,6 +1162,7 @@ window.MISSIONS_BERT_SMASH_AND_GRAB = [
 
   {
     id: "smash-and-grab",
+    image: "smash-and-grab",
     title: "Smash & Grab - Part 1",
     location: "Police Station – Talk to Bert",
     description: "Suit up: we received another call. Jewelry heist in progress. Armed suspects. Bring them back in cuffs, and don't forget the jewelry either.",
@@ -1142,7 +1170,7 @@ window.MISSIONS_BERT_SMASH_AND_GRAB = [
     difficulty: "EASY",
     missionType: "Bert",
     rewards: ["400 Police XP", "$5,000"],
-    tipsAndInfo: []
+    tipsAndInfo: [],
   },
 
 ];
@@ -1152,6 +1180,7 @@ window.MISSIONS_BERT_STOLEN_GOODS = [
 
   {
     id: "stolen-goods",
+    image: "stolen-goods",
     title: "Stolen Goods",
     location: "Police Station – Talk to Bert",
     description: "We received a tip about a shady pawn shop peddling stolen goods. I've had my eyes on this spineless crook for a while. Go down there and sweat him.",
@@ -1159,7 +1188,7 @@ window.MISSIONS_BERT_STOLEN_GOODS = [
     difficulty: "EASY",
     missionType: "Bert",
     rewards: ["150 Police XP", "$3,000"],
-    tipsAndInfo: []
+    tipsAndInfo: [],
   },
 
 ];
@@ -1169,6 +1198,7 @@ window.MISSIONS_BERT_TACTICAL_UNIT = [
 
   {
     id: "tactical-unit",
+    image: "tactical-unit",
     title: "Tactical Unit",
     location: "Police Station – Talk to Bert",
     description: "It's time to familiarize yourself with special weapons and tactics, S.W.A.T.\n\nHostage rescue. High-risk warrants and standoffs. Counter-terrorism. These all require specialized tools, and a unique approach.",
@@ -1176,7 +1206,7 @@ window.MISSIONS_BERT_TACTICAL_UNIT = [
     difficulty: "EASY",
     missionType: "Bert",
     rewards: ["900 Police XP", "$50,000"],
-    tipsAndInfo: []
+    tipsAndInfo: [],
   },
 
 ];
@@ -1186,6 +1216,7 @@ window.MISSIONS_BERT_THE_ITALIAN_JOB = [
 
   {
     id: "the-italian-job",
+    image: "the-italian-job",
     title: "The Italian Job",
     location: "Police Station – Talk to Bert",
     description: "We got a call of a heist happening downtown at the central bank. Gold is their target - don't let them get away.",
@@ -1193,7 +1224,7 @@ window.MISSIONS_BERT_THE_ITALIAN_JOB = [
     difficulty: "MEDIUM",
     missionType: "Bert",
     rewards: ["600 Police XP", "$20,000"],
-    tipsAndInfo: []
+    tipsAndInfo: [],
   },
 
 ];
@@ -1203,6 +1234,7 @@ window.MISSIONS_BERT_WHEN_PIGS_FLY = [
 
   {
     id: "when-pigs-fly",
+    image: "when-pigs-fly",
     title: "When Pigs Fly",
     location: "Police Station – Talk to Bert",
     description: "Criminals freeze up when the spotlight is on them. They hear the loudspeaker and the dogs and they know their time is up. Where do you even go when we're bearing down on you from the sky like that?",
@@ -1210,7 +1242,7 @@ window.MISSIONS_BERT_WHEN_PIGS_FLY = [
     difficulty: "MEDIUM",
     missionType: "Bert",
     rewards: ["1,400 Police XP", "$300,000"],
-    tipsAndInfo: []
+    tipsAndInfo: [],
   },
 
 ];
@@ -1220,6 +1252,7 @@ window.MISSIONS_CHRISTMAS_JINGLE_BALLS = [
 
   {
     id: "jingle-balls",
+    image: "jingle-balls",
     title: "Jingle Balls - Part 1",
     location: "Park – Talk to Santa",
     description: "Mrs. Claus doesn't think our tree is fancy enough... In the spirit of Christmas, can you find me some ornaments?",
@@ -1250,6 +1283,7 @@ window.MISSIONS_CHRISTMAS_SANTAS_HELPER = [
 
   {
     id: "santas-helper",
+    image: "santas-helper",
     title: "Santas Helper",
     location: "Park – Talk to Santa",
     description: "I was flying over the mountains into the city and a gust of wind knocked my sleigh and presents out of the sky! Please, help me find them! Christmas depends on it!",
@@ -1257,7 +1291,7 @@ window.MISSIONS_CHRISTMAS_SANTAS_HELPER = [
     difficulty: "CHRISTMAS",
     missionType: "Christmas",
     rewards: ["$25,000"],
-    tipsAndInfo: []
+    tipsAndInfo: [],
   },
 
 ];
@@ -1267,6 +1301,7 @@ window.MISSIONS_CHRISTMAS_TOY_DRIVE = [
 
   {
     id: "1-toy-drive",
+    image: "1-toy-drive",
     title: "Toy Drive- Part 1",
     location: "Park – Talk to Santa",
     description: "It turns out there were some priceless toys in this year's presents that I can't afford to lose. Bring them back to me and I'll make it worth your while!",
@@ -1274,11 +1309,12 @@ window.MISSIONS_CHRISTMAS_TOY_DRIVE = [
     difficulty: "CHRISTMAS",
     missionType: "Christmas",
     rewards: ["$60,000", "LED Reindeer Furniture"],
-    tipsAndInfo: []
+    tipsAndInfo: [],
   },
 
   {
     id: "2-toy-drive",
+    image: "2-toy-drive",
     title: "Toy Drive - Part 2",
     location: "Park – Talk to Santa",
     description: "Kids are getting more and more spoiled every year! These toys will be harder to find, but I'll put in a good word for you with the Easter Bunny if you succeed!",
@@ -1286,7 +1322,7 @@ window.MISSIONS_CHRISTMAS_TOY_DRIVE = [
     difficulty: "CHRISTMAS",
     missionType: "Christmas",
     rewards: ["$100,000", "Snowflake Rims"],
-    tipsAndInfo: []
+    tipsAndInfo: [],
   },
 
 ];
@@ -1296,6 +1332,7 @@ window.MISSIONS_DAN_FORBIDDEN_MEAT = [
 
   {
     id: "forbidden-meat",
+    image: "forbidden-meat",
     title: "Forbidden Meat",
     location: "Dans Diner – Talk to Dan",
     description: "Business has been rough lately: meat prices have skyrocketed. If you can help find an alternative supply, we'll be able to stay open. Find a good meat source, and use the grinder in the back room to see if it makes for good burger meat.",
@@ -1303,7 +1340,7 @@ window.MISSIONS_DAN_FORBIDDEN_MEAT = [
     difficulty: "MEDIUM",
     missionType: "Dan",
     rewards: ["$20,000", "Meat Grinder Furniture"],
-    tipsAndInfo: []
+    tipsAndInfo: [],
   },
 
 ];
@@ -1313,6 +1350,7 @@ window.MISSIONS_EASTER_SYNDICEGG = [
 
   {
     id: "syndicegg",
+    image: "syndicegg",
     title: "Syndicegg",
     location: "Park – Talk to The Easter Bunny",
     description: "Word around town is you've been looking for eggs. I can hook you up, but you're going to need to do some stuff for me first.",
@@ -1320,7 +1358,7 @@ window.MISSIONS_EASTER_SYNDICEGG = [
     difficulty: "EASTER",
     missionType: "Easter",
     rewards: [],
-    tipsAndInfo: []
+    tipsAndInfo: [],
   },
 
 ];
@@ -1330,6 +1368,7 @@ window.MISSIONS_EASTER_THE_EGG_HUNT = [
 
   {
     id: "the-egg-hunt",
+    image: "the-egg-hunt",
     title: "The Egg Hunt - Part 1",
     location: "Park – Talk to The Easter Bunny",
     description: "i'm looking for my eggs, have you seen them??? i've been looking all over!! if you can find them, i have lots of cool rewards!!! :O",
@@ -1373,6 +1412,7 @@ window.MISSIONS_ERIK_ARTISAN = [
 
   {
     id: "artisan",
+    image: "artisan",
     title: "Artisan - Part 1",
     location: "Criminal Outpost – Talk to Erik",
     description: "I've been brainstorming some ideas for gun modifications, but I'm too busy to test them myself. I want you to follow these instructions exactly, test them out, and then get back to me: Mod UMP 45 with Holographic Sight and a Tactical Laser.",
@@ -1481,6 +1521,7 @@ window.MISSIONS_GAME_BANK_HEIST = [
 
   {
     id: "bank-heist",
+    image: "bank-heist",
     title: "Bank Heist",
     location: "Tutorial",
     description: "We've been watching you. Don't know who we are? Good, let's keep it that way for now. If you want to be a real criminal, you're going to have to prove you're worthy by doing a big job. Hit the central bank downtown and that will get you our respect.",
@@ -1488,7 +1529,7 @@ window.MISSIONS_GAME_BANK_HEIST = [
     difficulty: "EASY",
     missionType: "Game",
     rewards: ["$5,000"],
-    tipsAndInfo: []
+    tipsAndInfo: [],
   },
 
 ];
@@ -1498,6 +1539,7 @@ window.MISSIONS_GAME_GET_ROLLING = [
 
   {
     id: "get-rolling",
+    image: "get-rolling",
     title: "Get Rolling",
     location: "Tutorial",
     description: "Navigating the terrain of the Oasis is challenging, so let's get you a new set of wheels. Go to the Bayview Dealership and ask for Cody. He'll be expecting you.",
@@ -1505,6 +1547,102 @@ window.MISSIONS_GAME_GET_ROLLING = [
     difficulty: "EASY",
     missionType: "Game",
     rewards: ["$5,000"],
+    tipsAndInfo: [],
+  },
+
+];
+
+/* --- js/data/missions/Military/introduction.js --- */
+window.MISSIONS_MILITARY_INTRODUCTION = [
+
+  {
+    id: "introduction-chief",
+    image: "introduction-chief",
+    title: "Introduction - Chief",
+    location: "Fort Emberreach – Talk to Chief",
+    description: "Chief is the leader of the military cell at Fort Emberreach. Rumor has it he's the one who took over things there after the Vortex corporation abandoned the base. Go to Fort Emberreach and establish contact.",
+    howToComplete: "Go to Fort Emberreach and talk to Chief",
+    difficulty: "EASY",
+    missionType: "Military",
+    rewards: ["150 Military XP", "$10,000"],
+    tipsAndInfo: [],
+  },
+
+];
+
+/* --- js/data/missions/Military/restore-power.js --- */
+window.MISSIONS_MILITARY_RESTORE_POWER = [
+
+  {
+    id: "restore-power",
+    image: "restore-power",
+    title: "Restore Power - Part 1",
+    location: "Fort Emberreach – Talk to Chief",
+    description: "We need you to spearhead our bunker assault – right now it's impossible for us to maneuver down there. Get in there, get the power on, and clear us a path.",
+    howToComplete: "Locate Bunker 01; Restore floor power",
+    difficulty: "MEDIUM",
+    missionType: "Military",
+    rewards: ["250 Military XP", "$7,500"],
+    tipsAndInfo: []
+  },
+  {
+    id: "restore-power-2",
+    image: "restore-power-2",
+    title: "Restore Power - Part 2",
+    location: "Fort Emberreach – Talk to Chief",
+    description: "We need you to spearhead our bunker assault – right now it's impossible for us to maneuver down there. Get in there, get the power on, and clear us a path.",
+    howToComplete: "Reach Floor 2; Power on all 6 electrical panels",
+    difficulty: "MEDIUM",
+    missionType: "Military",
+    rewards: ["400 Military XP", "$12,000"],
+    tipsAndInfo: []
+  }
+
+];
+
+/* --- js/data/missions/Military/supply-hunt.js --- */
+window.MISSIONS_MILITARY_SUPPLY_HUNT = [
+
+  {
+    id: "supply-hunt",
+    image: "supply-hunt",
+    title: "Supply Hunt",
+    location: "Fort Emberreach – Talk to Chief",
+    description: "We're stretched thin down there: our supply chain isn't looking so hot. We're going to have to cannibalize the bunker for supplies. Break open those storage crates and let's see what we can find.",
+    howToComplete: "Open 40 Green Military Cargo Crates; Open 5 Red Military Cargo Crates",
+    difficulty: "MEDIUM",
+    missionType: "Military",
+    rewards: ["300 Military XP", "$6,000"],
+    tipsAndInfo: [],
+  },
+
+];
+
+/* --- js/data/missions/Military/tank-buster.js --- */
+window.MISSIONS_MILITARY_TANK_BUSTER = [
+
+  {
+    id: "tank-buster",
+    image: "tank-buster",
+    title: "Tank Buster - Part 1",
+    location: "Fort Emberreach – Talk to Chief",
+    description: "We've got a problem: a big one. After Vortex pulled out, they left their stupid automated defense tank behind. We can't make a move on the bunker until we take that thing out. Hit it hard: aim for the sides and back corners, it will do the trick.",
+    howToComplete: "Kill the Fort Emberreach tank 1 time",
+    difficulty: "MEDIUM",
+    missionType: "Military",
+    rewards: ["200 Military XP", "$3,000"],
+    tipsAndInfo: [],
+  },
+  {
+    id: "tank-buster-2",
+    image: "tank-buster",
+    title: "Tank Buster - Part 2",
+    location: "Fort Emberreach – Talk to Chief",
+    description: "We've got a problem: a big one. After Vortex pulled out, they left their stupid automated defense tank behind. We can't make a move on the bunker until we take that thing out. Hit it hard: aim for the sides and back of it with explosives. It'll do the trick.",
+    howToComplete: "Kill the Fort Emberreach tank 5 times",
+    difficulty: "MEDIUM",
+    missionType: "Military",
+    rewards: ["500 Military XP", "$8,000"],
     tipsAndInfo: []
   },
 
@@ -1515,6 +1653,7 @@ window.MISSIONS_SIR_B_CONTRABAND = [
 
   {
     id: "contraband",
+    image: "contraband",
     title: "Contraband - Part 1",
     location: "Criminal Outpost – Talk to Sir. B",
     description: "We have some clients looking to procure powerful firearms. Ghost guns only, no serial numbers, nothing store bought. When you find them, sell them to Rod at the port. He'll facilitate the transaction.",
@@ -1571,6 +1710,7 @@ window.MISSIONS_SIR_B_CRIME_SQUAD = [
 
   {
     id: "crime-squad",
+    image: "crime-squad",
     title: "Crime Squad - Part 1",
     location: "Criminal Outpost – Talk to Sir. B",
     description: "The Syndicate is growing - it's time you become a squad leader. Recruit others to the cause. We're going to need all the help we can get.",
@@ -1640,6 +1780,7 @@ window.MISSIONS_SIR_B_DATA_DISK = [
 
   {
     id: "data-disk",
+    image: "data-disk",
     title: "Data Disk",
     location: "Criminal Outpost – Talk to Sir. B",
     description: "One of my agents was en route with critical information when their plane suddenly crash-landed... no survivors. The plane went down somewhere around Frostspire Summit. Find out what happened and retrieve the data.",
@@ -1657,6 +1798,7 @@ window.MISSIONS_SIR_B_DIAMONDS_AND_PEARLS = [
 
   {
     id: "diamonds-and-pearls",
+    image: "diamonds-and-pearls",
     title: "Diamonds And Pearls",
     location: "Criminal Outpost – Talk to Sir. B",
     description: "Another order for Ofy. Sell a bag to Ofy containing 6 Pearl Necklaces and 2 Diamonds - all at once.",
@@ -1664,7 +1806,7 @@ window.MISSIONS_SIR_B_DIAMONDS_AND_PEARLS = [
     difficulty: "HARD",
     missionType: "Sir. B",
     rewards: ["2,200 Syndicate XP", "$50,000"],
-    tipsAndInfo: []
+    tipsAndInfo: [],
   },
 
 ];
@@ -1674,6 +1816,7 @@ window.MISSIONS_SIR_B_FENCE = [
 
   {
     id: "fence",
+    image: "fence",
     title: "Fence - Part 1",
     location: "Criminal Outpost – Talk to Sir. B",
     description: "You're gonna need connections to survive and make a name for yourself as a criminal. Money talks. Work with my associate Ofy and sell $10,000 worth of stolen goods through the pawn shop.",
@@ -1704,6 +1847,7 @@ window.MISSIONS_SIR_B_FRONT_TOWARD_ENEMY = [
 
   {
     id: "front-toward-enemy",
+    image: "front-toward-enemy",
     title: "Front Toward Enemy",
     location: "Criminal Outpost – Talk to Sir. B",
     description: "We're going to need some more firepower. Establish a broker contract for the purchase of RPG-7 rocket launchers.",
@@ -1711,7 +1855,7 @@ window.MISSIONS_SIR_B_FRONT_TOWARD_ENEMY = [
     difficulty: "MEDIUM",
     missionType: "Sir. B",
     rewards: ["600 Syndicate XP", "$20,000"],
-    tipsAndInfo: []
+    tipsAndInfo: [],
   },
 
 ];
@@ -1721,6 +1865,7 @@ window.MISSIONS_SIR_B_FUEL_DEPOT = [
 
   {
     id: "fuel-depot",
+    image: "fuel-depot",
     title: "Fuel Depot",
     location: "Criminal Outpost – Talk to Sir. B",
     description: "We've been in the shadows for far too long. I think it's time we come out of hiding. I want to put a real scare into those cops, so let's make some fireworks. Fuel Tankers are the target. You'll need explosives to really make them go boom. Find 3 different tankers and light them up.",
@@ -1738,6 +1883,7 @@ window.MISSIONS_SIR_B_GEM_COLLECTOR = [
 
   {
     id: "gem-collector",
+    image: "gem-collector",
     title: "Gem Collector - Part 1",
     location: "Criminal Outpost – Talk to Sir. B",
     description: "There's high demand for rare gems on the black market. If you can bring me some, I'll make it worth your while.",
@@ -1807,6 +1953,7 @@ window.MISSIONS_SIR_B_GOING_LOUD = [
 
   {
     id: "going-loud",
+    image: "going-loud",
     title: "Going Loud",
     location: "Criminal Outpost – Talk to Sir. B",
     description: "The Syndicate is at war. We need to strike the police before they strike us. Take out 8 officers and don't get caught. Show them we're serious.",
@@ -1814,7 +1961,7 @@ window.MISSIONS_SIR_B_GOING_LOUD = [
     difficulty: "EASY",
     missionType: "Sir. B",
     rewards: ["600 Syndicate XP", "$7,000"],
-    tipsAndInfo: []
+    tipsAndInfo: [],
   },
 
 ];
@@ -1824,6 +1971,7 @@ window.MISSIONS_SIR_B_HIDDEN_CARGO = [
 
   {
     id: "hidden-cargo",
+    image: "hidden-cargo",
     title: "Hidden Cargo",
     location: "Criminal Outpost – Talk to Sir. B",
     description: "We received word that the government has a special order on the manifest at the cargo port sometime today. Go to the port and find what they're hiding.",
@@ -1841,6 +1989,7 @@ window.MISSIONS_SIR_B_INCRIMINATING_DATA = [
 
   {
     id: "incriminating-data",
+    image: "incriminating-data",
     title: "Incriminating Data",
     location: "Criminal Outpost – Talk to Sir. B",
     description: "From what I could decrypt on the disk, members of the city's government are implicated in some shady dealings - things they don't want to come to light. They'll do anything to keep the word from getting out, including going to war with The Syndicate. We need more evidence so we can stop them.",
@@ -1858,6 +2007,7 @@ window.MISSIONS_SIR_B_LIGHTS_OUT = [
 
   {
     id: "lights-out",
+    image: "lights-out",
     title: "Lights Out",
     location: "Criminal Outpost – Talk to Sir. B",
     description: "We don't want the cops sniffing around our business, so let's hit them where it hurts. Disable three of their cruisers; that'll keep them from interfering with our operations. Don't get caught.",
@@ -1875,6 +2025,7 @@ window.MISSIONS_SIR_B_LOCKPICKER = [
 
   {
     id: "lockpicker",
+    image: "lockpicker",
     title: "Lockpicker - Part 1",
     location: "Criminal Outpost – Talk to Sir. B",
     description: "A real professional is one who can open a safe without destroying it. You did well with the last job, this time I want you to go after luxury homes. Rich people only. Search their houses, porches, garages and crack any safes you find.",
@@ -1918,6 +2069,7 @@ window.MISSIONS_SIR_B_MOST_WANTED = [
 
   {
     id: "most-wanted",
+    image: "most-wanted",
     title: "Most Wanted",
     location: "Criminal Outpost – Talk to Sir. B",
     description: "Word of your exploits has gotten around - Captain Bert has put an APB out on you. Don't let them catch you. Escape and lay low for awhile.",
@@ -1935,6 +2087,7 @@ window.MISSIONS_SIR_B_NIGHTSTALKER = [
 
   {
     id: "nightstalker",
+    image: "nightstalker",
     title: "Nightstalker",
     location: "Criminal Outpost – Talk to Sir. B",
     description: "It's time to clean house. Operating under the cover of darkness gives us the element of surprise. Kill anyone you deem dangerous to The Syndicate.",
@@ -1942,7 +2095,7 @@ window.MISSIONS_SIR_B_NIGHTSTALKER = [
     difficulty: "MEDIUM",
     missionType: "Sir. B",
     rewards: ["1,000 Syndicate XP", "$100,000"],
-    tipsAndInfo: []
+    tipsAndInfo: [],
   },
 
 ];
@@ -1952,6 +2105,7 @@ window.MISSIONS_SIR_B_OASIS_ELEVEN = [
 
   {
     id: "oasis-eleven",
+    image: "oasis-eleven",
     title: "Oasis Eleven - Part 1",
     location: "Criminal Outpost – Talk to Sir. B",
     description: "Every so often, a huge shipment of valuables comes through the bank. We have intel that a shipment of gold is coming through soon. Break in, get the gold, and get out.",
@@ -2021,6 +2175,7 @@ window.MISSIONS_SIR_B_ONE_MANS_TRASH = [
 
   {
     id: "one-mans-trash",
+    image: "one-mans-trash",
     title: "One Man's Trash",
     location: "Criminal Outpost – Talk to Sir. B",
     description: "Sometimes you find things where you least expect them...",
@@ -2028,7 +2183,7 @@ window.MISSIONS_SIR_B_ONE_MANS_TRASH = [
     difficulty: "HARD",
     missionType: "Sir. B",
     rewards: ["2,200 Syndicate XP", "$100,000"],
-    tipsAndInfo: []
+    tipsAndInfo: [],
   },
 
 ];
@@ -2038,6 +2193,7 @@ window.MISSIONS_SIR_B_PAYDAY = [
 
   {
     id: "payday",
+    image: "payday",
     title: "Payday",
     location: "Criminal Outpost – Talk to Sir. B",
     description: "You're becoming a real pro... Let's try a bigger heist. Steal $50,000 from the bank vault. Don't forget about the gold.",
@@ -2055,6 +2211,7 @@ window.MISSIONS_SIR_B_PHANTOM = [
 
   {
     id: "phantom",
+    image: "phantom",
     title: "Phantom",
     location: "Criminal Outpost – Talk to Sir. B",
     description: "If you want to be a top criminal, you're going to need speed. The Spectre is best in class: engine, aerodynamics, the works.",
@@ -2062,7 +2219,7 @@ window.MISSIONS_SIR_B_PHANTOM = [
     difficulty: "HARD",
     missionType: "Sir. B",
     rewards: ["1,600 Syndicate XP", "$500,000"],
-    tipsAndInfo: []
+    tipsAndInfo: [],
   },
 
 ];
@@ -2072,6 +2229,7 @@ window.MISSIONS_SIR_B_RING_COLLECTOR = [
 
   {
     id: "ring-collector",
+    image: "ring-collector",
     title: "Ring Collector - Part 1",
     location: "Criminal Outpost – Talk to Sir. B",
     description: "Expensive rings fetch a high price on the black market. A client of mine wants some samples - could be a lucrative deal for both of us.",
@@ -2089,6 +2247,7 @@ window.MISSIONS_SIR_B_SILK_ROAD = [
 
   {
     id: "silk-road",
+    image: "silk-road",
     title: "Silk Road",
     location: "Criminal Outpost – Talk to Sir. B",
     description: "Cash isn't always king.We might want to investigate alternate sources of moving money around, ones that won't alert the feds. I want to run a little experiment, bring me 4 bitcoins and 4 GPUs.",
@@ -2105,6 +2264,7 @@ window.MISSIONS_SIR_B_SMUGGLER = [
 
   {
     id: "smuggler",
+    image: "smuggler",
     title: "Smuggler - Part 1",
     location: "Criminal Outpost – Talk to Sir. B",
     description: "You're trusted now. From now on, bring all stolen goods to me. I'll pay a hefty premium, double what Ofy was paying. For your trouble.",
@@ -2200,6 +2360,7 @@ window.MISSIONS_SIR_B_STEALTH_PILOT = [
 
   {
     id: "stealth-pilot",
+    image: "stealth-pilot",
     title: "Stealth Pilot",
     location: "Criminal Outpost – Talk to Sir. B",
     description: "The Syndicate needs a vehicle that can conduct airborne raids. Go speak to Davis, our contact at the heliport. He'll walk you through the licensing and red tape.",
@@ -2207,7 +2368,7 @@ window.MISSIONS_SIR_B_STEALTH_PILOT = [
     difficulty: "MEDIUM",
     missionType: "Sir. B",
     rewards: ["1,400 Syndicate XP", "$300,000"],
-    tipsAndInfo: []
+    tipsAndInfo: [],
   },
 
 ];
@@ -2217,6 +2378,7 @@ window.MISSIONS_SIR_B_SUBMARINER = [
 
   {
     id: "submariner",
+    image: "submariner",
     title: "Submariner",
     location: "Criminal Outpost – Talk to Sir. B",
     description: "This time the bulk order is going to Ofy. Ofy has a client who is in need of some new fancy watches. Sell Ofy a bag containing 3 Rollies, all at once.",
@@ -2224,7 +2386,7 @@ window.MISSIONS_SIR_B_SUBMARINER = [
     difficulty: "HARD",
     missionType: "Sir. B",
     rewards: ["1,400 Syndicate XP", "$30,000"],
-    tipsAndInfo: []
+    tipsAndInfo: [],
   },
 
 ];
@@ -2234,6 +2396,7 @@ window.MISSIONS_SIR_B_SYNDICATE_DOGS = [
 
   {
     id: "syndicate-dogs",
+    image: "syndicate-dogs",
     title: "Syndicate Dogs - Part 1",
     location: "Criminal Outpost – Talk to Sir. B",
     description: "It's time for you to learn how to pull a proper jewel heist. You're gonna need the proper tools first. Go purchase the Buzzsaw from Ofy's pawn shop. It's the only thing strong enough to get through the display cases.",
@@ -2264,6 +2427,7 @@ window.MISSIONS_SIR_B_TELLER = [
 
   {
     id: "teller",
+    image: "teller",
     title: "Teller - Part 1",
     location: "Criminal Outpost – Talk to Sir. B",
     description: "I'll let you in on a little secret: the entire system is designed to keep you down and poor. Banks are charging you money to get your own money out of the machine. Whoever thought you'd pay cash to get cash? That's where we've gotten to. They own you.",
@@ -2294,6 +2458,7 @@ window.MISSIONS_SIR_B_THE_DEPOSIT = [
 
   {
     id: "the-deposit",
+    image: "the-deposit",
     title: "The Deposit",
     location: "Criminal Outpost – Talk to Sir. B",
     description: "Petty theft isn't glamorous, but every master thief starts small. I'd rather be a thief than a slave with a white collar, wouldn't you? Hit 4 gas stations around Oasis. They keep their money in a safe in the back. Just dust for prints and crack the combo lock.",
@@ -2301,7 +2466,7 @@ window.MISSIONS_SIR_B_THE_DEPOSIT = [
     difficulty: "EASY",
     missionType: "Sir. B",
     rewards: ["150 Syndicate XP", "$5,000"],
-    tipsAndInfo: []
+    tipsAndInfo: [],
   },
 
 ];
@@ -2311,6 +2476,7 @@ window.MISSIONS_SIR_B_THE_ESTATE = [
 
   {
     id: "the-estate",
+    image: "the-estate",
     title: "The Estate",
     location: "Criminal Outpost – Talk to Sir. B",
     description: "I need you to establish a new Syndicate safehouse. Somewhere nicer than this: somewhere low heat, where we can broker more deals.",
@@ -2328,6 +2494,7 @@ window.MISSIONS_SIR_B_THE_FILES = [
 
   {
     id: "the-files",
+    image: "the-files",
     title: "The Files",
     location: "Criminal Outpost – Talk to Sir. B",
     description: "The government, the military - they've all been paid off. There's a black corporation conducting dangerous experiments: apparently they're who is responsible for the mysterious Anomaly. Infiltrate the Military Base and recover any documents you find on this. We need to figure out what's going on.",
@@ -2345,6 +2512,7 @@ window.MISSIONS_SIR_B_THE_HEAVIEST_BAG = [
 
   {
     id: "the-heaviest-bag",
+    image: "the-heaviest-bag",
     title: "The Heaviest Bag",
     location: "Criminal Outpost – Talk to Sir. B",
     description: "Money doesn't buy happiness - it buys freedom. Fill your loot bag to the brim - $500,000 worth.",
@@ -2362,6 +2530,7 @@ window.MISSIONS_SIR_B_TIMEPIECE = [
 
   {
     id: "timepiece",
+    image: "timepiece",
     title: "Timepiece",
     location: "Criminal Outpost – Talk to Sir. B",
     description: "Ripping off rich people is the easiest way to make money in the crime game. There's this rich banking corporate type - Buck Moneymaker. He goes around flashing that watch of his, a priceless timepiece. I want you to steal it from him. Check his office in the bank and bring it to me.",
@@ -2379,6 +2548,7 @@ window.MISSIONS_SIR_B_UPGRADE = [
 
   {
     id: "upgrade",
+    image: "upgrade",
     title: "Upgrade - Part 1",
     location: "Criminal Outpost – Talk to Sir. B",
     description: "I have a client that wants to buy tech, but only in bulk. All or nothing. Sell me a bag containing 2 PearBooks, 2 PearPads, and 2 Flash Drives.",
@@ -2422,6 +2592,7 @@ window.MISSIONS_SIR_B_WARGAMES = [
 
   {
     id: "wargames",
+    image: "wargames",
     title: "WarGames - Part 1",
     location: "Criminal Outpost – Talk to Sir. B",
     description: "The Syndicate is gearing up for a raid on Fort Emberreach. We're going to need everyone we can get for this operation. Break into the base, plunder their weapons, and kill everyone you see.",
@@ -2452,6 +2623,7 @@ window.MISSIONS_SIR_B_WEAPONS_CACHE = [
 
   {
     id: "weapons-cache",
+    image: "weapons-cache",
     title: "Weapons Cache - Part 1",
     location: "Criminal Outpost – Talk to Sir. B",
     description: "The Syndicate has hidden various weapons caches around the Oasis, but we've lost track of some of them. If you can locate them, I'll be in your debt.",
@@ -2623,7 +2795,7 @@ window.NPC_SOFTY = [
 
 /* --- js/data/promo-codes/active.js --- */
 window.PROMO_CODES_ACTIVE = [
-  { code: "HELIX", reward: "x2 Basic Vehicle Crates", active: true, isNew: true },
+  { code: "MILITARY", reward: "x2 Basic Vehicle Crates", active: true, isNew: true },
   { code: "DEVV", reward: "$10,000 Cash", active: true },
   { code: "UZI", reward: "Uzi Weapon", active: true },
   { code: "WANTED", reward: "$10,000 Cash", active: true },
@@ -2632,6 +2804,7 @@ window.PROMO_CODES_ACTIVE = [
 ];
 /* --- js/data/promo-codes/expired.js --- */
 window.PROMO_CODES_EXPIRED = [
+  { code: "HELIX", reward: "x2 Basic Vehicle Crates", active: false },
   { code: "50K", reward: "50k Bones and x2 Basic Vehicle Crates", active: false },
   { code: "HALLOWEEN", reward: "2k Bones and x2 Basic Vehicle Crates", active: false },
   { code: "MOTORCYCLE", reward: "x2 Basic Vehicle Crates and Motorcycle Helmet furniture", active: false },
@@ -2755,7 +2928,7 @@ window.VALUABLES_ELECTRONICS = [
   { name: "PSU", description: "", rarity: "COMMON", category: "Electronics", price: 800, weight: 6, commonLocation: "Computers" },
   { name: "GoldPad", description: "", rarity: "EPIC", category: "Electronics", price: 900, weight: 3, commonLocation: "Pear Store" },
   { name: "PearBook", description: "", rarity: "UNCOMMON", category: "Electronics", price: 1000, weight: 6, commonLocation: "Pear Store" },
-  { name: "Flash Drive", description: "", rarity: "UNCOMMON", category: "Electronics", price: 1200, weight: 1, commonLocation: "Computers" },
+  { name: "Flash Drive", description: "", rarity: "RARE", category: "Electronics", price: 1200, weight: 7, commonLocation: "Computers" },
   { name: "GoldBook", description: "", rarity: "EPIC", category: "Electronics", price: 1500, weight: 6, commonLocation: "Pear Store" },
   { name: "GPU", description: "", rarity: "EPIC", category: "Electronics", price: 9001, weight: 6, commonLocation: "Computers" },
 
@@ -2776,9 +2949,9 @@ window.VALUABLES_GEMS = [
     description: "" },
   { name: "Gold Bricks", rarity: "LEGENDARY", category: "Gems", price: 2400, weight: 6, commonLocation: null,
     description: "" },
-  { name: "Emerald", rarity: "LEGENDARY", category: "Gems", price: 25000, weight: 4, commonLocation: "Bank of Oasis",
+  { name: "Emerald", rarity: "MYTHIC", category: "Gems", price: 25000, weight: 4, commonLocation: "Bank of Oasis",
     description: "" },
-  { name: "Amethyst", rarity: "LEGENDARY", category: "Gems", price: 30000, weight: 4, commonLocation: "Bank of Oasis",
+  { name: "Amethyst", rarity: "MYTHIC", category: "Gems", price: 30000, weight: 4, commonLocation: "Bank of Oasis",
     description: "" },
   { name: "Diamond", rarity: "LEGENDARY", category: "Gems", price: 50000, weight: 4, commonLocation: "Oasis City Jewelry",
     description: "" },
@@ -2789,41 +2962,29 @@ window.VALUABLES_GEMS = [
 /* --- js/data/valuables/halloween.js --- */
 window.VALUABLES_HALLOWEEN = [
 
-  { name: "Ritual Skull", description: "", rarity: "HALLOWEEN", category: "Halloween", price: 1666, priceNonContract: false, weight: 5, commonLocation: "Obtained after defeating the boss during the Halloween event" },
-
-  { name: "Mutant Arm", description: "", rarity: "HALLOWEEN", category: "Halloween", price: 75, priceNonContract: false, weight: 4, commonLocation: "Kill normal mutants" },
-  { name: "Mutant Head", description: "", rarity: "HALLOWEEN", category: "Halloween", price: 100, priceNonContract: false, weight: 2, commonLocation: "Kill normal mutants" },
-
-  { name: "Soldier Arm", description: "", rarity: "HALLOWEEN", category: "Halloween", price: 150, priceNonContract: false, weight: 4, commonLocation: "Kill soldier mutants" },
-  { name: "Soldier Head", description: "", rarity: "HALLOWEEN", category: "Halloween", price: 350, priceNonContract: false, weight: 2, commonLocation: "Kill soldier mutants" },
-
-  { name: "Hunter Arm", description: "", rarity: "HALLOWEEN", category: "Halloween", price: 100, priceNonContract: false, weight: 4, commonLocation: "Kill hunter mutants" },
-  { name: "Hunter Head", description: "", rarity: "HALLOWEEN", category: "Halloween", price: 250, priceNonContract: false, weight: 2, commonLocation: "Kill hunter mutants" },
-
-  { name: "Blazing Arm", description: "", rarity: "HALLOWEEN", category: "Halloween", price: 350, priceNonContract: false, weight: 5, commonLocation: "Kill blazing mutants" },
-  { name: "Blazing Head", description: "", rarity: "HALLOWEEN", category: "Halloween", price: 900, priceNonContract: false, weight: 3, commonLocation: "Kill blazing mutants" },
-
-  { name: "Radioactive Arm", description: "", rarity: "HALLOWEEN", category: "Halloween", price: 400, priceNonContract: false, weight: 5, commonLocation: "Kill radioactive mutants" },  
-  { name: "Radioactive Head", description: "", rarity: "HALLOWEEN", category: "Halloween", price: 750, priceNonContract: false, weight: 4, commonLocation: "Kill radioactive mutants" },
-  
-  { name: "Bloater Arm", description: "", rarity: "HALLOWEEN", category: "Halloween", price: 500, priceNonContract: false, weight: 6, commonLocation: "Kill bloater mutants" },
-  { name: "Bloater Head", description: "", rarity: "HALLOWEEN", category: "Halloween", price: 750, priceNonContract: false, weight: 5, commonLocation: "Kill bloater mutants" },
-
-  { name: "Screamer Arm", description: "", rarity: "HALLOWEEN", category: "Halloween", price: 250, priceNonContract: false, weight: 5, commonLocation: "Kill screamer mutants" },
-  { name: "Screamer Head", description: "", rarity: "HALLOWEEN", category: "Halloween", price: 500, priceNonContract: false, weight: 3, commonLocation: "Kill screamer mutants" },
-
-  { name: "Nuclear Arm", description: "", rarity: "HALLOWEEN", category: "Halloween", price: 1200, priceNonContract: false, weight: 6, commonLocation: "Kill nuclear mutants" },
-  { name: "Nuclear Head", description: "", rarity: "HALLOWEEN", category: "Halloween", price: 2000, priceNonContract: false, weight: 4, commonLocation: "Kill normal mutants" },
-
-  { name: "Plasma Arm", description: "", rarity: "HALLOWEEN", category: "Halloween", price: 1250, priceNonContract: false, weight: 5, commonLocation: "Kill plasma mutants" },
-  { name: "Plasma Head", description: "", rarity: "HALLOWEEN", category: "Halloween", price: 2500, priceNonContract: false, weight: 3, commonLocation: "Kill plasma mutants" },
-
-  { name: "Jack O Lantern", description: "", rarity: "HALLOWEEN", category: "Halloween", price: 6666, priceNonContract: false, weight: 6, commonLocation: "Kill jack o lantern mutants" },
-
-  { name: "Crypt Keeper Arm", description: "", rarity: "HALLOWEEN", category: "Halloween", price: 3000, priceNonContract: false, weight: 15, commonLocation: "Kill the crypt keeper" },
-  { name: "Crypt Keeper Head", description: "", rarity: "HALLOWEEN", category: "Halloween", price: 10000, priceNonContract: false, weight: 10, commonLocation: "Kill the crypt keeper" },
-
-  { name: "Streamer Head", description: "", rarity: "HALLOWEEN", category: "Halloween", price: 13337, priceNonContract: false, weight: 4, commonLocation: "Kill streamer mutants" },
+  { name: "Ritual Skull Halloween", description: "", rarity: "HALLOWEEN", category: "Halloween", price: 1666, priceNonContract: false, weight: 5, commonLocation: "Obtained after defeating the boss during the Halloween event", sellRewards: [{ currency: "Bones", amount: 6666 }] },
+  { name: "Mutant Arm", description: "", rarity: "HALLOWEEN", category: "Halloween", price: 75, priceNonContract: false, weight: 4, commonLocation: "Kill normal mutants", sellRewards: [{ currency: "Bones", amount: 250 }] },
+  { name: "Mutant Head", description: "", rarity: "HALLOWEEN", category: "Halloween", price: 100, priceNonContract: false, weight: 2, commonLocation: "Kill normal mutants", sellRewards: [{ currency: "Bones", amount: 350 }] },
+  { name: "Soldier Arm", description: "", rarity: "HALLOWEEN", category: "Halloween", price: 150, priceNonContract: false, weight: 4, commonLocation: "Kill soldier mutants", sellRewards: [{ currency: "Bones", amount: 260 }] },
+  { name: "Soldier Head", description: "", rarity: "HALLOWEEN", category: "Halloween", price: 350, priceNonContract: false, weight: 2, commonLocation: "Kill soldier mutants", sellRewards: [{ currency: "Bones", amount: 777 }] },
+  { name: "Hunter Arm", description: "", rarity: "HALLOWEEN", category: "Halloween", price: 100, priceNonContract: false, weight: 4, commonLocation: "Kill hunter mutants", sellRewards: [{ currency: "Bones", amount: 312 }] },
+  { name: "Hunter Head", description: "", rarity: "HALLOWEEN", category: "Halloween", price: 250, priceNonContract: false, weight: 2, commonLocation: "Kill hunter mutants", sellRewards: [{ currency: "Bones", amount: 666 }] },
+  { name: "Blazing Arm", description: "", rarity: "HALLOWEEN", category: "Halloween", price: 350, priceNonContract: false, weight: 5, commonLocation: "Kill blazing mutants", sellRewards: [{ currency: "Bones", amount: 900 }] },
+  { name: "Blazing Head", description: "", rarity: "HALLOWEEN", category: "Halloween", price: 900, priceNonContract: false, weight: 3, commonLocation: "Kill blazing mutants", sellRewards: [{ currency: "Bones", amount: 2500 }] },
+  { name: "Radioactive Arm", description: "", rarity: "HALLOWEEN", category: "Halloween", price: 400, priceNonContract: false, weight: 5, commonLocation: "Kill radioactive mutants", sellRewards: [{ currency: "Bones", amount: 2400 }] },
+  { name: "Radioactive Head", description: "", rarity: "HALLOWEEN", category: "Halloween", price: 750, priceNonContract: false, weight: 4, commonLocation: "Kill radioactive mutants", sellRewards: [{ currency: "Bones", amount: 3000 }] },
+  { name: "Bloater Arm", description: "", rarity: "HALLOWEEN", category: "Halloween", price: 500, priceNonContract: false, weight: 6, commonLocation: "Kill bloater mutants", sellRewards: [{ currency: "Bones", amount: 800 }] },
+  { name: "Bloater Head", description: "", rarity: "HALLOWEEN", category: "Halloween", price: 750, priceNonContract: false, weight: 5, commonLocation: "Kill bloater mutants", sellRewards: [{ currency: "Bones", amount: 2080 }] },
+  { name: "Screamer Arm", description: "", rarity: "HALLOWEEN", category: "Halloween", price: 250, priceNonContract: false, weight: 5, commonLocation: "Kill screamer mutants", sellRewards: [{ currency: "Bones", amount: 666 }] },
+  { name: "Screamer Head", description: "", rarity: "HALLOWEEN", category: "Halloween", price: 500, priceNonContract: false, weight: 3, commonLocation: "Kill screamer mutants", sellRewards: [{ currency: "Bones", amount: 1560 }] },
+  { name: "Nuclear Arm", description: "", rarity: "HALLOWEEN", category: "Halloween", price: 1200, priceNonContract: false, weight: 6, commonLocation: "Kill nuclear mutants", sellRewards: [{ currency: "Bones", amount: 5000 }] },
+  { name: "Nuclear Head", description: "", rarity: "HALLOWEEN", category: "Halloween", price: 2000, priceNonContract: false, weight: 4, commonLocation: "Kill normal mutants", sellRewards: [{ currency: "Bones", amount: 10320 }] },
+  { name: "Plasma Arm", description: "", rarity: "HALLOWEEN", category: "Halloween", price: 1250, priceNonContract: false, weight: 5, commonLocation: "Kill plasma mutants", sellRewards: [{ currency: "Bones", amount: 3500 }] },
+  { name: "Plasma Head", description: "", rarity: "HALLOWEEN", category: "Halloween", price: 2500, priceNonContract: false, weight: 3, commonLocation: "Kill plasma mutants", sellRewards: [{ currency: "Bones", amount: 10320 }] },
+  { name: "Jack O Lantern", description: "", rarity: "HALLOWEEN", category: "Halloween", price: 6666, priceNonContract: false, weight: 6, commonLocation: "Kill jack o lantern mutants", sellRewards: [{ currency: "Bones", amount: 8332 }] },
+  { name: "Crypt Keeper Arm", description: "", rarity: "HALLOWEEN", category: "Halloween", price: 3000, priceNonContract: false, weight: 15, commonLocation: "Kill the crypt keeper", sellRewards: [{ currency: "Bones", amount: 10800 }] },
+  { name: "Crypt Keeper Head", description: "", rarity: "HALLOWEEN", category: "Halloween", price: 10000, priceNonContract: false, weight: 10, commonLocation: "Kill the crypt keeper", sellRewards: [{ currency: "Bones", amount: 31200 }] },
+  { name: "Streamer Head", description: "", rarity: "HALLOWEEN", category: "Halloween", price: 13337, priceNonContract: false, weight: 4, commonLocation: "Kill streamer mutants", sellRewards: [{ currency: "Bones", amount: 13337 }] },
 
 ];
 
@@ -2838,19 +2999,44 @@ window.VALUABLES_JEWELRY = [
   { name: "Gold Chain", description: "", rarity: "EPIC", category: "Jewelry", price: 800, weight: 2, commonLocation: "Oasis City Jewelry" },
   { name: "Emerald Ring", description: "", rarity: "EPIC", category: "Jewelry", price: 1500, weight: 2, commonLocation: "Oasis City Jewelry" },
   { name: "Pearl Necklace", description: "", rarity: "LEGENDARY", category: "Jewelry", price: 6666, weight: 2, commonLocation: "Oasis City Jewelry" },
-  { name: "Amethyst Ring", description: "", rarity: "LEGENDARY", category: "Jewelry", price: 20000, weight: 1, commonLocation: "Oasis City Jewelry" },
+  { name: "Amethyst Ring", description: "", rarity: "MYTHIC", category: "Jewelry", price: 20000, weight: 1, commonLocation: "Oasis City Jewelry" },
   { name: "Diamond Ring", description: "", rarity: "LEGENDARY", category: "Jewelry", price: 8000, weight: 1, commonLocation: "Oasis City Jewelry" },
   { name: "Rollie", description: "", rarity: "LEGENDARY", category: "Jewelry", price: 50000, weight: 2, commonLocation: "Oasis City Jewelry" },
 
 ];
 
+/* --- js/data/valuables/military.js --- */
+window.VALUABLES_MILITARY = [
+  { name: "Vortex Admin Laptop", description: "", rarity: "EPIC", category: "Military", price: 2200, weight: 6, commonLocation: "Fort Emberreach", sellRewards: [{ currency: "Military XP", amount: 300 }] },
+  { name: "Anomaly Detector", description: "", rarity: "EPIC", category: "Military", price: 500, weight: 7, commonLocation: "Fort Emberreach", sellRewards: [{ currency: "Military XP", amount: 50 }] },
+  { name: "Anomaly Hazard Detector", description: "", rarity: "EPIC", category: "Military", price: 700, weight: 7, commonLocation: "Fort Emberreach", sellRewards: [{ currency: "Military XP", amount: 75 }] },
+  { name: "Altered Fruit", description: "", rarity: "RARE", category: "Military", price: 800, weight: 2, commonLocation: "Fort Emberreach", sellRewards: [{ currency: "Military XP", amount: 60 }] },
+  { name: "Comms Device", description: "", rarity: "RARE", category: "Military", price: 600, weight: 5, commonLocation: "Fort Emberreach", sellRewards: [{ currency: "Military XP", amount: 60 }] },
+  { name: "Anti-Matter Capsule", description: "", rarity: "MYTHIC", category: "Military", price: 7777, weight: 10, commonLocation: "Fort Emberreach", sellRewards: [{ currency: "Military XP", amount: 1777 }] },
+  { name: "Cryo Coolant", description: "", rarity: "EPIC", category: "Military", price: 750, weight: 4, commonLocation: "Fort Emberreach", sellRewards: [{ currency: "Military XP", amount: 125 }] },
+  { name: "Ice Crystal", description: "", rarity: "EPIC", category: "Military", price: 2500, weight: 4, commonLocation: "Fort Emberreach", sellRewards: [{ currency: "Military XP", amount: 300 }] },
+  { name: "Military Laptop", description: "", rarity: "EPIC", category: "Military", price: 1500, weight: 6, commonLocation: "Fort Emberreach", sellRewards: [{ currency: "Military XP", amount: 250 }] },
+  { name: "Mutant DNA", description: "", rarity: "MYTHIC", category: "Military", price: 6666, weight: 2, commonLocation: "Fort Emberreach", sellRewards: [{ currency: "Military XP", amount: 600 }] },
+  { name: "Nuclear Briefcase", description: "", rarity: "MYTHIC", category: "Military", price: 3000, weight: 8, commonLocation: "Fort Emberreach", sellRewards: [{ currency: "Military XP", amount: 500 }] },
+  { name: "Potent Fruit", description: "", rarity: "EPIC", category: "Military", price: 4000, weight: 2, commonLocation: "Fort Emberreach", sellRewards: [{ currency: "Military XP", amount: 200 }] },
+  { name: "Radioactive Fruit", description: "", rarity: "RARE", category: "Military", price: 100, weight: 4, commonLocation: "Fort Emberreach", sellRewards: [{ currency: "Military XP", amount: 250 }] },
+  { name: "Secret Files", description: "", rarity: "MYTHIC", category: "Military", price: 3000, weight: 2, commonLocation: "Fort Emberreach", sellRewards: [{ currency: "Military XP", amount: 300 }] },
+  { name: "Vortex Project Files", description: "", rarity: "EPIC", category: "Military", price: 600, weight: 2, commonLocation: "Fort Emberreach", sellRewards: [{ currency: "Military XP", amount: 125 }] },
+  { name: "Lab Recorder", description: "", rarity: "UNCOMMON", category: "Military", price: 400, weight: 3, commonLocation: "Fort Emberreach", sellRewards: [{ currency: "Military XP", amount: 30 }] },
+  { name: "Shortwave Radio", description: "", rarity: "UNCOMMON", category: "Military", price: 300, weight: 4, commonLocation: "Fort Emberreach", sellRewards: [{ currency: "Military XP", amount: 50 }] },
+  { name: "Satcom Radio", description: "", rarity: "EPIC", category: "Military", price: 900, weight: 4, commonLocation: "Fort Emberreach", sellRewards: [{ currency: "Military XP", amount: 150 }] },
+  { name: "Geiger Counter", description: "", rarity: "RARE", category: "Military", price: 150, weight: 1, commonLocation: "Fort Emberreach", sellRewards: [{ currency: "Military XP", amount: 25 }] },
+  { name: "Lab Report", description: "", rarity: "UNCOMMON", category: "Military", price: 100, weight: 2, commonLocation: "Fort Emberreach", sellRewards: [{ currency: "Military XP", amount: 40 }] },
+  { name: "Uranium Capsule", description: "", rarity: "EPIC", category: "Military", price: 2000, weight: 5, commonLocation: "Fort Emberreach", sellRewards: [{ currency: "Military XP", amount: 200 }] },
+  { name: "Vortex Admin Tapes", description: "", rarity: "EPIC", category: "Military", price: 700, weight: 3, commonLocation: "Fort Emberreach", sellRewards: [{ currency: "Military XP", amount: 100 }] },
+  { name: "Subject DNA", description: "", rarity: "EPIC", category: "Military", price: 1000, weight: 2, commonLocation: "Fort Emberreach", sellRewards: [{ currency: "Military XP", amount: 250 }] },
+  { name: "Warp Drive", description: "", rarity: "EPIC", category: "Military", price: 1800, weight: 6, commonLocation: "Fort Emberreach", sellRewards: [{ currency: "Military XP", amount: 550 }] },
+  { name: "Ritual Skull", description: "", rarity: "EXOTIC", category: "Military", price: 66666, weight: 5, commonLocation: "Fort Emberreach", sellRewards: [{ currency: "Military XP", amount: 2500 }] },
+  { name: "Void Gem", description: "", rarity: "EXOTIC", category: "Military", price: 100000, weight: 15, commonLocation: "Fort Emberreach", sellRewards: [{ currency: "Military XP", amount: 4000 }] },
+  { name: "Anti-Matter Gem", description: "", rarity: "EXOTIC", category: "Military", price: 12666, weight: 10, commonLocation: "Fort Emberreach", sellRewards: [{ currency: "Military XP", amount: 777 }] },
+];
 /* --- js/data/valuables/miscellaneous.js --- */
 window.VALUABLES_MISCELLANEOUS = [
-
-  { name: "Bank Cash Pile", description: "", rarity: "COMMON", category: "Miscellaneous", price: 200, weight: 0, commonLocation: "Bank of Oasis" },
-  { name: "Military Cash Pile", description: "", rarity: "EPIC", category: "Miscellaneous", price: 2500, weight: 0, commonLocation: "Fort Emberreach" },
-  { name: "Secret Files", description: "", rarity: "EPIC", category: "Miscellaneous", price: 5000, weight: 2, commonLocation: "Fort Emberreach" },
-  { name: "Bitcoin", description: "", rarity: "LEGENDARY", category: "Miscellaneous", price: 67000, weight: 1, commonLocation: "Computers" },
 
 ];
 
@@ -2879,7 +3065,7 @@ window.VALUABLES_SHOES = [
 
 /* --- js/data/valuables/tech.js --- */
 window.VALUABLES_TECH = [
-
+  { name: "Bitcoin", description: "", rarity: "LEGENDARY", category: "Tech", price: 67000, weight: 1, commonLocation: "Computers" },
   { name: "TPU", description: "", rarity: "LEGENDARY", category: "Tech", price: 15000, weight: 4, commonLocation: "Tech Shack Store" },
   { name: "Cheap Laptop", description: "", rarity: "UNCOMMON", category: "Tech", price: 200, weight: 2, commonLocation: "Tech Shack Store" },
   { name: "CPU Fan", description: "", rarity: "COMMON", category: "Tech", price: 40, weight: 2, commonLocation: "Tech Shack Store" },
@@ -2902,6 +3088,7 @@ window.VEHICLE_PANTHER = [
     repairPrice: 0,
     repairPriceGarage: 0,
     contractPrice: "Un-Buyable",
+    requirement: "Get from Premium Vehicle Crates",
     stats: {
       vehicleType: "Rotor",
       seats: 6,
@@ -2955,8 +3142,8 @@ window.VEHICLE_MINI_BIRD = [
     stats: {
       vehicleType: "Rotor",
       seats: 2,
-      topSpeed: 58,
-      handling: 50,
+      topSpeed: 37,
+      handling: 23,
       spoolTime: 3,
       Health: "250",
       armor: 0
@@ -2980,11 +3167,37 @@ window.VEHICLE_SCOUT = [
     stats: {
       vehicleType: "Rotor",
       seats: 4,
-      topSpeed: 100,
-      handling: 100,
+      topSpeed: 64,
+      handling: 47,
       spoolTime: 5,
       Health: "400",
       armor: 1
+    }
+  },
+
+];
+
+/* --- js/data/vehicles/Flying/Military/nighthawk.js --- */
+window.VEHICLE_NIGHTHAWK = [
+
+  {
+    name: "Nighthawk",
+    category: "Military",
+    obtaining: "Davis' Heliport",
+    description: "Very good for teams with its turret system",
+    type: "flying",
+    repairPrice: 0,
+    repairPriceGarage: 0,
+    contractPrice: 10000000,
+    requirement: "Military LVL 40",
+    stats: {
+      vehicleType: "Rotor",
+      seats: 4,
+      topSpeed: 82,
+      handling: 96,
+      spoolTime: 4.5,
+      Health: "1000",
+      armor: 3
     }
   },
 
@@ -3002,6 +3215,7 @@ window.VEHICLE_RIFT = [
     repairPrice: 7500,
     repairPriceGarage: 2250,
     contractPrice: "Un-Buyable",
+    requirement: "Get from Premium Vehicle Crates",
     stats: {
       vehicleType: "Super",
       seats: 2,
@@ -3602,6 +3816,7 @@ window.VEHICLE_EMPYREAN = [
     repairPrice: 7500,
     repairPriceGarage: 2250,
     contractPrice: "Un-Buyable",
+    requirement: "Get from Premium Vehicle Crates",
     stats: {
       vehicleType: "Super",
       seats: 2,
@@ -3627,6 +3842,7 @@ window.VEHICLE_HORIZON = [
     repairPrice: 3000,
     repairPriceGarage: 900,
     contractPrice: "Un-Buyable",
+    requirement: "Get from Premium or Basic Vehicle Crates",
     stats: {
       vehicleType: "Sport",
       seats: 2,
@@ -3652,6 +3868,7 @@ window.VEHICLE_PULSE_477_RS = [
     repairPrice: 3000,
     repairPriceGarage: 900,
     contractPrice: "Un-Buyable",
+    requirement: "Get from Premium Vehicle Crates",
     stats: {
       vehicleType: "Sport",
       seats: 2,
@@ -3677,6 +3894,7 @@ window.VEHICLE_ROKU = [
     repairPrice: 3000,
     repairPriceGarage: 900,
     contractPrice: "Un-Buyable",
+    requirement: "Get from Premium or Basic Vehicle Crates",
     stats: {
       vehicleType: "Sport",
       seats: 2,
@@ -3702,6 +3920,7 @@ window.VEHICLE_TEMPORO = [
     repairPrice: 7500,
     repairPriceGarage: 2250,
     contractPrice: "Un-Buyable",
+    requirement: "Get from Premium Vehicle Crates",
     stats: {
       vehicleType: "Super",
       seats: 2,
@@ -3727,6 +3946,7 @@ window.VEHICLE_RIVAL = [
     repairPrice: 600,
     repairPriceGarage: 180,
     contractPrice: "Un-Buyable",
+    requirement: "Daily Rewards",
     stats: {
       vehicleType: "Muscle",
       seats: 2,
@@ -3752,6 +3972,7 @@ window.VEHICLE_RATTLER = [
     repairPrice: 7500,
     repairPriceGarage: 2250,
     contractPrice: "Un-Buyable",
+    requirement: "Halloween Even Shop",
     stats: {
       vehicleType: "Sport",
       seats: 2,
@@ -3777,6 +3998,7 @@ window.VEHICLE_REAPER = [
     repairPrice: 7500,
     repairPriceGarage: 2250,
     contractPrice: "Un-Buyable",
+    requirement: "Halloween Even Shop",
     stats: {
       vehicleType: "Super",
       seats: 2,
@@ -3790,6 +4012,54 @@ window.VEHICLE_REAPER = [
 
 ];
 
+/* --- js/data/vehicles/Ground/Military/beartooth.js --- */
+window.VEHICLE_BEARTOOTH = [
+  {
+    name: "Beartooth",
+    category: "Military",
+    obtaining: "Bayview Motors",
+    description: "A four-seat L-SUV.",
+    type: "ground",
+    repairPrice: 600,
+    repairPriceGarage: 180,
+    contractPrice: 2000000,
+    requirement: "Military LVL 30",
+    stats: {
+      vehicleType: "L-SUV",
+      seats: 4,
+      topSpeed: 42,
+      acceleration: 34,
+      braking: 55,
+      Health: "Body-800/Wheels-300/Windows-400",
+      armor: 4
+    }
+  }
+];
+/* --- js/data/vehicles/Ground/Military/mule.js --- */
+window.VEHICLE_MULE = [
+
+  {
+    name: "Mule",
+    category: "Military",
+    obtaining: "Randys Motorshop",
+    description: "A three-seat cruiser motorcycle.",
+    type: "ground",
+    repairPrice: 600,
+    repairPriceGarage: 180,
+    contractPrice: 25000,
+    requirement: "Military LVL 20",
+    stats: {
+      vehicleType: "Cruiser",
+      seats: 3,
+      topSpeed: 46,
+      acceleration: 40,
+      braking: 57,
+      Health: "Body-200/Wheels-100",
+      armor: 0
+    }
+  }
+
+];
 /* --- js/data/vehicles/Ground/Police/interceptor.js --- */
 window.VEHICLE_INTERCEPTOR = [
 
@@ -3799,7 +4069,8 @@ window.VEHICLE_INTERCEPTOR = [
     description: "Pretty fast car for a police vehicle",
     type: "ground",
     obtaining: "Police Level 1",
-    contractPrice: "Un-Buyable",
+    contractPrice: 40000,
+    requirement: "Police LVL 10",
     repairPrice: 900,
     repairPriceGarage: 200,
     seats: 4,
@@ -3826,7 +4097,8 @@ window.VEHICLE_WARDEN = [
     obtaining: "Police Level 5",
     repairPrice: 3000,
     repairPriceGarage: 900,
-    contractPrice: "Un-Buyable",
+    contractPrice: 5000000,
+    requirement: "Police LVL 40",
     stats: {
       vehicleType: "Tactical",
       seats: 8,
@@ -3876,7 +4148,8 @@ window.VEHICLE_BLADE = [
     obtaining: "Syndicate Level 5",
     repairPrice: 3000,
     repairPriceGarage: 900,
-    contractPrice: "Un-Buyable",
+    contractPrice: 5000000,
+    requirement: "Syndicate LVL 40",
     stats: {
       vehicleType: "Sport",
       seats: 2,
@@ -3885,159 +4158,6 @@ window.VEHICLE_BLADE = [
       braking: 61,
       Health: "Body-1,000/Wheels-300/Windows-400",
       armor: 5
-    }
-  },
-
-];
-
-/* --- js/data/weapons/Airdrop/barrett-m82.js --- */
-window.WEAPON_BARRETT_M82 = [
-
-  {
-    name: "Barrett M82",
-    category: "Airdrop",
-    description: "A legendary sniper that can one-shot anyone with a headshot",
-    obtaining: "Airdrop",
-    contractPrice: "Un-Buyable",
-    sellPrice: 30000,
-    stats: {
-      ammo: "5/30",
-      ammoPrice: "$1000 for 5",
-      damage: "Head-150/Torso-80/Limbs-80",
-      firerate: 30,
-      reload: 3.5,
-      accuracy: "±0.40m @ 50m"
-    },
-    attachments: {
-      Optics: [
-        { name: "Holographic Sight", price: 12500 },
-        { name: "Reflex Sight", price: 20000 },
-          { name: "ACOG", price: 250000 },
-        { name: "Rifle Scope", price: 1250000 },
-        { name: "Nightforce Scope", price: 2500000 }
-      ],
-      Underbarrel: [
-        { name: "Horizontal Foregrip", price: 5000 },
-        { name: "Vertical Foregrip", price: 7500 }
-      ],
-      Tactical: [
-        { name: "Flashlight", price: 5000 },
-        { name: "Tactical Laser", price: 50000 }
-      ]
-    }
-  },
-
-];
-
-/* --- js/data/weapons/Airdrop/golden-ak-47.js --- */
-window.WEAPON_GOLDEN_AK_47 = [
-
-  {
-    name: "Golden AK-47",
-    category: "Airdrop",
-    description: "It is a gold-colored AK; there is not much else to say.",
-    obtaining: "Airdrop",
-    contractPrice: "Un-Buyable",
-    sellPrice: 60000,
-    stats: {
-      ammo: "30/300",
-      ammoPrice: "$600 for 10",
-      damage: "Head-10/Torso-8/Limbs-8",
-      firerate: 750,
-      reload: 2,
-      accuracy: "±1.50m @ 50m"
-    },
-    attachments: {
-      Optics: [
-        { name: "Holographic Sight", price: 12500 },
-        { name: "Reflex Sight", price: 20000 },
-          { name: "ACOG", price: 250000 }
-      ],
-      Muzzle: [
-        { name: "Mono Suppressor", price: 32000 }
-      ],
-      Underbarrel: [
-        { name: "Horizontal Foregrip", price: 5000 },
-        { name: "Vertical Foregrip", price: 7500 }
-      ],
-      Tactical: [
-        { name: "Flashlight", price: 5000 },
-        { name: "Tactical Laser", price: 50000 }
-      ]
-    }
-  },
-
-];
-
-/* --- js/data/weapons/Airdrop/golden-barrett-m82.js --- */
-window.WEAPON_GOLDEN_BARRETT_M82 = [
-
-  {
-    name: "Golden Barrett M82",
-    category: "Airdrop",
-    description: "It is a gold-colored Barrett M82. Very expensive!",
-    obtaining: "Airdrop",
-    contractPrice: "Un-Buyable",
-    sellPrice: "300000",
-    stats: {
-      ammo: "5/30",
-      ammoPrice: "$2000 for 5",
-      damage: "Head-200/Torso-80/Limbs-80",
-      firerate: 30,
-      reload: 3.5,
-      accuracy: "±0.40m @ 50m"
-    },
-    attachments: {
-      Optics: [
-        { name: "Holographic Sight", price: 12500 },
-        { name: "Reflex Sight", price: 20000 },
-          { name: "ACOG", price: 250000 },
-        { name: "Rifle Scope", price: 1250000 },
-        { name: "Nightforce Scope", price: 2500000 }
-      ],
-      Underbarrel: [
-        { name: "Horizontal Foregrip", price: 5000 },
-        { name: "Vertical Foregrip", price: 7500 }
-      ],
-      Tactical: [
-        { name: "Flashlight", price: 5000 },
-        { name: "Tactical Laser", price: 50000 }
-      ]
-    }
-  },
-
-];
-
-/* --- js/data/weapons/Airdrop/golden-deagle.js --- */
-window.WEAPON_GOLDEN_DEAGLE = [
-
-  {
-    name: "Golden Deagle",
-    category: "Airdrop",
-    description: "It is a gold-colored Deagle; there is not much else to say.",
-    obtaining: "Airdrop",
-    sellPrice: 21000,
-    contractPrice: "Un-Buyable",
-    stats: {
-      ammo: "8/160",
-      ammoPrice: "$160 for 8",
-      damage: "Head-40/Torso-25/Limbs-20",
-      firerate: 200,
-      reload: 3,
-      accuracy: "±0.70m @ 25m"
-    },
-    attachments: {
-      Optics: [
-        { name: "Pistol Holo", price: 12500 },
-        { name: "Reflex Sight", price: 20000 }
-      ],
-      Muzzle: [
-        { name: "Pistol Suppressor", price: 16000 }
-      ],
-      Tactical: [
-        { name: "Flashlight", price: 5000 },
-        { name: "Tactical Laser", price: 50000 }
-      ]
     }
   },
 
@@ -4052,8 +4172,8 @@ window.WEAPON_BALLISTIC_SHIELD = [
     obtaining: "Police Level 2",
     reBuyPrice: 3500,
     sellPrice: 1050,
-    location: "Police Armory",
-    contractPrice: "Un-Buyable",
+    contractPrice: 10000,
+    requirement: "Police LVL 10",
   }
 ];
 
@@ -4086,7 +4206,8 @@ window.WEAPON_FLASHBANG = [
     obtaining: "Police Level 3",
     reBuyPrice: 1500,
     sellPrice: 450,
-    contractPrice: "Un-Buyable",
+    contractPrice: 50000,
+    requirement: "Police LVL 20",
     stats: {
       ammo: "1/2",
       ammoPrice: "1500 for 1",
@@ -4107,7 +4228,8 @@ window.WEAPON_GRENADE_LAUNCHER = [
     obtaining: "Police Level 4",
     reBuyPrice: 8000,
     sellPrice: 2400,
-    contractPrice: "Un-Buyable",
+    contractPrice: 1200000,
+    requirement: "Police LVL 30",
     stats: {
       ammo: "1/8",
       ammoPrice: "Cant buy ammo",
@@ -4157,6 +4279,199 @@ window.WEAPON_RPG_7 = [
       accuracy: "±12.20m @ 200m"
     }
   }
+];
+
+/* --- js/data/weapons/Golden/barrett-m82.js --- */
+window.WEAPON_BARRETT_M82 = [
+
+  {
+    name: "Barrett M82",
+    category: "Golden",
+    description: "A legendary sniper that can one-shot anyone with a headshot",
+    obtaining: "Airdrop",
+    contractPrice: "Un-Buyable",
+    requirement: "Found in Airdrops",
+    sellPrice: 30000,
+    stats: {
+      ammo: "5/30",
+      ammoPrice: "$1000 for 5",
+      damage: "Head-150/Torso-80/Limbs-80",
+      firerate: 30,
+      reload: 3.5,
+      accuracy: "±0.40m @ 50m"
+    },
+    attachments: {
+      Optics: [
+        { name: "Holographic Sight", price: 12500 },
+        { name: "Reflex Sight", price: 20000 },
+          { name: "ACOG", price: 250000 },
+        { name: "Rifle Scope", price: 1250000 },
+        { name: "Nightforce Scope", price: 2500000 }
+      ],
+      Underbarrel: [
+        { name: "Horizontal Foregrip", price: 5000 },
+        { name: "Vertical Foregrip", price: 7500 }
+      ],
+      Tactical: [
+        { name: "Flashlight", price: 5000 },
+        { name: "Tactical Laser", price: 50000 }
+      ]
+    }
+  },
+
+];
+
+/* --- js/data/weapons/Golden/golden-ak-47.js --- */
+window.WEAPON_GOLDEN_AK_47 = [
+
+  {
+    name: "Golden AK-47",
+    category: "Golden",
+    description: "It is a gold-colored AK; there is not much else to say.",
+    obtaining: "Airdrop",
+    contractPrice: "Un-Buyable",
+    requirement: "Found in Airdrops",
+    sellPrice: 60000,
+    stats: {
+      ammo: "30/300",
+      ammoPrice: "$600 for 10",
+      damage: "Head-10/Torso-8/Limbs-8",
+      firerate: 750,
+      reload: 2,
+      accuracy: "±1.50m @ 50m"
+    },
+    attachments: {
+      Optics: [
+        { name: "Holographic Sight", price: 12500 },
+        { name: "Reflex Sight", price: 20000 },
+          { name: "ACOG", price: 250000 }
+      ],
+      Muzzle: [
+        { name: "Mono Suppressor", price: 32000 }
+      ],
+      Underbarrel: [
+        { name: "Horizontal Foregrip", price: 5000 },
+        { name: "Vertical Foregrip", price: 7500 }
+      ],
+      Tactical: [
+        { name: "Flashlight", price: 5000 },
+        { name: "Tactical Laser", price: 50000 }
+      ]
+    }
+  },
+
+];
+
+/* --- js/data/weapons/Golden/golden-barrett-m82.js --- */
+window.WEAPON_GOLDEN_BARRETT_M82 = [
+
+  {
+    name: "Golden Barrett M82",
+    category: "Golden",
+    description: "It is a gold-colored Barrett M82. Very expensive!",
+    obtaining: "Airdrop",
+    contractPrice: "Un-Buyable",
+    requirement: "Found in Airdrops",
+    sellPrice: 300000,
+    stats: {
+      ammo: "5/30",
+      ammoPrice: "$2000 for 5",
+      damage: "Head-200/Torso-80/Limbs-80",
+      firerate: 30,
+      reload: 3.5,
+      accuracy: "±0.40m @ 50m"
+    },
+    attachments: {
+      Optics: [
+        { name: "Holographic Sight", price: 12500 },
+        { name: "Reflex Sight", price: 20000 },
+          { name: "ACOG", price: 250000 },
+        { name: "Rifle Scope", price: 1250000 },
+        { name: "Nightforce Scope", price: 2500000 }
+      ],
+      Underbarrel: [
+        { name: "Horizontal Foregrip", price: 5000 },
+        { name: "Vertical Foregrip", price: 7500 }
+      ],
+      Tactical: [
+        { name: "Flashlight", price: 5000 },
+        { name: "Tactical Laser", price: 50000 }
+      ]
+    }
+  },
+
+];
+
+/* --- js/data/weapons/Golden/golden-deagle.js --- */
+window.WEAPON_GOLDEN_DEAGLE = [
+
+  {
+    name: "Golden Deagle",
+    category: "Golden",
+    description: "It is a gold-colored Deagle; there is not much else to say.",
+    obtaining: "Airdrop",
+    sellPrice: 21000,
+    contractPrice: "Un-Buyable",
+    requirement: "Found in Airdrops",
+    stats: {
+      ammo: "8/160",
+      ammoPrice: "$160 for 8",
+      damage: "Head-40/Torso-25/Limbs-20",
+      firerate: 200,
+      reload: 3,
+      accuracy: "±0.70m @ 25m"
+    },
+    attachments: {
+      Optics: [
+        { name: "Pistol Holo", price: 12500 },
+        { name: "Reflex Sight", price: 20000 }
+      ],
+      Muzzle: [
+        { name: "Pistol Suppressor", price: 16000 }
+      ],
+      Tactical: [
+        { name: "Flashlight", price: 5000 },
+        { name: "Tactical Laser", price: 50000 }
+      ]
+    }
+  },
+
+];
+
+/* --- js/data/weapons/Golden/golden-p90.js --- */
+window.WEAPON_GOLDEN_P90 = [
+
+  {
+    name: "Golden P90",
+    category: "Golden",
+    description: "It is a gold-colored P90; there is not much else to say.",
+    obtaining: "Police Level 3",
+    contractPrice: "Un-Buyable",
+    requirement: "Found in Military Crates, or Destroying the Tank",
+    stats: {
+      ammo: "50/700",
+      ammoPrice: "$500 for 50",
+      damage: "Head-9/Torso-7/Limbs-7",
+      firerate: 909,
+      reload: 3.8,
+      accuracy: "±0.70m @ 50m"
+    },
+    attachments: {
+      Optics: [
+        { name: "Holographic Sight", price: 12500 },
+        { name: "Reflex Sight", price: 20000 },
+        { name: "ACOG", price: 250000 }
+      ],
+      Muzzle: [
+        { name: "Mono Suppressor", price: 32000 }
+      ],
+      Tactical: [
+        { name: "Flashlight", price: 5000 },
+        { name: "Tactical Laser", price: 50000 }
+      ]
+    }
+  },
+
 ];
 
 /* --- js/data/weapons/Heavy/ak-47.js --- */
@@ -4284,6 +4599,7 @@ window.WEAPON_FLAMETHROWER = [
     reBuyPrice: 6000,
     sellPrice: 1800,
     contractPrice: "Un-Buyable",
+    requirement: "Halloween Even Shop",
     stats: {
       ammo: "500/1500",
       ammoPrice: "$2500 for 500",
@@ -4306,7 +4622,8 @@ window.WEAPON_FN_FAL = [
     obtaining: "Syndicate Level 4",
     reBuyPrice: 3000,
     sellPrice: 900,
-    contractPrice: "Un-Buyable",
+    contractPrice: 400000,
+    requirement: "Syndicate LVL 30",
     stats: {
       ammo: "20/280",
       ammoPrice: "$200 for 20",
@@ -4327,6 +4644,84 @@ window.WEAPON_FN_FAL = [
       Underbarrel: [
         { name: "Horizontal Foregrip", price: 5000 },
         { name: "Vertical Foregrip", price: 7500 }
+      ],
+      Tactical: [
+        { name: "Flashlight", price: 5000 },
+        { name: "Tactical Laser", price: 50000 }
+      ]
+    }
+  },
+
+];
+
+/* --- js/data/weapons/Heavy/kar98k.js --- */
+window.WEAPON_KAR98K = [
+
+  {
+    name: "Kar98k",
+    category: "Heavy",
+    description: "A very powerful sniper, but it lacks speed",
+    reBuyPrice: 3000,
+    sellPrice: 900,
+    contractPrice: 350000,
+    requirement: "Military LVL 30",
+    stats: {
+      ammo: "5/40",
+      ammoPrice: "$250 for 5",
+      damage: "Head-150/Torso-65/Limbs-50",
+      firerate: 30,
+      reload: 0.9,
+      accuracy: "±0.40m @ 50m"
+    },
+    attachments: {
+      Optics: [
+        { name: "Holographic Sight", price: 12500 },
+        { name: "Reflex Sight", price: 20000 },
+        { name: "ACOG", price: 250000 },
+        { name: "Riflescope", price: 1250000},
+      ],
+      Muzzle: [
+        { name: "Mono Suppressor", price: 32000 }
+      ],
+      Underbarrel: [
+        { name: "Horizontal Foregrip", price: 5000 },
+        { name: "Vertical Foregrip", price: 7500 }
+      ],
+      Tactical: [
+        { name: "Flashlight", price: 5000 },
+        { name: "Tactical Laser", price: 50000 }
+      ]
+    }
+  },
+
+];
+
+/* --- js/data/weapons/Heavy/m249-saw.js --- */
+window.WEAPON_M249_SAW = [
+
+  {
+    name: "M249 SAW",
+    category: "Heavy",
+    description: "Overall a faster variant of the M60",
+    reBuyPrice: 10000,
+    sellPrice: 3000,
+    contractPrice: 5000000,
+    requirement: "Military LVL 40",
+    stats: {
+      ammo: "100/800",
+      ammoPrice: "$1000 for 100",
+      damage: "Head-15/Torso-11/Limbs-9",
+      firerate: 895,
+      reload: 5,
+      accuracy: "±4.40m @ 50m"
+    },
+    attachments: {
+      Optics: [
+        { name: "Holographic Sight", price: 12500 },
+        { name: "ACOG", price: 250000 },
+      ],
+      Muzzle: [
+        { name: "Mono Suppressor", price: 32000 }
       ],
       Tactical: [
         { name: "Flashlight", price: 5000 },
@@ -4468,7 +4863,8 @@ window.WEAPON_DEAGLE = [
     obtaining: "Syndicate Level 3",
     reBuyPrice: 3500,
     sellPrice: 1050,
-    contractPrice: "Un-Buyable",
+    contractPrice: 100000,
+    requirement: "Syndicate LVL 20",
     stats: {
       ammo: "8/160",
       ammoPrice: "$80 for 8",
@@ -4607,6 +5003,42 @@ window.WEAPON_M9 = [
 
 ];
 
+/* --- js/data/weapons/Light/raging-bull.js --- */
+window.WEAPON_RAGING_BULL = [
+
+  {
+    name: "Raging Bull",
+    category: "Light",
+    description: "A semi-automatic pistol.",
+    reBuyPrice: 2500,
+    sellPrice: 750,
+    contractPrice: 100000,
+    requirement: "Military LVL 20",
+    stats: {
+      ammo: "6/60",
+      ammoPrice: "$90 for 6",
+      damage: "Head-50/Torso-35/Limbs-25",
+      firerate: 142,
+      reload: 4.7,
+      accuracy: "±0.70m @ 25m"
+    },
+
+    attachments: {
+      Optics: [
+        { name: "Holographic Sight", price: 12500 },
+        { name: "Reflex Sight", price: 20000 },
+      ],
+      Muzzle: [
+        { name: "Mono Suppressor", price: 32000 }
+      ],
+      Tactical: [
+        { name: "Flashlight", price: 5000 },
+        { name: "Tactical Laser", price: 50000 }
+      ]
+    }
+  },
+
+];
 /* --- js/data/weapons/Light/raygun.js --- */
 window.WEAPON_RAYGUN = [
 
@@ -4618,6 +5050,7 @@ window.WEAPON_RAYGUN = [
     reBuyPrice: 2500,
     sellPrice: 750,
     contractPrice: "Un-Buyable",
+    requirement: "Halloween Even Shop",
     stats: {
       ammo: "10/200",
       ammoPrice: "$50 for 10",
@@ -4704,6 +5137,47 @@ window.WEAPON_UZI = [
       ],
       Stock: [
         { name: "Uzi Stock", price: 35000 }
+      ]
+    }
+  },
+
+];
+
+/* --- js/data/weapons/Medium/aks-74u.js --- */
+window.WEAPON_AKS_74U = [
+
+  {
+    name: "AKS-74U",
+    category: "Medium",
+    description: "Good for beginers",
+    reBuyPrice: 750,
+    sellPrice: 225,
+    contractPrice: 15000,
+    requirement: "Military LVL 10",
+    stats: {
+      ammo: "30/240",
+      ammoPrice: "$150 for 30",
+      damage: "Head-8/Torso-6/Limbs-6",
+      firerate: 800,
+      reload: 3,
+      accuracy: "±1.70m @ 50m"
+    },
+    attachments: {
+      Optics: [
+        { name: "Holographic Sight", price: 12500 },
+        { name: "Reflex Sight", price: 20000 },
+        { name: "AGOC", price: 250000 },
+      ],
+      Muzzle: [
+        { name: "Mono Suppressor", price: 32000 }
+      ],
+      Underbarrel: [
+        { name: "Horizontal Foregrip", price: 5000 },
+        { name: "Vertical Foregrip", price: 7500 }
+      ],
+      Tactical: [
+        { name: "Flashlight", price: 5000 },
+        { name: "Tactical Laser", price: 50000 }
       ]
     }
   },
@@ -4887,8 +5361,8 @@ window.WEAPON_MP5K = [
     category: "Medium",
     description: "A very fast SMG with good damage",
     obtaining: "Daily Rewards Day 4",
-    reBuyPrice: 1000,
-    sellPrice: 300,
+    reBuyPrice: 750,
+    sellPrice: 200,
     contractPrice: "Un-Buyable",
     stats: {
       ammo: "30/240",
@@ -4928,9 +5402,10 @@ window.WEAPON_P90 = [
     category: "Medium",
     description: "The P90 is a fan favorite SMG known for its iconic bullpup design and massive 50-round magazine, allowing for sustained fire and quick reloads.",
     obtaining: "Police Level 3",
-    reBuyPrice: "5000",
-    sellPrice: "1500",
-    contractPrice: "Un-Buyable",
+    reBuyPrice: 5000,
+    sellPrice: 1500,
+    contractPrice: 250000,
+    requirement: "Police LVL 20",
     stats: {
       ammo: "50/700",
       ammoPrice: "$500 for 50",

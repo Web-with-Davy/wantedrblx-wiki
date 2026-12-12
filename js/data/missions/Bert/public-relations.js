@@ -2,6 +2,7 @@ window.MISSIONS_BERT_PUBLIC_RELATIONS = [
 
   {
     id: "public-relations-1",
+    image: "public-relations-1",
     title: "Public Relations - Part 1",
     location: "Police Station – Talk to Bert",
     description: "It's time to trade in that boring cruiser of yours for something more exciting. Our image, as a department, is important. What else are we going to do with all that tax money?",
@@ -14,6 +15,7 @@ window.MISSIONS_BERT_PUBLIC_RELATIONS = [
 
   {
     id: "public-relations-2",
+    image: "public-relations-2",
     title: "Public Relations - Part 2",
     location: "Police Station – Talk to Bert",
     description: "It's time to trade in that boring cruiser of yours for something more exciting. Our image, as a department, is important. What else are we going to do with all that tax money?",
@@ -26,6 +28,7 @@ window.MISSIONS_BERT_PUBLIC_RELATIONS = [
 
   {
     id: "public-relations-3",
+    image: "public-relations-3",
     title: "Public Relations - Part 3",
     location: "Police Station – Talk to Bert",
     description: "It's time to trade in that boring cruiser of yours for something more exciting. Our image, as a department, is important. What else are we going to do with all that tax money?",
@@ -38,6 +41,7 @@ window.MISSIONS_BERT_PUBLIC_RELATIONS = [
 
   {
     id: "public-relations-4",
+    image: "public-relations-4",
     title: "Public Relations - Part 4",
     location: "Police Station – Talk to Bert",
     description: "It's time to trade in that boring cruiser of yours for something more exciting. Our image, as a department, is important. What else are we going to do with all that tax money?",

@@ -2,6 +2,7 @@ window.MISSIONS_SIR_B_CONTRABAND = [
 
   {
     id: "contraband",
+    image: "contraband",
     title: "Contraband - Part 1",
     location: "Criminal Outpost – Talk to Sir. B",
     description: "We have some clients looking to procure powerful firearms. Ghost guns only, no serial numbers, nothing store bought. When you find them, sell them to Rod at the port. He'll facilitate the transaction.",

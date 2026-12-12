@@ -536,6 +536,36 @@
         <priority>0.6</priority>
     </url>
     <url>
+        <loc>https://wantedrblx.com/item/missions/introduction-chief/</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://wantedrblx.com/item/missions/restore-power/</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://wantedrblx.com/item/missions/restore-power-2/</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://wantedrblx.com/item/missions/supply-hunt/</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://wantedrblx.com/item/missions/tank-buster/</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://wantedrblx.com/item/missions/tank-buster-2/</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
         <loc>https://wantedrblx.com/item/missions/contraband/</loc>
         <changefreq>monthly</changefreq>
         <priority>0.6</priority>

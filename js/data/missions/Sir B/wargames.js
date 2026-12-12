@@ -2,6 +2,7 @@ window.MISSIONS_SIR_B_WARGAMES = [
 
   {
     id: "wargames",
+    image: "wargames",
     title: "WarGames - Part 1",
     location: "Criminal Outpost – Talk to Sir. B",
     description: "The Syndicate is gearing up for a raid on Fort Emberreach. We're going to need everyone we can get for this operation. Break into the base, plunder their weapons, and kill everyone you see.",

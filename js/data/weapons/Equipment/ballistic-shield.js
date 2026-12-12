@@ -6,7 +6,7 @@ window.WEAPON_BALLISTIC_SHIELD = [
     obtaining: "Police Level 2",
     reBuyPrice: 3500,
     sellPrice: 1050,
-    location: "Police Armory",
-    contractPrice: "Un-Buyable",
+    contractPrice: 10000,
+    requirement: "Police LVL 10",
   }
 ];

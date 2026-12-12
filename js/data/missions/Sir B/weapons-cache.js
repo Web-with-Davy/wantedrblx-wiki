@@ -2,6 +2,7 @@ window.MISSIONS_SIR_B_WEAPONS_CACHE = [
 
   {
     id: "weapons-cache",
+    image: "weapons-cache",
     title: "Weapons Cache - Part 1",
     location: "Criminal Outpost – Talk to Sir. B",
     description: "The Syndicate has hidden various weapons caches around the Oasis, but we've lost track of some of them. If you can locate them, I'll be in your debt.",

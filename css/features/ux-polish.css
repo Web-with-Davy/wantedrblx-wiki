@@ -1,5 +1,5 @@
 *:focus-visible {
-    outline: 2px solid #fff;
+    outline: 2px solid var(--focus);
     outline-offset: 3px;
 }
 
@@ -66,15 +66,9 @@ button,
     .val-card:hover,
     .value-card,
     .value-card:hover {
-        transform: skew(-1deg);
-        background: transparent;
-        border-color: rgba(255, 255, 255, 0.4);
-    }
-
-    .val-card:hover::before,
-    .value-card:hover::before {
-        transform: scaleX(1);
-        opacity: 0.4;
+        transform: none;
+        background: var(--panel);
+        border-color: var(--border);
     }
 
     .val-card:hover .val-img,

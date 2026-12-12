@@ -2,6 +2,7 @@ window.MISSIONS_SIR_B_FENCE = [
 
   {
     id: "fence",
+    image: "fence",
     title: "Fence - Part 1",
     location: "Criminal Outpost – Talk to Sir. B",
     description: "You're gonna need connections to survive and make a name for yourself as a criminal. Money talks. Work with my associate Ofy and sell $10,000 worth of stolen goods through the pawn shop.",

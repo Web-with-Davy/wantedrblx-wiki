@@ -1,8 +1,11 @@
 function makeWeaponCard(item, displayName) {
     const contractHtml = formatPrice(item.contractPrice);
+    const reBuyHtml = formatPrice(item.reBuyPrice);
 
     const visibleStats = [
       contractHtml ? { label: 'Buy Price', value: contractHtml } : null,
+      reBuyHtml ? { label: 'Re-Buy Price', value: reBuyHtml } : null,
+      item.requirement ? { label: 'Requirement', value: item.requirement } : null,
     ].filter(Boolean);
 
     return makeUniversalCard(item, {
@@ -56,7 +59,7 @@ function renderWeapons(sort = "high") {
     { id: 'weapons-heavy', key: 'Heavy', label: 'Heavy' },
     { id: 'weapons-explosives', key: 'Explosives', label: 'Explosives' },
     { id: 'weapons-equipment', key: 'Equipment', label: 'Equipment' },
-    { id: 'weapons-airdrop', key: 'Airdrop', label: 'Airdrop' },
+    { id: 'weapons-golden', key: 'Golden', label: 'Golden' },
   ];
 
   const knownKeys = new Set(categories.map(c => c.key));

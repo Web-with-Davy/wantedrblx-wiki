@@ -6,7 +6,8 @@ window.WEAPON_GRENADE_LAUNCHER = [
     obtaining: "Police Level 4",
     reBuyPrice: 8000,
     sellPrice: 2400,
-    contractPrice: "Un-Buyable",
+    contractPrice: 1200000,
+    requirement: "Police LVL 30",
     stats: {
       ammo: "1/8",
       ammoPrice: "Cant buy ammo",

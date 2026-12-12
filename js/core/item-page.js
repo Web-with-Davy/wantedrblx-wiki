@@ -279,6 +279,7 @@ function renderWeaponDetails(item) {
     _stat('Location', item.location || (item.stats && item.stats.location)),
     _stat('Buy Price', f(item.contractPrice)),
     _stat('Re-Buy Price', f(item.reBuyPrice)),
+    _stat('Requirement', item.requirement),
     _stat('Sell Price', f(item.sellPrice)),
     _stat('Ammo', item.stats && item.stats.ammo),
     _stat('Pellets Per Shot', item.stats && item.stats.pellets),
@@ -1121,6 +1122,8 @@ function renderVehicleDetails(item) {
     _stat('Obtaining', item.obtaining),
     _stat('Seats', item.stats && item.stats.seats != null ? String(item.stats.seats) : null),
     _stat('Buy Price', f(item.contractPrice)),
+    _stat('Re-Buy Price', f(item.reBuyPrice)),
+    _stat('Requirement', item.requirement),
     _stat('Repair Price', f(item.repairPrice)),
     _stat('Garage Repair', f(item.repairPriceGarage)),
     isUpgradeEligible ? '' : _stat('Top Speed', item.stats && item.stats.topSpeed != null ? `${item.stats.topSpeed}%` : null),
@@ -1330,7 +1333,7 @@ function _renderItemPage(category, id, back) {
 
     const name = item.name || item.title || item.code || id;
     const slug = item.id || _ipSlug(name);
-    const imgSlug = item.image || slug;
+    const imgSlug = reg.folder === 'missions' ? item.image : (item.image || slug);
     const ext = reg.ext || 'webp';
     const imgSrc = assetUrl(reg.folder ? `images/${reg.folder}/${imgSlug}.${ext}` : `images/${imgSlug}.${ext}`);
     setItemPageMeta(item, category, slug, name, new URL(imgSrc, window.location.href).href);

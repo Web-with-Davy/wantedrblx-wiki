@@ -2,11 +2,12 @@ window.WEAPON_GOLDEN_DEAGLE = [
 
   {
     name: "Golden Deagle",
-    category: "Airdrop",
+    category: "Golden",
     description: "It is a gold-colored Deagle; there is not much else to say.",
     obtaining: "Airdrop",
     sellPrice: 21000,
     contractPrice: "Un-Buyable",
+    requirement: "Found in Airdrops",
     stats: {
       ammo: "8/160",
       ammoPrice: "$160 for 8",

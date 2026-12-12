@@ -8,7 +8,8 @@ window.VEHICLE_WARDEN = [
     obtaining: "Police Level 5",
     repairPrice: 3000,
     repairPriceGarage: 900,
-    contractPrice: "Un-Buyable",
+    contractPrice: 5000000,
+    requirement: "Police LVL 40",
     stats: {
       vehicleType: "Tactical",
       seats: 8,

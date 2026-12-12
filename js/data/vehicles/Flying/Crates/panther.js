@@ -9,6 +9,7 @@ window.VEHICLE_PANTHER = [
     repairPrice: 0,
     repairPriceGarage: 0,
     contractPrice: "Un-Buyable",
+    requirement: "Get from Premium Vehicle Crates",
     stats: {
       vehicleType: "Rotor",
       seats: 6,

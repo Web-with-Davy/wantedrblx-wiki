@@ -9,6 +9,7 @@ window.VEHICLE_TEMPORO = [
     repairPrice: 7500,
     repairPriceGarage: 2250,
     contractPrice: "Un-Buyable",
+    requirement: "Get from Premium Vehicle Crates",
     stats: {
       vehicleType: "Super",
       seats: 2,

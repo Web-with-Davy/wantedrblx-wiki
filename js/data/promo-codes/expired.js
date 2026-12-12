@@ -1,4 +1,5 @@
 window.PROMO_CODES_EXPIRED = [
+  { code: "HELIX", reward: "x2 Basic Vehicle Crates", active: false },
   { code: "50K", reward: "50k Bones and x2 Basic Vehicle Crates", active: false },
   { code: "HALLOWEEN", reward: "2k Bones and x2 Basic Vehicle Crates", active: false },
   { code: "MOTORCYCLE", reward: "x2 Basic Vehicle Crates and Motorcycle Helmet furniture", active: false },

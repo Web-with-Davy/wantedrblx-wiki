@@ -1,21 +1,55 @@
 body.frutiger-aero {
+    --bg: #b9e2eb;
+    --fg: #123d58;
+    --fg2: #f4fcff;
+    --muted: #315a70;
+    --panel: rgba(236, 250, 255, 0.94);
+    --panel-raised: rgba(246, 253, 255, 0.98);
+    --border: rgba(23, 100, 130, 0.28);
+    --accent: #197995;
+    --accent-strong: #116782;
+    --accent-ink: #ffffff;
+    --focus: #075d84;
+    --shadow-panel: 0 6px 18px rgba(9, 71, 112, 0.14);
+    --shadow-control: 0 2px 7px rgba(9, 71, 112, 0.12);
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-12: 48px;
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-lg: 1.125rem;
+    --text-xl: 1.375rem;
+    --text-2xl: 1.75rem;
+    --line-body: 1.6;
+    --line-heading: 1.2;
+    --font-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-display: 'Geist Pixel', system-ui;
+    --control-height: 44px;
     --aero-ink: #123d58;
     --aero-muted: #315a70;
     --aero-glass: rgba(236, 250, 255, 0.9);
     --aero-edge: rgba(255, 255, 255, 0.94);
-    --aero-shadow: 0 12px 30px rgba(9, 71, 112, 0.2), inset 0 1px rgba(255, 255, 255, 0.92);
+    --aero-shadow: 0 6px 18px rgba(9, 71, 112, 0.14), inset 0 1px rgba(255, 255, 255, 0.8);
     --creator-ink: var(--aero-ink);
     --creator-muted: var(--aero-muted);
     --creator-panel: var(--aero-glass);
     --creator-edge: var(--aero-edge);
     --creator-edge-hover: rgba(19, 140, 195, 0.7);
-    --creator-button-bg: linear-gradient(135deg, #8ddcf0, #afe7c7);
-    --creator-button-hover: linear-gradient(135deg, #b5ebf5, #c6f0d7);
+    --creator-button-bg: #b5e5ee;
+    --creator-button-hover: #c9edf2;
     --creator-button-ink: var(--aero-ink);
     --creator-shadow: var(--aero-shadow);
     --creator-link: #075d84;
     color: var(--aero-ink);
-    background: #62fbff;
+    background: #b9e2eb;
 }
 
 body.frutiger-aero .police-flash-red,
@@ -31,11 +65,11 @@ body.frutiger-aero .settings-toggle,
 body.frutiger-aero #back-to-top,
 body.frutiger-aero #copy-toast {
     color: var(--aero-ink);
-    background: rgba(226, 248, 255, 0.9);
+    background: var(--aero-glass);
     border-color: var(--aero-edge);
     box-shadow: var(--aero-shadow);
-    backdrop-filter: blur(18px) saturate(145%);
-    -webkit-backdrop-filter: blur(18px) saturate(145%);
+    backdrop-filter: blur(10px) saturate(110%);
+    -webkit-backdrop-filter: blur(10px) saturate(110%);
 }
 
 #theme-notification[data-theme="aero"] {
@@ -74,11 +108,11 @@ body.frutiger-aero .header-top {
 body.frutiger-aero .neon-title {
     color: #086f9b;
     background-image: none;
-    text-shadow: 0 1px #fff, 0 3px 12px rgba(22, 143, 190, 0.32);
+    text-shadow: none;
 }
 
 body.frutiger-aero .neon-title::after {
-    color: #317c98;
+    color: var(--accent);
 }
 
 body.frutiger-aero .tab,
@@ -91,13 +125,13 @@ body.frutiger-aero .tab.active,
 body.frutiger-aero .mobile-nav-item.active,
 body.frutiger-aero .mobile-nav-item:active {
     color: #075578;
-    background: rgba(255, 255, 255, 0.66);
-    border-color: rgba(255, 255, 255, 0.94);
-    box-shadow: 0 3px 14px rgba(0, 91, 128, 0.15), inset 0 1px #fff;
+    background: rgba(255, 255, 255, 0.56);
+    border-color: var(--aero-edge);
+    box-shadow: none;
 }
 
 body.frutiger-aero .mobile-nav-item.active::after {
-    background: linear-gradient(90deg, #0a9bd0, #41c8d5, #8bdc78);
+    background: var(--accent);
 }
 
 body.frutiger-aero .emoji-style,
@@ -163,9 +197,11 @@ body.frutiger-aero .ip-back-btn,
 body.frutiger-aero .discord-join-btn,
 body.frutiger-aero .sidebar-codes-more {
     color: var(--aero-ink);
+    min-height: var(--control-height);
     background: rgba(246, 253, 255, 0.9);
-    border: 1px solid rgba(255, 255, 255, 0.96);
-    box-shadow: 0 4px 12px rgba(11, 81, 121, 0.12), inset 0 1px #fff;
+    border: 1px solid var(--aero-edge);
+    border-radius: var(--radius-md);
+    box-shadow: none;
 }
 
 body.frutiger-aero .search-input::placeholder,
@@ -199,7 +235,7 @@ body.frutiger-aero .ip-section-header,
 body.frutiger-aero .val-section-title,
 body.frutiger-aero .grid-title {
     color: #104b69;
-    text-shadow: 0 1px rgba(255, 255, 255, 0.88), 0 2px 9px rgba(255, 255, 255, 0.5);
+    text-shadow: 0 1px rgba(255, 255, 255, 0.72);
 }
 
 body.frutiger-aero .hero-logo-container {
@@ -217,7 +253,7 @@ body.frutiger-aero .hero-logo-container {
 body.frutiger-aero .hero-logo {
     content: url('../../images/logo-frutiger-aero.webp');
     mix-blend-mode: screen;
-    filter: drop-shadow(0 7px 14px rgba(3, 73, 117, 0.42));
+    filter: drop-shadow(0 4px 8px rgba(3, 73, 117, 0.24));
 }
 
 body.frutiger-aero .hero-text {
@@ -226,10 +262,10 @@ body.frutiger-aero .hero-text {
     color: #082f48;
     background: rgba(246, 253, 255, 0.94);
     border: 1px solid rgba(255, 255, 255, 0.94);
-    border-radius: 14px;
-    box-shadow: 0 8px 22px rgba(10, 71, 108, 0.16), inset 0 1px rgba(255, 255, 255, 0.96);
-    backdrop-filter: blur(12px) saturate(125%);
-    -webkit-backdrop-filter: blur(12px) saturate(125%);
+    border-radius: var(--radius-md);
+    box-shadow: var(--aero-shadow);
+    backdrop-filter: blur(8px) saturate(110%);
+    -webkit-backdrop-filter: blur(8px) saturate(110%);
     text-shadow: none;
 }
 
@@ -247,10 +283,10 @@ body.frutiger-aero .tips-guide-section {
     color: var(--aero-ink);
     background: linear-gradient(145deg, rgba(248, 254, 255, 0.93), rgba(214, 242, 252, 0.86));
     border: 1px solid var(--aero-edge);
-    border-radius: 12px;
+    border-radius: var(--radius-md);
     box-shadow: var(--aero-shadow);
-    backdrop-filter: blur(12px) saturate(135%);
-    -webkit-backdrop-filter: blur(12px) saturate(135%);
+    backdrop-filter: blur(8px) saturate(110%);
+    -webkit-backdrop-filter: blur(8px) saturate(110%);
 }
 
 body.frutiger-aero .tips-guide-section :is(p, li) {
@@ -269,17 +305,17 @@ body.frutiger-aero .tips-guide-section a:hover {
 }
 
 body.frutiger-aero .creator-program-header {
-    border-radius: 12px;
+    border-radius: var(--radius-md);
     background: linear-gradient(145deg, rgba(248, 254, 255, 0.96), rgba(214, 242, 252, 0.9));
-    backdrop-filter: blur(12px) saturate(135%);
-    -webkit-backdrop-filter: blur(12px) saturate(135%);
+    backdrop-filter: blur(8px) saturate(110%);
+    -webkit-backdrop-filter: blur(8px) saturate(110%);
 }
 
 body.frutiger-aero .creator-program-page section {
-    border-radius: 12px;
+    border-radius: var(--radius-md);
     background: linear-gradient(145deg, rgba(248, 254, 255, 0.96), rgba(214, 242, 252, 0.9));
-    backdrop-filter: blur(12px) saturate(135%);
-    -webkit-backdrop-filter: blur(12px) saturate(135%);
+    backdrop-filter: blur(8px) saturate(110%);
+    -webkit-backdrop-filter: blur(8px) saturate(110%);
 }
 
 body.frutiger-aero .content .creator-program-page :is(h1, h2, p, li, strong) {
@@ -321,12 +357,12 @@ body.frutiger-aero .ip-how-to,
 body.frutiger-aero .ip-tip,
 body.frutiger-aero .ip-section-body .val-stat {
     color: var(--aero-ink);
-    background: linear-gradient(145deg, rgba(248, 254, 255, 0.93), rgba(214, 242, 252, 0.86));
+    background: linear-gradient(145deg, rgba(248, 254, 255, 0.94), rgba(224, 244, 250, 0.92));
     border: 1px solid var(--aero-edge);
-    border-radius: 12px;
+    border-radius: var(--radius-md);
     box-shadow: var(--aero-shadow);
-    backdrop-filter: blur(12px) saturate(135%);
-    -webkit-backdrop-filter: blur(12px) saturate(135%);
+    backdrop-filter: blur(6px) saturate(110%);
+    -webkit-backdrop-filter: blur(6px) saturate(110%);
     clip-path: none;
     transform: none;
 }
@@ -342,10 +378,10 @@ body.frutiger-aero .featured-video-card:hover,
 body.frutiger-aero .discord-widget-box:hover,
 body.frutiger-aero .official-link-btn:hover {
     color: #083d5b;
-    background: linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(194, 234, 250, 0.92));
-    border-color: #fff;
-    box-shadow: 0 15px 32px rgba(9, 71, 112, 0.25), inset 0 1px #fff;
-    transform: translateY(-3px);
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(221, 242, 249, 0.96));
+    border-color: var(--accent);
+    box-shadow: var(--aero-shadow);
+    transform: translateY(-2px);
 }
 
 body.frutiger-aero .card::before,
@@ -562,8 +598,8 @@ body.frutiger-aero .ip-back-btn:hover,
 body.frutiger-aero .setting-toggle-btn:hover,
 body.frutiger-aero .setting-toggle-btn.active {
     color: #fff;
-    background: linear-gradient(135deg, #138cc3, #27b4c2);
-    border-color: rgba(255, 255, 255, 0.98);
+    background: var(--accent);
+    border-color: var(--accent);
 }
 
 body.frutiger-aero .dropdown-content .dropdown-tab {
@@ -576,26 +612,28 @@ body.frutiger-aero .dropdown-content .dropdown-tab:hover {
 }
 
 body.frutiger-aero .content :is(.val-toggle, .val-see-more-btn, .card-details-toggle, .card-overlay-button, .back-to-card-btn, .val-copy-btn, .map-ctrl-btn, .tutorial-btn, .attachment-category-header) {
-    min-height: 36px;
+    min-height: var(--control-height);
     color: var(--aero-ink);
     background: rgba(243, 251, 255, 0.94);
     border: 1px solid rgba(255, 255, 255, 0.98);
-    border-radius: 10px;
-    box-shadow: 0 4px 12px rgba(11, 81, 121, 0.14), inset 0 1px #fff;
+    border-radius: var(--radius-md);
+    box-shadow: none;
     clip-path: none;
     text-shadow: none;
 }
 
 body.frutiger-aero .content :is(.val-toggle, .val-see-more-btn, .card-details-toggle, .card-overlay-button, .back-to-card-btn, .val-copy-btn, .map-ctrl-btn, .tutorial-btn, .attachment-category-header):hover {
     color: #fff;
-    background: linear-gradient(135deg, #138cc3, #27b4c2);
-    border-color: #fff;
-    box-shadow: 0 6px 15px rgba(9, 71, 112, 0.2), inset 0 1px rgba(255, 255, 255, 0.72);
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: none;
 }
 
 body.frutiger-aero .content .val-copy-btn.copied {
-    color: #145b42;
-    background: rgba(191, 245, 216, 0.96);
+    color: #fff;
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: none;
 }
 
 body.frutiger-aero .header-icon-btn,
@@ -603,7 +641,7 @@ body.frutiger-aero .settings-close {
     color: var(--aero-ink);
     background: rgba(247, 253, 255, 0.9);
     border-color: rgba(255, 255, 255, 0.96);
-    box-shadow: 0 3px 10px rgba(9, 71, 112, 0.12), inset 0 1px #fff;
+    box-shadow: none;
 }
 
 body.frutiger-aero .hamburger span {
@@ -623,8 +661,8 @@ body.frutiger-aero .map-sidebar {
     color: var(--aero-ink);
     background: rgba(225, 246, 255, 0.94);
     border-color: rgba(255, 255, 255, 0.96);
-    backdrop-filter: blur(14px) saturate(135%);
-    -webkit-backdrop-filter: blur(14px) saturate(135%);
+    backdrop-filter: blur(8px) saturate(110%);
+    -webkit-backdrop-filter: blur(8px) saturate(110%);
 }
 
 body.frutiger-aero .map-sidebar-header {
@@ -773,7 +811,11 @@ body.low-end-mode.frutiger-aero #copy-toast,
 body.low-end-mode.frutiger-aero .map-sidebar,
 body.low-end-mode.frutiger-aero .ip-dialogue-item,
 body.low-end-mode.frutiger-aero .ip-how-to,
-body.low-end-mode.frutiger-aero .ip-tip {
+body.low-end-mode.frutiger-aero .ip-tip,
+body.low-end-mode.frutiger-aero .hero-text,
+body.low-end-mode.frutiger-aero .tips-guide-section,
+body.low-end-mode.frutiger-aero .creator-program-header,
+body.low-end-mode.frutiger-aero .creator-program-page section {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
     box-shadow: none;
@@ -781,7 +823,7 @@ body.low-end-mode.frutiger-aero .ip-tip {
 }
 
 body.low-end-mode.frutiger-aero {
-    background-color: #62fbff;
+    background-color: var(--bg);
 }
 
 body.low-end-mode.frutiger-aero .card,
@@ -853,7 +895,7 @@ body.low-end-mode.frutiger-aero .map-canvas {
     }
 
     body.frutiger-aero #mobile-bottom-nav {
-        height: calc(66px + env(safe-area-inset-bottom, 0px));
+        height: calc(var(--mobile-nav-height) + env(safe-area-inset-bottom, 0px));
         padding-bottom: env(safe-area-inset-bottom, 0px);
         background: rgba(226, 248, 255, 0.96);
         border-top-color: rgba(255, 255, 255, 0.98);
@@ -876,7 +918,7 @@ body.low-end-mode.frutiger-aero .map-canvas {
 
     body.frutiger-aero .hero-logo {
         content: url('../../images/logo-frutiger-aero.webp');
-        filter: drop-shadow(0 5px 10px rgba(3, 73, 117, 0.42));
+        filter: drop-shadow(0 3px 6px rgba(3, 73, 117, 0.24));
     }
 }
 
@@ -1046,6 +1088,11 @@ body.frutiger-aero :is(.rarity, .val-rarity-tag).rarity-neutral {
 body.frutiger-aero :is(.rarity, .val-rarity-tag).rarity-epic {
     color: #63338a !important;
     background: #f0e3fa;
+}
+
+body.frutiger-aero :is(.rarity, .val-rarity-tag).rarity-rare {
+    color: #155b9c !important;
+    background: #e1f1ff;
 }
 
 body.frutiger-aero :is(.rarity, .val-rarity-tag).rarity-mythic,
@@ -1233,9 +1280,7 @@ body.frutiger-aero .garage-intro::after {
     body.frutiger-aero .top-tabs {
         background: rgba(225, 247, 255, 0.98);
         border-top: 1px solid rgba(255, 255, 255, 0.98);
-        box-shadow: 0 12px 28px rgba(7, 57, 91, 0.22);
-        backdrop-filter: blur(18px) saturate(145%);
-        -webkit-backdrop-filter: blur(18px) saturate(145%);
+        box-shadow: var(--aero-shadow);
     }
 
     body.frutiger-aero .top-tabs > .tab[data-page="home"] {
@@ -1251,16 +1296,16 @@ body.frutiger-aero .garage-intro::after {
         color: #103d58;
         background: rgba(250, 254, 255, 0.72);
         border: 1px solid rgba(35, 124, 159, 0.2);
-        border-radius: 9px;
+        border-radius: var(--radius-md);
     }
 
     body.frutiger-aero .top-tabs .tab:hover,
     body.frutiger-aero .top-tabs .tab.active,
     body.frutiger-aero .top-tabs .dropdown.open > .dropdown-btn {
         color: #fff;
-        background: linear-gradient(135deg, #087db0, #25a9bb);
-        border-color: #fff;
-        box-shadow: 0 4px 12px rgba(9, 71, 112, 0.18);
+        background: var(--accent);
+        border-color: var(--accent);
+        box-shadow: none;
     }
 
     body.frutiger-aero .top-tabs .dropdown-content {
@@ -1332,4 +1377,9 @@ body.frutiger-aero .garage-intro::after {
     body.frutiger-aero .hamburger.active span {
         background: #fff;
     }
+}
+
+body.frutiger-aero :is(.rarity, .val-rarity-tag).rarity-exotic {
+    color: #7a1689 !important;
+    background: linear-gradient(135deg, #f3dcff, #d9ffff);
 }

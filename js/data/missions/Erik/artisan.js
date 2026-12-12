@@ -2,6 +2,7 @@ window.MISSIONS_ERIK_ARTISAN = [
 
   {
     id: "artisan",
+    image: "artisan",
     title: "Artisan - Part 1",
     location: "Criminal Outpost – Talk to Erik",
     description: "I've been brainstorming some ideas for gun modifications, but I'm too busy to test them myself. I want you to follow these instructions exactly, test them out, and then get back to me: Mod UMP 45 with Holographic Sight and a Tactical Laser.",

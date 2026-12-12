@@ -8,6 +8,7 @@ window.WEAPON_RAYGUN = [
     reBuyPrice: 2500,
     sellPrice: 750,
     contractPrice: "Un-Buyable",
+    requirement: "Halloween Even Shop",
     stats: {
       ammo: "10/200",
       ammoPrice: "$50 for 10",

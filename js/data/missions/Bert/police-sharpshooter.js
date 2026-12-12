@@ -1,6 +1,7 @@
 window.MISSIONS_BERT_POLICE_SHARPSHOOTER = [
   {
     id: "police-sharpshooter",
+    image: "police-sharpshooter",
     title: "Police Sharpshooter - Part 1",
     location: "Police Station – Talk to Bert",
     description: "It's time to prove your marksmanship. Take out targets from over 100m away using a high-powered rifle. You know what Whitman and Oswald had in common? They were both marine snipers, trained right here in the U.S. of A. With a little training, you'll be able to do the same thing.",

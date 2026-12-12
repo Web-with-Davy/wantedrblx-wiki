@@ -7,6 +7,7 @@ window.WEAPON_FLAMETHROWER = [
     reBuyPrice: 6000,
     sellPrice: 1800,
     contractPrice: "Un-Buyable",
+    requirement: "Halloween Even Shop",
     stats: {
       ammo: "500/1500",
       ammoPrice: "$2500 for 500",

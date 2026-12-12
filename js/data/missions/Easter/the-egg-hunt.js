@@ -2,6 +2,7 @@ window.MISSIONS_EASTER_THE_EGG_HUNT = [
 
   {
     id: "the-egg-hunt",
+    image: "the-egg-hunt",
     title: "The Egg Hunt - Part 1",
     location: "Park – Talk to The Easter Bunny",
     description: "i'm looking for my eggs, have you seen them??? i've been looking all over!! if you can find them, i have lots of cool rewards!!! :O",

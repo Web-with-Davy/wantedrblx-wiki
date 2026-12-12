@@ -2,6 +2,7 @@ window.MISSIONS_SIR_B_UPGRADE = [
 
   {
     id: "upgrade",
+    image: "upgrade",
     title: "Upgrade - Part 1",
     location: "Criminal Outpost – Talk to Sir. B",
     description: "I have a client that wants to buy tech, but only in bulk. All or nothing. Sell me a bag containing 2 PearBooks, 2 PearPads, and 2 Flash Drives.",

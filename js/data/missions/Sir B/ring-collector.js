@@ -2,6 +2,7 @@ window.MISSIONS_SIR_B_RING_COLLECTOR = [
 
   {
     id: "ring-collector",
+    image: "ring-collector",
     title: "Ring Collector - Part 1",
     location: "Criminal Outpost – Talk to Sir. B",
     description: "Expensive rings fetch a high price on the black market. A client of mine wants some samples - could be a lucrative deal for both of us.",

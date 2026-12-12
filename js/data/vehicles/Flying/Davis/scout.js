@@ -12,8 +12,8 @@ window.VEHICLE_SCOUT = [
     stats: {
       vehicleType: "Rotor",
       seats: 4,
-      topSpeed: 100,
-      handling: 100,
+      topSpeed: 64,
+      handling: 47,
       spoolTime: 5,
       Health: "400",
       armor: 1

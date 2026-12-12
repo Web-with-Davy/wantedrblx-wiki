@@ -2,6 +2,7 @@ window.MISSIONS_CHRISTMAS_SANTAS_HELPER = [
 
   {
     id: "santas-helper",
+    image: "santas-helper",
     title: "Santas Helper",
     location: "Park – Talk to Santa",
     description: "I was flying over the mountains into the city and a gust of wind knocked my sleigh and presents out of the sky! Please, help me find them! Christmas depends on it!",
@@ -9,7 +10,7 @@ window.MISSIONS_CHRISTMAS_SANTAS_HELPER = [
     difficulty: "CHRISTMAS",
     missionType: "Christmas",
     rewards: ["$25,000"],
-    tipsAndInfo: []
+    tipsAndInfo: [],
   },
 
 ];

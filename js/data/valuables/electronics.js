@@ -11,7 +11,7 @@ window.VALUABLES_ELECTRONICS = [
   { name: "PSU", description: "", rarity: "COMMON", category: "Electronics", price: 800, weight: 6, commonLocation: "Computers" },
   { name: "GoldPad", description: "", rarity: "EPIC", category: "Electronics", price: 900, weight: 3, commonLocation: "Pear Store" },
   { name: "PearBook", description: "", rarity: "UNCOMMON", category: "Electronics", price: 1000, weight: 6, commonLocation: "Pear Store" },
-  { name: "Flash Drive", description: "", rarity: "UNCOMMON", category: "Electronics", price: 1200, weight: 1, commonLocation: "Computers" },
+  { name: "Flash Drive", description: "", rarity: "RARE", category: "Electronics", price: 1200, weight: 7, commonLocation: "Computers" },
   { name: "GoldBook", description: "", rarity: "EPIC", category: "Electronics", price: 1500, weight: 6, commonLocation: "Pear Store" },
   { name: "GPU", description: "", rarity: "EPIC", category: "Electronics", price: 9001, weight: 6, commonLocation: "Computers" },
 

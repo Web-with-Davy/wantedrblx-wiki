@@ -1,5 +1,5 @@
 window.PROMO_CODES_ACTIVE = [
-  { code: "HELIX", reward: "x2 Basic Vehicle Crates", active: true, isNew: true },
+  { code: "MILITARY", reward: "x2 Basic Vehicle Crates", active: true, isNew: true },
   { code: "DEVV", reward: "$10,000 Cash", active: true },
   { code: "UZI", reward: "Uzi Weapon", active: true },
   { code: "WANTED", reward: "$10,000 Cash", active: true },

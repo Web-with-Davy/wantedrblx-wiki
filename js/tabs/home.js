@@ -5,6 +5,7 @@ const DONATION_GOAL = {
 };
 
 const UPDATES = [
+    { version: "D.07/M.11/Y.2026", description: "Military Bunker", color: "rgb(255, 0, 0)", color2: "rgb(255, 128, 0)" },
     { version: "D.07/M.11/Y.2026", description: "Bag Skins Update & New Car", color: "rgb(255, 89, 0)", color2: "rgb(34, 255, 0)" },
     { version: "D.04/M.10/Y.2026", description: "Money Laundering Update", color: "rgb(255, 255, 255)", color2: "rgb(73, 94, 255)" },
     { version: "D.05/M.09/Y.2026", description: "Motorcycle Update", color: "rgb(255, 60, 0)", color2: "rgb(161, 179, 0)" },

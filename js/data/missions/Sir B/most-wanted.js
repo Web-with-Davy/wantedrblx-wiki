@@ -2,6 +2,7 @@ window.MISSIONS_SIR_B_MOST_WANTED = [
 
   {
     id: "most-wanted",
+    image: "most-wanted",
     title: "Most Wanted",
     location: "Criminal Outpost – Talk to Sir. B",
     description: "Word of your exploits has gotten around - Captain Bert has put an APB out on you. Don't let them catch you. Escape and lay low for awhile.",

@@ -1,19 +1,22 @@
 const __MANIFEST_weapons = [
-  "js/data/weapons/Airdrop/barrett-m82.js",
-  "js/data/weapons/Airdrop/golden-ak-47.js",
-  "js/data/weapons/Airdrop/golden-barrett-m82.js",
-  "js/data/weapons/Airdrop/golden-deagle.js",
   "js/data/weapons/Equipment/ballistic-shield.js",
   "js/data/weapons/Explosives/c4.js",
   "js/data/weapons/Explosives/flashbang.js",
   "js/data/weapons/Explosives/grenade-launcher.js",
   "js/data/weapons/Explosives/m67.js",
   "js/data/weapons/Explosives/rpg-7.js",
+  "js/data/weapons/Golden/barrett-m82.js",
+  "js/data/weapons/Golden/golden-ak-47.js",
+  "js/data/weapons/Golden/golden-barrett-m82.js",
+  "js/data/weapons/Golden/golden-deagle.js",
+  "js/data/weapons/Golden/golden-p90.js",
   "js/data/weapons/Heavy/ak-47.js",
   "js/data/weapons/Heavy/aug-a1.js",
   "js/data/weapons/Heavy/awm.js",
   "js/data/weapons/Heavy/flamethrower.js",
   "js/data/weapons/Heavy/fn-fal.js",
+  "js/data/weapons/Heavy/kar98k.js",
+  "js/data/weapons/Heavy/m249-saw.js",
   "js/data/weapons/Heavy/m4a1.js",
   "js/data/weapons/Heavy/m60.js",
   "js/data/weapons/Heavy/svd.js",
@@ -21,10 +24,12 @@ const __MANIFEST_weapons = [
   "js/data/weapons/Light/glock-18c.js",
   "js/data/weapons/Light/light-carbine.js",
   "js/data/weapons/Light/m9.js",
+  "js/data/weapons/Light/raging-bull.js",
   "js/data/weapons/Light/raygun.js",
   "js/data/weapons/Light/sawn-off.js",
   "js/data/weapons/Light/skorpion.js",
   "js/data/weapons/Light/uzi.js",
+  "js/data/weapons/Medium/aks-74u.js",
   "js/data/weapons/Medium/arx-160.js",
   "js/data/weapons/Medium/benelli-m1014.js",
   "js/data/weapons/Medium/kriss-vector.js",
@@ -38,7 +43,7 @@ const __MANIFEST_weapons = [
 window.__WANTED_LOADERS = window.__WANTED_LOADERS || [];
 window.__WANTED_LOADERS.push(loadScripts(__MANIFEST_weapons).then(() => {
   try {
-    const GUN_CATEGORIES = new Set(['Light', 'Medium', 'Heavy', 'Airdrop']);
+    const GUN_CATEGORIES = new Set(['Light', 'Medium', 'Heavy', 'Golden']);
 
     const byCategory = {};
     __MANIFEST_weapons.forEach(path => {

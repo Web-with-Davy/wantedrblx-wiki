@@ -6,7 +6,8 @@ window.WEAPON_FLASHBANG = [
     obtaining: "Police Level 3",
     reBuyPrice: 1500,
     sellPrice: 450,
-    contractPrice: "Un-Buyable",
+    contractPrice: 50000,
+    requirement: "Police LVL 20",
     stats: {
       ammo: "1/2",
       ammoPrice: "1500 for 1",

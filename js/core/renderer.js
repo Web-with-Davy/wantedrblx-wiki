@@ -10,7 +10,7 @@ const buildStatRow = ({ label, value }) => {
 function makeUniversalCard(item, opts = {}) {
   const name = item.name || item.title || item.code || '';
   const slug = item.id || generateSlug(name);
-  const imgSlug = item.image || slug;
+  const imgSlug = opts.folder === 'missions' ? item.image : (item.image || slug);
   const ext = opts.ext || CARD_IMG_EXT;
   const folder = opts.folder || '';
   const imgSrc = assetUrl(folder ? `images/${folder}/${imgSlug}.${ext}` : `images/${imgSlug}.${ext}`);

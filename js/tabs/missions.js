@@ -35,6 +35,7 @@ function renderMissions(order = "hard") {
 
   const categories = [
     { type: 'Game', label: 'Game Missions', id: 'missions-game' },
+    { type: 'Military', label: 'Military Missions', id: 'missions-military' },
     { type: 'Erik', label: "Erik's Missions", id: 'missions-erik' },
     { type: 'Dan', label: "Dan's Missions", id: 'missions-dan' },
     { type: 'Sir. B', label: "Sir. B's Missions", id: 'missions-sirb' },

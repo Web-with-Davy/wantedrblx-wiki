@@ -1,15 +1,15 @@
 .val-section-header {
     display: flex;
     align-items: baseline;
-    gap: 12px;
-    margin: 0 0 12px;
+    gap: var(--space-3);
+    margin: 0 0 var(--space-3);
 }
 
 .val-section-title {
     font-family: 'Geist Pixel', system-ui;
-    font-size: clamp(1rem, 2vw, 1.2rem);
+    font-size: var(--text-lg);
     font-weight: 800;
-    letter-spacing: 2px;
+    letter-spacing: 0;
     text-transform: uppercase;
     color: #fff;
     margin: 0;
@@ -23,7 +23,7 @@
 }
 
 .val-section-divider {
-    margin: 36px 0 28px;
+    margin: var(--space-8) 0 var(--space-6);
     border: none;
     border-top: 1px solid rgba(255, 255, 255, 0.12);
     position: relative;
@@ -43,49 +43,40 @@
 .val-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(var(--card-min-size, 200px), 1fr));
-    gap: 18px;
+    gap: var(--space-4);
     overflow: visible;
     margin-bottom: 8px;
 }
-
-.val-card {
-    margin-left: 2px;
-    margin-right: 2px;
-    position: relative;
+    min-height: var(--control-height);
+    margin: 0;
+    padding: var(--space-2) var(--space-3);
+    background: var(--panel-raised);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--muted);
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
     background: transparent;
-    border: 2px solid rgba(255, 255, 255, 0.4);
-    border-radius: 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--panel);
     display: flex;
-    flex-direction: column;
-    transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease, opacity 0.2s ease, width 0.2s ease;
-    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%);
-    transform: skew(-2deg);
-}
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    transform: none;
 
 .val-card::before {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    right: 0;
-    width: 28px;
-    height: 28px;
-    background: transparent;
-    border-top: 2px solid rgba(255, 255, 255, 0.4);
-    transform: rotate(-45deg) translate(14px, 14px);
-    transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease, opacity 0.2s ease, width 0.2s ease;
-    pointer-events: none;
-    z-index: 10;
-}
-
-.val-card:hover {
-    border-color: white;
-    background: rgba(255, 255, 255, 0.05);
-    transform: translateY(-5px) skew(-2deg);
+    display: none;
+    background: var(--panel);
+    border-color: var(--accent);
+    color: var(--fg);
     box-shadow: none;
-}
-
-.val-card:hover::before {
-    border-top-color: white;
+    background: var(--panel-raised);
+    transform: translateY(-2px);
+    box-shadow: none;
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+    box-shadow: none;
 }
 
 .val-rarity-bar {
@@ -99,50 +90,51 @@
 }
 
 .val-rarity-bar.rarity-uncommon {
-    background: #00ff00;
-    box-shadow: 0 0 6px #0f0;
+    background: #84b994;
+}
+
+.val-rarity-bar.rarity-rare {
+    background: #7eafd1;
 }
 
 .val-rarity-bar.rarity-epic {
-    background: #cc00ff;
-    box-shadow: 0 0 6px #c0f;
+    background: #b68bc4;
 }
 
 .val-rarity-bar.rarity-mythic {
-    background: #ff2222;
-    box-shadow: 0 0 6px #f00;
+    background: #c97b7b;
 }
 
 .val-rarity-bar.rarity-legendary {
-    background: #ffee00;
-    box-shadow: 0 0 8px #ff0;
+    background: #c6b56f;
+}
+
+.val-rarity-bar.rarity-exotic {
+    background: #b78eaf;
 }
 
 .val-rarity-bar.rarity-mission {
-    background: #9999ff;
-    box-shadow: 0 0 6px #99f;
+    background: #9c9ecc;
 }
 
 .val-rarity-bar.rarity-unobtainable {
-    background: linear-gradient(90deg, #555, #fff, #555);
+    background: #a4adaf;
 }
 
 .val-rarity-bar.rarity-christmas-limited {
-    background: linear-gradient(90deg, #f00, #0f0);
+    background: #88b393;
 }
 
 .val-rarity-bar.rarity-easter {
-    background: linear-gradient(90deg, #ff50c2, #a0f, #ff50c2);
+    background: #c885ad;
 }
 
 .val-rarity-bar.rarity-4th-of-july {
-    background: linear-gradient(90deg, #b22234, #fff, #3c3b6e, #fff, #b22234);
-    box-shadow: 0 0 6px #b22234;
+    background: #b4767a;
 }
 
 .val-rarity-bar.rarity-halloween {
-    background: linear-gradient(90deg, #ff7518, #9400d3, #ff7518);
-    box-shadow: 0 0 6px #ff7518;
+    background: #c59068;
 }
 
 .val-img-wrap {
@@ -164,14 +156,14 @@
     object-fit: contain;
     padding: 8px;
     box-sizing: border-box;
-    transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1), filter 0.3s ease;
+    transition: none;
     display: block;
-    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.5));
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
 }
 
 .val-card:hover .val-img {
-    transform: scale(1.08);
-    filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.6)) brightness(1.05);
+    transform: none;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.35));
 }
 
 .val-img.val-img-fallback {
@@ -236,10 +228,10 @@
     top: 6px;
     right: 6px;
     padding: 2px 7px;
-    font-size: 0.58rem;
+    font-size: var(--text-xs);
     font-weight: 800;
     font-family: 'Geist Pixel', system-ui;
-    letter-spacing: 1px;
+    letter-spacing: 0;
     text-transform: uppercase;
     background: rgba(0, 0, 0, 0.85);
     border: 1px solid currentColor;
@@ -253,31 +245,30 @@
     bottom: 6px;
     left: 6px;
     padding: 2px 7px;
-    font-size: 0.6rem;
+    font-size: var(--text-xs);
     font-weight: 800;
     font-family: 'Geist Pixel', system-ui;
     letter-spacing: 0.5px;
     background: rgba(0, 0, 0, 0.82);
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    border-radius: 2px;
-    color: #39ff14;
-    text-shadow: 0 0 6px #39ff14;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--accent-strong);
     pointer-events: none;
 }
 
 .val-body {
-    padding: 10px 12px 12px;
+    padding: var(--space-3);
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: var(--space-2);
     flex: 1;
 }
 
 .val-name {
     font-family: 'Geist Pixel', system-ui;
-    font-size: 0.85rem;
+    font-size: var(--text-base);
     font-weight: 800;
-    letter-spacing: 1px;
+    letter-spacing: 0;
     color: #fff;
     text-transform: uppercase;
     margin: 0;
@@ -294,18 +285,17 @@
 }
 
 .val-price-label {
-    font-size: 0.65rem;
-    color: rgba(255, 255, 255, 0.4);
+    font-size: var(--text-xs);
+    color: var(--muted);
     font-family: 'Geist Pixel', system-ui;
-    letter-spacing: 1px;
+    letter-spacing: 0;
     text-transform: uppercase;
 }
 
 .val-price-value {
     font-size: 0.8rem;
     font-weight: 800;
-    color: #39ff14;
-    text-shadow: 0 0 8px rgba(57, 255, 20, 0.4);
+    color: var(--accent-strong);
     font-family: 'Geist Pixel', system-ui;
     display: flex;
     align-items: center;
@@ -343,7 +333,7 @@ body.always-show-more .val-toggle {
     gap: 8px;
     padding: 3px 0;
     border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-    -webkit-text-stroke: 0.5px rgba(255, 255, 255, 0.8);
+    -webkit-text-stroke: 0;
 }
 
 .val-stat:last-child {
@@ -351,17 +341,17 @@ body.always-show-more .val-toggle {
 }
 
 .val-stat-label {
-    font-size: 0.62rem;
-    color: rgba(255, 255, 255, 0.38);
+    font-size: var(--text-xs);
+    color: var(--muted);
     font-family: 'Geist Pixel', system-ui;
-    letter-spacing: 1px;
+    letter-spacing: 0;
     text-transform: uppercase;
     flex-shrink: 0;
 }
 
 .val-stat-value {
-    font-size: 0.72rem;
-    color: rgba(255, 255, 255, 0.75);
+    font-size: var(--text-sm);
+    color: var(--fg);
     font-family: 'Geist Pixel', system-ui;
     text-align: right;
     word-break: break-word;
@@ -389,56 +379,57 @@ body.always-show-more .val-toggle {
 
 .val-toggle {
     width: 100%;
-    padding: 6px 10px;
-    margin-top: 4px;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    color: rgba(255, 255, 255, 0.4);
-    font-family: 'Geist Pixel', system-ui;
-    font-size: 0.65rem;
+    min-height: var(--control-height);
+    padding: var(--space-2) var(--space-3);
+    margin-top: var(--space-1);
+    background: var(--panel-raised);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--muted);
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
     font-weight: 800;
-    letter-spacing: 1px;
+    letter-spacing: 0;
     cursor: pointer;
     text-transform: uppercase;
-    transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease, opacity 0.2s ease, width 0.2s ease;
-    border-radius: 1px;
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
 }
 
 .val-toggle:hover {
-    background: rgba(255, 255, 255, 0.1);
-    border-color: rgba(255, 255, 255, 0.4);
-    color: #fff;
+    background: var(--panel);
+    border-color: var(--accent);
+    color: var(--fg);
 }
 
 .val-see-more-btn {
     width: 100%;
-    padding: 8px 10px;
-    margin-top: 8px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    color: rgba(255, 255, 255, 0.7);
-    font-family: 'Geist Pixel', system-ui;
-    font-size: 0.7rem;
+    min-height: var(--control-height);
+    padding: var(--space-2) var(--space-3);
+    margin-top: var(--space-2);
+    background: var(--panel-raised);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--muted);
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
     font-weight: 800;
-    letter-spacing: 2px;
+    letter-spacing: 0;
     cursor: pointer;
     text-transform: uppercase;
-    transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease, opacity 0.2s ease, width 0.2s ease;
-    border-radius: 1px;
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
 }
 
 .val-see-more-btn:hover {
-    background: rgba(255, 255, 255, 0.15);
-    border-color: rgba(255, 255, 255, 0.6);
-    color: #fff;
-    box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+    background: var(--panel);
+    border-color: var(--accent);
+    color: var(--fg);
 }
 
 body.low-end-mode .val-card {
     backdrop-filter: none;
-    background: #0a0a0a;
+    background: var(--panel);
     box-shadow: none;
-    border-color: #333;
+    border-color: var(--border);
     clip-path: none;
     border-radius: 0;
     transition: none;
@@ -450,12 +441,16 @@ body.low-end-mode .val-card::before {
 }
 
 body.low-end-mode .val-card:hover {
-    transform: translateY(-2px);
+    transform: none;
     box-shadow: none;
 }
 
 body.low-end-mode .val-card:hover .val-img {
     transform: none;
+}
+
+body.low-end-mode .val-img {
+    filter: none;
 }
 
 body.low-end-mode .val-rarity-bar {
@@ -574,17 +569,7 @@ body.low-end-mode .val-rarity-bar {
     border-radius: 1px;
     cursor: pointer;
     text-transform: uppercase;
-    letter-spacing: 1px;
-    transition: 0.2s;
-    font-family: inherit;
-    box-shadow: none;
-    text-shadow: none;
 }
-
-.val-card .val-overlay-btn:hover {
-    background: #fff;
-    color: #000;
-    box-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
 }
 
 .val-card .val-overlay-panel {

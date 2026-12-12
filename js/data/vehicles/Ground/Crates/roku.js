@@ -9,6 +9,7 @@ window.VEHICLE_ROKU = [
     repairPrice: 3000,
     repairPriceGarage: 900,
     contractPrice: "Un-Buyable",
+    requirement: "Get from Premium or Basic Vehicle Crates",
     stats: {
       vehicleType: "Sport",
       seats: 2,

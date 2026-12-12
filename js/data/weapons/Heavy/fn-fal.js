@@ -7,7 +7,8 @@ window.WEAPON_FN_FAL = [
     obtaining: "Syndicate Level 4",
     reBuyPrice: 3000,
     sellPrice: 900,
-    contractPrice: "Un-Buyable",
+    contractPrice: 400000,
+    requirement: "Syndicate LVL 30",
     stats: {
       ammo: "20/280",
       ammoPrice: "$200 for 20",

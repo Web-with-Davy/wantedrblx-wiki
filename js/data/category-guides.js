@@ -11,7 +11,7 @@
       {
         title: 'Weapon categories and records',
         paragraphs: [
-          'The index groups light and medium weapons, heavy weapons, explosives, equipment, and airdrop entries using the wiki category data. Airdrop availability and purchase availability are different: check the obtaining and price fields instead of assuming every listed weapon can be bought.'
+          'The index groups light and medium weapons, heavy weapons, explosives, equipment, and golden entries using the wiki category data. Golden availability and purchase availability are different: check the obtaining and price fields instead of assuming every listed weapon can be bought.'
         ]
       }
     ],

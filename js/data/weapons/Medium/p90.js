@@ -5,9 +5,10 @@ window.WEAPON_P90 = [
     category: "Medium",
     description: "The P90 is a fan favorite SMG known for its iconic bullpup design and massive 50-round magazine, allowing for sustained fire and quick reloads.",
     obtaining: "Police Level 3",
-    reBuyPrice: "5000",
-    sellPrice: "1500",
-    contractPrice: "Un-Buyable",
+    reBuyPrice: 5000,
+    sellPrice: 1500,
+    contractPrice: 250000,
+    requirement: "Police LVL 20",
     stats: {
       ammo: "50/700",
       ammoPrice: "$500 for 50",

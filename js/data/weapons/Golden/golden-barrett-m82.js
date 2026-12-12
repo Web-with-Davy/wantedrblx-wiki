@@ -2,11 +2,12 @@ window.WEAPON_GOLDEN_BARRETT_M82 = [
 
   {
     name: "Golden Barrett M82",
-    category: "Airdrop",
+    category: "Golden",
     description: "It is a gold-colored Barrett M82. Very expensive!",
     obtaining: "Airdrop",
     contractPrice: "Un-Buyable",
-    sellPrice: "300000",
+    requirement: "Found in Airdrops",
+    sellPrice: 300000,
     stats: {
       ammo: "5/30",
       ammoPrice: "$2000 for 5",

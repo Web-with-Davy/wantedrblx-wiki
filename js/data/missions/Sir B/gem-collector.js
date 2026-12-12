@@ -2,6 +2,7 @@ window.MISSIONS_SIR_B_GEM_COLLECTOR = [
 
   {
     id: "gem-collector",
+    image: "gem-collector",
     title: "Gem Collector - Part 1",
     location: "Criminal Outpost – Talk to Sir. B",
     description: "There's high demand for rare gems on the black market. If you can bring me some, I'll make it worth your while.",

@@ -9,6 +9,7 @@ window.VEHICLE_RIVAL = [
     repairPrice: 600,
     repairPriceGarage: 180,
     contractPrice: "Un-Buyable",
+    requirement: "Daily Rewards",
     stats: {
       vehicleType: "Muscle",
       seats: 2,

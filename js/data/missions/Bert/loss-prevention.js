@@ -2,6 +2,7 @@ window.MISSIONS_BERT_LOSS_PREVENTION = [
 
   {
     id: "loss-prevention",
+    image: "loss-prevention",
     title: "Loss Prevention - Part 1",
     location: "Police Station – Talk to Bert",
     description: "We got a tip that a crew is going to hit the Pear Store. Go stake it out and roll in when they least expect it.",

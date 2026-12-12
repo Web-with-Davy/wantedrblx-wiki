@@ -16,6 +16,15 @@ function makeValuableCard(item, displayName) {
   const nonContractBadge = item.priceNonContract
     ? `<span class="val-badge val-badge-nc">Non-Contract</span>` : '';
 
+  const sellRewardsHtml = (item.sellRewards || []).map(reward => {
+    const amount = reward.amount === null || reward.amount === undefined
+      ? 'Not listed'
+      : Number.isFinite(Number(reward.amount))
+        ? Number(reward.amount).toLocaleString()
+        : reward.amount;
+    return `<div class="val-stat"><span class="val-stat-label">${reward.currency}</span><span class="val-stat-value">${amount}</span></div>`;
+  }).join('');
+
   const seeMoreBtn = typeof makeSeeMoreBtn === 'function' ? makeSeeMoreBtn('valuables', item) : '';
 
   return `
@@ -39,6 +48,7 @@ function makeValuableCard(item, displayName) {
           <span class="val-stat-label">Sell Price</span>
           <span class="val-stat-value">${priceHtml}</span>
         </div>
+        ${sellRewardsHtml}
         ${seeMoreBtn}
       </div>
     </div>`;
@@ -73,6 +83,7 @@ function renderValuables(sort = 'high') {
     { type: 'Electronics', label: 'Electronics' },
     { type: 'Tech', label: 'Tech' },
     { type: 'Shoes', label: 'Shoes' },
+    { type: 'Military', label: 'Military' },
     { type: 'Miscellaneous', label: 'Miscellaneous' },
     { type: 'Mission Items', label: 'Mission Items' },
     { type: 'Halloween', label: 'Halloween' },

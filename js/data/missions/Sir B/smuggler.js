@@ -2,6 +2,7 @@ window.MISSIONS_SIR_B_SMUGGLER = [
 
   {
     id: "smuggler",
+    image: "smuggler",
     title: "Smuggler - Part 1",
     location: "Criminal Outpost – Talk to Sir. B",
     description: "You're trusted now. From now on, bring all stolen goods to me. I'll pay a hefty premium, double what Ofy was paying. For your trouble.",

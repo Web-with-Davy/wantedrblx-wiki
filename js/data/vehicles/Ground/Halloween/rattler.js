@@ -9,6 +9,7 @@ window.VEHICLE_RATTLER = [
     repairPrice: 7500,
     repairPriceGarage: 2250,
     contractPrice: "Un-Buyable",
+    requirement: "Halloween Even Shop",
     stats: {
       vehicleType: "Sport",
       seats: 2,

@@ -1,25 +1,27 @@
-window.WEAPON_GOLDEN_AK_47 = [
+window.WEAPON_KAR98K = [
 
   {
-    name: "Golden AK-47",
-    category: "Airdrop",
-    description: "It is a gold-colored AK; there is not much else to say.",
-    obtaining: "Airdrop",
-    contractPrice: "Un-Buyable",
-    sellPrice: 60000,
+    name: "Kar98k",
+    category: "Heavy",
+    description: "A very powerful sniper, but it lacks speed",
+    reBuyPrice: 3000,
+    sellPrice: 900,
+    contractPrice: 350000,
+    requirement: "Military LVL 30",
     stats: {
-      ammo: "30/300",
-      ammoPrice: "$600 for 10",
-      damage: "Head-10/Torso-8/Limbs-8",
-      firerate: 750,
-      reload: 2,
-      accuracy: "±1.50m @ 50m"
+      ammo: "5/40",
+      ammoPrice: "$250 for 5",
+      damage: "Head-150/Torso-65/Limbs-50",
+      firerate: 30,
+      reload: 0.9,
+      accuracy: "±0.40m @ 50m"
     },
     attachments: {
       Optics: [
         { name: "Holographic Sight", price: 12500 },
         { name: "Reflex Sight", price: 20000 },
-          { name: "ACOG", price: 250000 }
+        { name: "ACOG", price: 250000 },
+        { name: "Riflescope", price: 1250000},
       ],
       Muzzle: [
         { name: "Mono Suppressor", price: 32000 }

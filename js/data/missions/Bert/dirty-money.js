@@ -1,7 +1,7 @@
 window.MISSIONS_BERT_DIRTY_MONEY = [
-
   {
     id: "dirty-money-1",
+    image: "dirty-money-1",
     title: "Dirty Money - Part 1",
     location: "Police Station – Talk to Bert",
     description: "The intel you gathered suggests that Buck Moneymaker has ties to the Syndicate. He owns two banks: one downtown and one smaller bank in the Badlands. Raid them both.",
@@ -9,10 +9,11 @@ window.MISSIONS_BERT_DIRTY_MONEY = [
     difficulty: "EASY",
     missionType: "Bert",
     rewards: ["500 Police XP", "$5,000"],
-    tipsAndInfo: []
+    tipsAndInfo: [],
   },
   {
     id: "dirty-money-2",
+    image: "dirty-money-2",
     title: "Dirty Money - Part 2",
     location: "Police Station – Talk to Bert",
     description: "A lot of money moves through this city - and not all of it is legitimate. Seize the inventory manifests for the Jewelry Store and the City Port. Let's see what they're hiding.",
@@ -20,10 +21,11 @@ window.MISSIONS_BERT_DIRTY_MONEY = [
     difficulty: "EASY",
     missionType: "Bert",
     rewards: ["750 Police XP", "$10,500"],
-    tipsAndInfo: []
+    tipsAndInfo: [],
   },
   {
     id: "dirty-money-3",
+    image: "dirty-money-3",
     title: "Dirty Money - Part 3",
     location: "Police Station – Talk to Bert",
     description: "Buck is using the bank to launder his dirty money. Every so often he gets a big shipment of rare jewels and stores them in the main vault downtown. Raid the vault and bring back any evidence you find.",
@@ -31,6 +33,6 @@ window.MISSIONS_BERT_DIRTY_MONEY = [
     difficulty: "EASY",
     missionType: "Bert",
     rewards: ["1,500 Police XP", "$50,500"],
-    tipsAndInfo: []
+    tipsAndInfo: [],
   },
 ];

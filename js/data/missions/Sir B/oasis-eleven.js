@@ -2,6 +2,7 @@ window.MISSIONS_SIR_B_OASIS_ELEVEN = [
 
   {
     id: "oasis-eleven",
+    image: "oasis-eleven",
     title: "Oasis Eleven - Part 1",
     location: "Criminal Outpost – Talk to Sir. B",
     description: "Every so often, a huge shipment of valuables comes through the bank. We have intel that a shipment of gold is coming through soon. Break in, get the gold, and get out.",

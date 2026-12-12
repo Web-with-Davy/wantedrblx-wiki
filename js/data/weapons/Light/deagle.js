@@ -7,7 +7,8 @@ window.WEAPON_DEAGLE = [
     obtaining: "Syndicate Level 3",
     reBuyPrice: 3500,
     sellPrice: 1050,
-    contractPrice: "Un-Buyable",
+    contractPrice: 100000,
+    requirement: "Syndicate LVL 20",
     stats: {
       ammo: "8/160",
       ammoPrice: "$80 for 8",

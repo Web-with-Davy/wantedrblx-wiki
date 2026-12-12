@@ -12,8 +12,8 @@ window.VEHICLE_MINI_BIRD = [
     stats: {
       vehicleType: "Rotor",
       seats: 2,
-      topSpeed: 58,
-      handling: 50,
+      topSpeed: 37,
+      handling: 23,
       spoolTime: 3,
       Health: "250",
       armor: 0

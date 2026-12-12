@@ -5,6 +5,7 @@ function makeVehicleCard(item, displayName) {
   const visibleStats = [
     vehicleType ? { label: 'Type', value: vehicleType } : null,
     contractHtml ? { label: 'Buy Price', value: contractHtml } : null,
+    item.requirement ? { label: 'Requirement', value: item.requirement } : null,
   ].filter(Boolean);
 
   return makeUniversalCard(item, {
@@ -19,10 +20,12 @@ function makeVehicleCard(item, displayName) {
 }
 
 function renderVehicles(sort = "high") {
-  const isMotorcycle = v => v.category === 'Motorcycle' || v.category === 'Motorcycles' || ['Rift', 'Road Hog', 'Rooster', 'Shinobi', 'Reaper'].includes(v.name);
-  const isCar = v => (v.category === 'Car' || v.category === 'Cars' || v.type === 'ground') && !isMotorcycle(v);
-  const isAir = v => v.type === 'flying' || v.category === 'Air' || v.category === 'Air Vehicles';
+  const isMilitary = v => v.category === 'Military';
+  const isMotorcycle = v => !isMilitary(v) && (v.category === 'Motorcycle' || v.category === 'Motorcycles' || ['Rift', 'Road Hog', 'Rooster', 'Shinobi', 'Reaper'].includes(v.name));
+  const isCar = v => !isMilitary(v) && ((v.category === 'Car' || v.category === 'Cars' || v.type === 'ground') && !isMotorcycle(v));
+  const isAir = v => !isMilitary(v) && (v.type === 'flying' || v.category === 'Air' || v.category === 'Air Vehicles');
 
+  const militaryVehicles = (window.VEHICLES_DATA || []).filter(isMilitary);
   const cars = (window.VEHICLES_DATA || []).filter(isCar);
   const motorcycles = (window.VEHICLES_DATA || []).filter(isMotorcycle);
   const flyingVehicles = (window.VEHICLES_DATA || []).filter(isAir);
@@ -54,10 +57,12 @@ function renderVehicles(sort = "high") {
     return sort === "high" ? pB - pA : pA - pB;
   };
 
+  const sortedMilitary = [...militaryVehicles].sort(sortFn);
   const sortedCars = [...cars].sort(sortFn);
   const sortedMotorcycles = [...motorcycles].sort(sortFn);
   const sortedFlying = [...flyingVehicles].sort(sortFn);
 
+  const militaryCards = sortedMilitary.map(v => makeVehicleCard(v)).join('');
   const carCards = sortedCars.map(v => makeVehicleCard(v)).join('');
   const motorcycleCards = sortedMotorcycles.map(v => makeVehicleCard(v)).join('');
   const flyingCards = sortedFlying.map(v => makeVehicleCard(v)).join('');
@@ -73,6 +78,7 @@ function renderVehicles(sort = "high") {
     <a onclick="scrollToPageSection('vehicles-cars')">Cars</a>
     <a onclick="scrollToPageSection('vehicles-motorcycles')">Motorcycles</a>
     <a onclick="scrollToPageSection('vehicles-air')">Air</a>
+    <a onclick="scrollToPageSection('vehicles-military')">Military</a>
   </div>`;
 
   return `
@@ -96,6 +102,12 @@ function renderVehicles(sort = "high") {
       <span class="val-section-count">${sortedFlying.length} items</span>
     </div>
     <div class="val-grid">${flyingCards}</div>
+    <div class="val-section-divider"></div>
+    <div class="val-section-header" id="vehicles-military">
+      <h3 class="val-section-title">Military</h3>
+      <span class="val-section-count">${sortedMilitary.length} items</span>
+    </div>
+    <div class="val-grid">${militaryCards}</div>
     ${window.renderCategoryGuide?.('vehicles') || ''}
   `;
 }

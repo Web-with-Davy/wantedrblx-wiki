@@ -2,6 +2,7 @@ window.MISSIONS_SIR_B_SYNDICATE_DOGS = [
 
   {
     id: "syndicate-dogs",
+    image: "syndicate-dogs",
     title: "Syndicate Dogs - Part 1",
     location: "Criminal Outpost – Talk to Sir. B",
     description: "It's time for you to learn how to pull a proper jewel heist. You're gonna need the proper tools first. Go purchase the Buzzsaw from Ofy's pawn shop. It's the only thing strong enough to get through the display cases.",

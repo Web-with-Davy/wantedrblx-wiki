@@ -9,6 +9,7 @@ window.VEHICLE_PULSE_477_RS = [
     repairPrice: 3000,
     repairPriceGarage: 900,
     contractPrice: "Un-Buyable",
+    requirement: "Get from Premium Vehicle Crates",
     stats: {
       vehicleType: "Sport",
       seats: 2,

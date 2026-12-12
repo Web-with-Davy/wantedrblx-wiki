@@ -2,6 +2,7 @@ window.MISSIONS_SIR_B_CRIME_SQUAD = [
 
   {
     id: "crime-squad",
+    image: "crime-squad",
     title: "Crime Squad - Part 1",
     location: "Criminal Outpost – Talk to Sir. B",
     description: "The Syndicate is growing - it's time you become a squad leader. Recruit others to the cause. We're going to need all the help we can get.",

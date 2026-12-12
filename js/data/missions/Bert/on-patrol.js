@@ -2,6 +2,7 @@ window.MISSIONS_BERT_ON_PATROL = [
 
   {
     id: "on-patrol",
+    image: "on-patrol",
     title: "On Patrol - Part 1",
     location: "Police Station – Talk to Bert",
     description: "You're only as effective as the man sitting next to you. Surround yourself with the best and you will become the best. Build a crew of people that have your back, soldiers you trust. Then you'll be invincible.",

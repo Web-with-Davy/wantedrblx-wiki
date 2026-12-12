@@ -2,10 +2,11 @@ window.WEAPON_BARRETT_M82 = [
 
   {
     name: "Barrett M82",
-    category: "Airdrop",
+    category: "Golden",
     description: "A legendary sniper that can one-shot anyone with a headshot",
     obtaining: "Airdrop",
     contractPrice: "Un-Buyable",
+    requirement: "Found in Airdrops",
     sellPrice: 30000,
     stats: {
       ammo: "5/30",

@@ -2,6 +2,7 @@ window.MISSIONS_SIR_B_LOCKPICKER = [
 
   {
     id: "lockpicker",
+    image: "lockpicker",
     title: "Lockpicker - Part 1",
     location: "Criminal Outpost – Talk to Sir. B",
     description: "A real professional is one who can open a safe without destroying it. You did well with the last job, this time I want you to go after luxury homes. Rich people only. Search their houses, porches, garages and crack any safes you find.",
