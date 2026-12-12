@@ -3034,6 +3034,8 @@ window.VALUABLES_MILITARY = [
   { name: "Ritual Skull", description: "", rarity: "EXOTIC", category: "Military", price: 66666, weight: 5, commonLocation: "Fort Emberreach", sellRewards: [{ currency: "Military XP", amount: 2500 }] },
   { name: "Void Gem", description: "", rarity: "EXOTIC", category: "Military", price: 100000, weight: 15, commonLocation: "Fort Emberreach", sellRewards: [{ currency: "Military XP", amount: 4000 }] },
   { name: "Anti-Matter Gem", description: "", rarity: "EXOTIC", category: "Military", price: 12666, weight: 10, commonLocation: "Fort Emberreach", sellRewards: [{ currency: "Military XP", amount: 777 }] },
+  { name: "Telecrystal", description: "", rarity: "MYTHIC", category: "Military", price: 6161, weight: 4, commonLocation: "Fort Emberreach", sellRewards: [{ currency: "Military XP", amount: 350 }] },
+  { name: "Void Fruit", description: "", rarity: "EXOTIC", category: "Military", price: 15000, weight: 6, commonLocation: "Fort Emberreach", sellRewards: [{ currency: "Military XP", amount: 1000 }] },
 ];
 /* --- js/data/valuables/miscellaneous.js --- */
 window.VALUABLES_MISCELLANEOUS = [

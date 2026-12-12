@@ -636,3 +636,126 @@ body.low-end-mode .val-rarity-bar {
     opacity: 1;
     color: #ff3333;
 }
+
+/* Classic theme status colors: keep the monochrome shell, restore semantic accents. */
+body:not(.christmas-theme):not(.frutiger-aero) :is(.rarity, .val-rarity-tag, .val-per-kg) {
+    border-radius: 999px;
+    text-shadow: none;
+}
+
+body:not(.christmas-theme):not(.frutiger-aero) :is(.rarity, .val-rarity-tag).rarity-common {
+    color: #d3d3d3;
+    background: #303030;
+    border-color: #999;
+}
+
+body:not(.christmas-theme):not(.frutiger-aero) :is(.rarity, .val-rarity-tag).rarity-uncommon,
+body:not(.christmas-theme):not(.frutiger-aero) :is(.rarity, .val-rarity-tag).rarity-easy,
+body:not(.christmas-theme):not(.frutiger-aero) :is(.rarity, .val-rarity-tag).rarity-neutral {
+    color: #39ff14;
+    background: #153512;
+    border-color: #39ff14;
+}
+
+body:not(.christmas-theme):not(.frutiger-aero) :is(.rarity, .val-rarity-tag).rarity-rare {
+    color: #80bdff;
+    background: #10243a;
+    border-color: #80bdff;
+}
+
+body:not(.christmas-theme):not(.frutiger-aero) :is(.rarity, .val-rarity-tag).rarity-epic {
+    color: #d59cff;
+    background: #321846;
+    border-color: #d59cff;
+}
+
+body:not(.christmas-theme):not(.frutiger-aero) :is(.rarity, .val-rarity-tag).rarity-mythic,
+body:not(.christmas-theme):not(.frutiger-aero) :is(.rarity, .val-rarity-tag).rarity-hard,
+body:not(.christmas-theme):not(.frutiger-aero) :is(.rarity, .val-rarity-tag).rarity-criminal {
+    color: #ff6565;
+    background: #3a1414;
+    border-color: #ff6565;
+}
+
+body:not(.christmas-theme):not(.frutiger-aero) :is(.rarity, .val-rarity-tag).rarity-legendary,
+body:not(.christmas-theme):not(.frutiger-aero) :is(.rarity, .val-rarity-tag).rarity-medium {
+    color: #ffe66d;
+    background: #3a3210;
+    border-color: #ffe66d;
+}
+
+body:not(.christmas-theme):not(.frutiger-aero) :is(.rarity, .val-rarity-tag).rarity-exotic {
+    color: #ff78dc;
+    background: #421837;
+    border-color: #ff78dc;
+}
+
+body:not(.christmas-theme):not(.frutiger-aero) :is(.rarity, .val-rarity-tag).rarity-unobtainable {
+    color: #d8e0e4;
+    background: #263038;
+    border-color: #d8e0e4;
+}
+
+body:not(.christmas-theme):not(.frutiger-aero) :is(.rarity, .val-rarity-tag).rarity-mission {
+    color: #bfc8ff;
+    background: #252d52;
+    border-color: #bfc8ff;
+}
+
+body:not(.christmas-theme):not(.frutiger-aero) :is(.rarity, .val-rarity-tag).rarity-police {
+    color: #70aefc;
+    background: #10243a;
+    border-color: #70aefc;
+}
+
+body:not(.christmas-theme):not(.frutiger-aero) :is(.rarity, .val-rarity-tag).rarity-christmas-limited {
+    color: #75d69a;
+    background: #183a27;
+    border-color: #75d69a;
+}
+
+body:not(.christmas-theme):not(.frutiger-aero) :is(.rarity, .val-rarity-tag).rarity-easter {
+    color: #ff8fd8;
+    background: #431d38;
+    border-color: #ff8fd8;
+}
+
+body:not(.christmas-theme):not(.frutiger-aero) :is(.rarity, .val-rarity-tag).rarity-4th-of-july {
+    color: #ff7a7a;
+    background: #3a1717;
+    border-color: #7da6ff;
+}
+
+body:not(.christmas-theme):not(.frutiger-aero) :is(.rarity, .val-rarity-tag).rarity-halloween {
+    color: #ff9e55;
+    background: #3b2515;
+    border-color: #ff9e55;
+}
+
+body:not(.christmas-theme):not(.frutiger-aero) .val-per-kg {
+    color: #39ff14;
+    background: rgba(57, 255, 20, 0.12);
+    border: 1px solid rgba(57, 255, 20, 0.4);
+    text-shadow: 0 0 6px rgba(57, 255, 20, 0.4);
+}
+
+/* Classic card rarity lines: final in the cascade so they always match status colors. */
+body:not(.christmas-theme):not(.frutiger-aero) .val-rarity-bar.rarity-common { background: #999; }
+body:not(.christmas-theme):not(.frutiger-aero) .val-rarity-bar.rarity-uncommon,
+body:not(.christmas-theme):not(.frutiger-aero) .val-rarity-bar.rarity-easy,
+body:not(.christmas-theme):not(.frutiger-aero) .val-rarity-bar.rarity-neutral { background: #39ff14; }
+body:not(.christmas-theme):not(.frutiger-aero) .val-rarity-bar.rarity-rare { background: #80bdff; }
+body:not(.christmas-theme):not(.frutiger-aero) .val-rarity-bar.rarity-epic { background: #d59cff; }
+body:not(.christmas-theme):not(.frutiger-aero) .val-rarity-bar.rarity-mythic,
+body:not(.christmas-theme):not(.frutiger-aero) .val-rarity-bar.rarity-hard,
+body:not(.christmas-theme):not(.frutiger-aero) .val-rarity-bar.rarity-criminal { background: #ff6565; }
+body:not(.christmas-theme):not(.frutiger-aero) .val-rarity-bar.rarity-legendary,
+body:not(.christmas-theme):not(.frutiger-aero) .val-rarity-bar.rarity-medium { background: #ffe66d; }
+body:not(.christmas-theme):not(.frutiger-aero) .val-rarity-bar.rarity-exotic { background: #ff78dc; }
+body:not(.christmas-theme):not(.frutiger-aero) .val-rarity-bar.rarity-unobtainable { background: #d8e0e4; }
+body:not(.christmas-theme):not(.frutiger-aero) .val-rarity-bar.rarity-mission { background: #bfc8ff; }
+body:not(.christmas-theme):not(.frutiger-aero) .val-rarity-bar.rarity-police { background: #70aefc; }
+body:not(.christmas-theme):not(.frutiger-aero) .val-rarity-bar.rarity-christmas-limited { background: #75d69a; }
+body:not(.christmas-theme):not(.frutiger-aero) .val-rarity-bar.rarity-easter { background: #ff8fd8; }
+body:not(.christmas-theme):not(.frutiger-aero) .val-rarity-bar.rarity-4th-of-july { background: linear-gradient(90deg, #ff6565, #ffffff, #70aefc); }
+body:not(.christmas-theme):not(.frutiger-aero) .val-rarity-bar.rarity-halloween { background: #ff9e55; }

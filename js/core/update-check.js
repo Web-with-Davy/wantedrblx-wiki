@@ -3,8 +3,9 @@
 
     const VERSION_KEY = 'wanted-wiki-deployment-version';
     const RELOAD_PARAM = '__wanted_version';
-    const SESSION_RELOAD_KEY = '__wanted_reloaded_for';
+    const RELOAD_ATTEMPT_KEY = '__wanted_reload_attempt';
     const CHECK_INTERVAL_MS = 60_000;
+    const RETRY_INTERVAL_MS = 60_000;
     let reloadStarted = false;
 
     // Clean up cache-busting reload parameter from URL bar after load without causing a reload
@@ -32,7 +33,7 @@
         try {
             const res = await fetch(`/version.json?_t=${timestamp}`, {
                 cache: 'no-store',
-                headers: { 'Accept': 'application/json' }
+                headers: { 'Accept': 'application/json', 'Cache-Control': 'no-cache' }
             });
             if (res.ok) {
                 const data = await res.json();
@@ -46,7 +47,7 @@
         try {
             const res = await fetch(`/version?_t=${timestamp}`, {
                 cache: 'no-store',
-                headers: { 'Accept': 'application/json' }
+                headers: { 'Accept': 'application/json', 'Cache-Control': 'no-cache' }
             });
             if (res.ok) {
                 const data = await res.json();
@@ -57,6 +58,37 @@
         } catch (_) {}
 
         return null;
+    }
+
+    function wasReloadAttemptedRecently(serverVersion) {
+        try {
+            const attempt = JSON.parse(sessionStorage.getItem(RELOAD_ATTEMPT_KEY) || 'null');
+            return attempt?.version === serverVersion
+                && Number.isFinite(attempt?.time)
+                && Date.now() - attempt.time < RETRY_INTERVAL_MS;
+        } catch (_) {
+            return false;
+        }
+    }
+
+    async function clearBrowserCaches() {
+        if ('caches' in window) {
+            try {
+                const cacheNames = await caches.keys();
+                await Promise.allSettled(cacheNames.map(cacheName => caches.delete(cacheName)));
+            } catch (error) {
+                console.warn('Could not clear site caches.', error);
+            }
+        }
+
+        if ('serviceWorker' in navigator) {
+            try {
+                const registrations = await navigator.serviceWorker.getRegistrations();
+                await Promise.allSettled(registrations.map(registration => registration.unregister()));
+            } catch (error) {
+                console.warn('Could not unregister service workers.', error);
+            }
+        }
     }
 
     async function checkForUpdate() {
@@ -71,34 +103,28 @@
 
             // Running page already has the latest published version
             if (serverVersion === currentVersion) {
-                sessionStorage.removeItem(SESSION_RELOAD_KEY);
+                sessionStorage.removeItem(RELOAD_ATTEMPT_KEY);
                 localStorage.setItem(VERSION_KEY, serverVersion);
                 return;
             }
 
-            // Loop protection: avoid repeated reloads during a session if CDN propagation is delayed
-            const alreadyReloadedFor = sessionStorage.getItem(SESSION_RELOAD_KEY);
-            if (alreadyReloadedFor === serverVersion) {
-                return;
-            }
+            // Retry a mismatched deployment once a minute if the CDN or HTML cache is stale.
+            // This avoids permanent suppression after a reload reaches old HTML.
+            if (wasReloadAttemptedRecently(serverVersion)) return;
 
             reloadStarted = true;
-            sessionStorage.setItem(SESSION_RELOAD_KEY, serverVersion);
+            sessionStorage.setItem(RELOAD_ATTEMPT_KEY, JSON.stringify({
+                version: serverVersion,
+                time: Date.now()
+            }));
             localStorage.setItem(VERSION_KEY, serverVersion);
 
-            // Clear any ServiceWorker / CacheStorage entries
-            if ('caches' in window) {
-                try {
-                    const cacheNames = await caches.keys();
-                    await Promise.allSettled(cacheNames.map(cacheName => caches.delete(cacheName)));
-                } catch (error) {
-                    console.warn('Could not clear site caches.', error);
-                }
-            }
+            await clearBrowserCaches();
 
             const executeReload = () => {
                 const reloadUrl = new URL(window.location.href);
-                reloadUrl.searchParams.set(RELOAD_PARAM, serverVersion);
+                reloadUrl.searchParams.set(RELOAD_PARAM, `${serverVersion}-${Date.now()}`);
+                reloadUrl.searchParams.set('__v', serverVersion);
                 window.location.replace(reloadUrl.href);
             };
 
@@ -106,13 +132,19 @@
             const activeEl = document.activeElement;
             const isTyping = activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA');
             if (isTyping) {
-                activeEl.addEventListener('blur', executeReload, { once: true });
-                // Safety timeout: don't wait indefinitely if input never blurs
-                setTimeout(executeReload, 15_000);
+                let reloadScheduled = false;
+                const executeOnce = () => {
+                    if (reloadScheduled) return;
+                    reloadScheduled = true;
+                    executeReload();
+                };
+                activeEl.addEventListener('blur', executeOnce, { once: true });
+                setTimeout(executeOnce, 15_000);
             } else {
                 executeReload();
             }
         } catch (error) {
+            reloadStarted = false;
             console.warn('Could not check for a site update.', error);
         }
     }

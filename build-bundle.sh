@@ -52,16 +52,16 @@ echo "  Files merged: $COUNT"
 echo "  Total lines:  $LINES"
 echo "  File size:    $SIZE"
 
+# Emit real directory-index pages before stamping versions, so all routes receive the new version metadata.
+if [ -f "$WIKI_DIR/scripts/build-static-routes.js" ]; then
+    echo ""
+    echo "Generating static category routes..."
+    node "$WIKI_DIR/scripts/build-static-routes.js"
+fi
+
 # Update site version and sync cache-busting version tags across assets and version.json
 if [ -f "$WIKI_DIR/scripts/update-version.js" ]; then
     echo ""
     echo "Updating site version and cache-busting asset tags..."
     node "$WIKI_DIR/scripts/update-version.js"
-fi
-
-# Emit real directory-index pages because GitHub Pages does not process _redirects.
-if [ -f "$WIKI_DIR/scripts/build-static-routes.js" ]; then
-    echo ""
-    echo "Generating static category routes..."
-    node "$WIKI_DIR/scripts/build-static-routes.js"
 fi

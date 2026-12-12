@@ -40,25 +40,35 @@ function updateVersion() {
   fs.writeFileSync(versionJsonPath, JSON.stringify(versionData, null, 2) + '\n', 'utf8');
   console.log(`Updated version.json -> ${version}`);
 
-  // 2. Update index.html
-  if (fs.existsSync(indexHtmlPath)) {
-    let html = fs.readFileSync(indexHtmlPath, 'utf8');
+  // 2. Update every generated HTML page, not just index.html
+  const findHtmlFiles = (directory) => {
+    const entries = fs.readdirSync(directory, { withFileTypes: true });
+    const files = [];
+    for (const entry of entries) {
+      if (entry.name === '.git' || entry.name === 'node_modules' || entry.name === '.agents' || entry.name === '.impeccable') continue;
+      const fullPath = path.join(directory, entry.name);
+      if (entry.isDirectory()) files.push(...findHtmlFiles(fullPath));
+      else if (entry.isFile() && entry.name.endsWith('.html')) files.push(fullPath);
+    }
+    return files;
+  };
 
-    // Ensure meta[name="app-version"]
+  const htmlFiles = findHtmlFiles(projectRoot);
+  for (const htmlPath of htmlFiles) {
+    let html = fs.readFileSync(htmlPath, 'utf8');
+
     if (html.includes('meta name="app-version"')) {
       html = html.replace(
         /<meta name="app-version" content="[^"]*">/,
         `<meta name="app-version" content="${version}">`
       );
     } else {
-      // Place right after viewport meta
       html = html.replace(
         /(<meta name="viewport"[^>]*>)/i,
         `$1\n    <meta name="app-version" content="${version}">`
       );
     }
 
-    // Ensure inline window.__WANTED_VERSION in head
     if (html.includes('window.__WANTED_VERSION')) {
       html = html.replace(
         /window\.__WANTED_VERSION\s*=\s*['"][^'"]*['"]/,
@@ -71,20 +81,18 @@ function updateVersion() {
       );
     }
 
-    // Update local CSS links (href="css/...")
     html = html.replace(
       /(<link\s+[^>]*?href=["'])(css\/[^"'>?]+)(?:\?v=[^"'>]*)?(["'][^>]*>)/gi,
       `$1$2?v=${version}$3`
     );
 
-    // Update local JS script tags (src="js/...")
     html = html.replace(
       /(<script\s+[^>]*?src=["'])(js\/[^"'>?]+)(?:\?v=[^"'>]*)?(["'][^>]*><\/script>)/gi,
       `$1$2?v=${version}$3`
     );
 
-    fs.writeFileSync(indexHtmlPath, html, 'utf8');
-    console.log(`Updated index.html asset tags with ?v=${version}`);
+    fs.writeFileSync(htmlPath, html, 'utf8');
+    console.log(`Updated ${htmlPath} asset tags with ?v=${version}`);
   }
 
   return version;
