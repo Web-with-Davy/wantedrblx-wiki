@@ -4283,53 +4283,13 @@ window.WEAPON_RPG_7 = [
   }
 ];
 
-/* --- js/data/weapons/Golden/barrett-m82.js --- */
-window.WEAPON_BARRETT_M82 = [
-
-  {
-    name: "Barrett M82",
-    category: "Golden",
-    description: "A legendary sniper that can one-shot anyone with a headshot",
-    obtaining: "Airdrop",
-    contractPrice: "Un-Buyable",
-    requirement: "Found in Airdrops",
-    sellPrice: 30000,
-    stats: {
-      ammo: "5/30",
-      ammoPrice: "$1000 for 5",
-      damage: "Head-150/Torso-80/Limbs-80",
-      firerate: 30,
-      reload: 3.5,
-      accuracy: "±0.40m @ 50m"
-    },
-    attachments: {
-      Optics: [
-        { name: "Holographic Sight", price: 12500 },
-        { name: "Reflex Sight", price: 20000 },
-          { name: "ACOG", price: 250000 },
-        { name: "Rifle Scope", price: 1250000 },
-        { name: "Nightforce Scope", price: 2500000 }
-      ],
-      Underbarrel: [
-        { name: "Horizontal Foregrip", price: 5000 },
-        { name: "Vertical Foregrip", price: 7500 }
-      ],
-      Tactical: [
-        { name: "Flashlight", price: 5000 },
-        { name: "Tactical Laser", price: 50000 }
-      ]
-    }
-  },
-
-];
-
 /* --- js/data/weapons/Golden/golden-ak-47.js --- */
 window.WEAPON_GOLDEN_AK_47 = [
 
   {
     name: "Golden AK-47",
     category: "Golden",
-    description: "It is a gold-colored AK; there is not much else to say.",
+    description: "Now in gold form",
     obtaining: "Airdrop",
     contractPrice: "Un-Buyable",
     requirement: "Found in Airdrops",
@@ -4370,7 +4330,7 @@ window.WEAPON_GOLDEN_BARRETT_M82 = [
   {
     name: "Golden Barrett M82",
     category: "Golden",
-    description: "It is a gold-colored Barrett M82. Very expensive!",
+    description: "Now in gold form",
     obtaining: "Airdrop",
     contractPrice: "Un-Buyable",
     requirement: "Found in Airdrops",
@@ -4410,7 +4370,7 @@ window.WEAPON_GOLDEN_DEAGLE = [
   {
     name: "Golden Deagle",
     category: "Golden",
-    description: "It is a gold-colored Deagle; there is not much else to say.",
+    description: "Now in gold form",
     obtaining: "Airdrop",
     sellPrice: 21000,
     contractPrice: "Un-Buyable",
@@ -4440,16 +4400,54 @@ window.WEAPON_GOLDEN_DEAGLE = [
 
 ];
 
+/* --- js/data/weapons/Golden/golden-m60.js --- */
+window.WEAPON_GOLDEN_M60 = [
+
+  {
+    name: "Golden M60",
+    category: "Golden",
+    description: "Now in gold form",
+    contractPrice: "Un-Buyable",
+    obtaining: "Found in Military Crates, or Destroying the Tank",
+    stats: {
+      ammo: "100/800",
+      ammoPrice: "$1000 for 100",
+      damage: "Head-15/Torso-11/Limbs-9",
+      firerate: 750,
+      reload: 5,
+      accuracy: "±5.30m @ 50m"
+    },
+    attachments: {
+      Optics: [
+        { name: "Holographic Sight", price: 12500 },
+        { name: "Reflex Sight", price: 20000 },
+        { name: "ACOG", price: 250000 },
+        { name: "Rifle Scope", price: 1250000 }
+      ],
+      Muzzle: [
+        { name: "Mono Suppressor", price: 32000 }
+      ],
+      Underbarrel: [
+        { name: "M60 Bipod", price: 5000 }
+      ],
+      Tactical: [
+        { name: "Flashlight", price: 5000 },
+        { name: "Tactical Laser", price: 50000 }
+      ]
+    }
+  },
+
+];
+
 /* --- js/data/weapons/Golden/golden-p90.js --- */
 window.WEAPON_GOLDEN_P90 = [
 
   {
     name: "Golden P90",
     category: "Golden",
-    description: "It is a gold-colored P90; there is not much else to say.",
-    obtaining: "Police Level 3",
+    description: "Now in gold form",
     contractPrice: "Un-Buyable",
-    requirement: "Found in Military Crates, or Destroying the Tank",
+    obtaining: "Found in Military Crates, or Destroying the Tank",
     stats: {
       ammo: "50/700",
       ammoPrice: "$500 for 50",
@@ -4466,6 +4464,46 @@ window.WEAPON_GOLDEN_P90 = [
       ],
       Muzzle: [
         { name: "Mono Suppressor", price: 32000 }
+      ],
+      Tactical: [
+        { name: "Flashlight", price: 5000 },
+        { name: "Tactical Laser", price: 50000 }
+      ]
+    }
+  },
+
+];
+
+/* --- js/data/weapons/Golden/golden-svd.js --- */
+window.WEAPON_GOLDEN_SVD = [
+
+  {
+    name: "Golden SVD",
+    category: "Golden",
+    description: "Now in gold form",
+    contractPrice: "Un-Buyable",
+    obtaining: "Found in Military Crates, or Destroying the Tank",
+    stats: {
+      ammo: "10/110",
+      ammoPrice: "$600 for 10",
+      damage: "Head-90/Torso-45/Limbs-45",
+      firerate: 150,
+      reload: 4,
+      accuracy: "±0.40m @ 50m"
+    },
+    attachments: {
+      Optics: [
+        { name: "Holographic Sight", price: 12500 },
+        { name: "Reflex Sight", price: 20000 },
+        { name: "PSO Scope", price: 0 },
+        { name: "ACOG", price: 250000 }
+      ],
+      Muzzle: [
+        { name: "Mono Suppressor", price: 32000 }
+      ],
+      Underbarrel: [
+        { name: "Horizontal Foregrip", price: 5000 },
+        { name: "Vertical Foregrip", price: 7500 }
       ],
       Tactical: [
         { name: "Flashlight", price: 5000 },
@@ -4577,6 +4615,46 @@ window.WEAPON_AWM = [
       ],
       Muzzle: [
         { name: "Mono Suppressor", price: 32000 }
+      ],
+      Underbarrel: [
+        { name: "Horizontal Foregrip", price: 5000 },
+        { name: "Vertical Foregrip", price: 7500 }
+      ],
+      Tactical: [
+        { name: "Flashlight", price: 5000 },
+        { name: "Tactical Laser", price: 50000 }
+      ]
+    }
+  },
+
+];
+
+/* --- js/data/weapons/Heavy/barrett-m82.js --- */
+window.WEAPON_BARRETT_M82 = [
+
+  {
+    name: "Barrett M82",
+    category: "Heavy",
+    description: "A legendary sniper that can one-shot anyone with a headshot",
+    obtaining: "Airdrop",
+    contractPrice: "Un-Buyable",
+    requirement: "Found in Airdrops",
+    sellPrice: 30000,
+    stats: {
+      ammo: "5/30",
+      ammoPrice: "$1000 for 5",
+      damage: "Head-150/Torso-80/Limbs-80",
+      firerate: 30,
+      reload: 3.5,
+      accuracy: "±0.40m @ 50m"
+    },
+    attachments: {
+      Optics: [
+        { name: "Holographic Sight", price: 12500 },
+        { name: "Reflex Sight", price: 20000 },
+          { name: "ACOG", price: 250000 },
+        { name: "Rifle Scope", price: 1250000 },
+        { name: "Nightforce Scope", price: 2500000 }
       ],
       Underbarrel: [
         { name: "Horizontal Foregrip", price: 5000 },

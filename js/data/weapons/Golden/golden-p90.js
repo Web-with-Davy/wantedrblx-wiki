@@ -3,10 +3,9 @@ window.WEAPON_GOLDEN_P90 = [
   {
     name: "Golden P90",
     category: "Golden",
-    description: "It is a gold-colored P90; there is not much else to say.",
-    obtaining: "Police Level 3",
+    description: "Now in gold form",
     contractPrice: "Un-Buyable",
-    requirement: "Found in Military Crates, or Destroying the Tank",
+    obtaining: "Found in Military Crates, or Destroying the Tank",
     stats: {
       ammo: "50/700",
       ammoPrice: "$500 for 50",

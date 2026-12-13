@@ -3,10 +3,9 @@ window.WEAPON_GOLDEN_AK_47 = [
   {
     name: "Golden AK-47",
     category: "Golden",
-    description: "It is a gold-colored AK; there is not much else to say.",
+    description: "Now in gold form",
     obtaining: "Airdrop",
     contractPrice: "Un-Buyable",
-    requirement: "Found in Airdrops",
     sellPrice: 60000,
     stats: {
       ammo: "30/300",

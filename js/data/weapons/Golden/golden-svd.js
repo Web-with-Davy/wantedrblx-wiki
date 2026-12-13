@@ -1,28 +1,28 @@
-window.WEAPON_BARRETT_M82 = [
+window.WEAPON_GOLDEN_SVD = [
 
   {
-    name: "Barrett M82",
+    name: "Golden SVD",
     category: "Golden",
-    description: "A legendary sniper that can one-shot anyone with a headshot",
-    obtaining: "Airdrop",
+    description: "Now in gold form",
     contractPrice: "Un-Buyable",
-    requirement: "Found in Airdrops",
-    sellPrice: 30000,
+    obtaining: "Found in Military Crates, or Destroying the Tank",
     stats: {
-      ammo: "5/30",
-      ammoPrice: "$1000 for 5",
-      damage: "Head-150/Torso-80/Limbs-80",
-      firerate: 30,
-      reload: 3.5,
+      ammo: "10/110",
+      ammoPrice: "$600 for 10",
+      damage: "Head-90/Torso-45/Limbs-45",
+      firerate: 150,
+      reload: 4,
       accuracy: "±0.40m @ 50m"
     },
     attachments: {
       Optics: [
         { name: "Holographic Sight", price: 12500 },
         { name: "Reflex Sight", price: 20000 },
-          { name: "ACOG", price: 250000 },
-        { name: "Rifle Scope", price: 1250000 },
-        { name: "Nightforce Scope", price: 2500000 }
+        { name: "PSO Scope", price: 0 },
+        { name: "ACOG", price: 250000 }
+      ],
+      Muzzle: [
+        { name: "Mono Suppressor", price: 32000 }
       ],
       Underbarrel: [
         { name: "Horizontal Foregrip", price: 5000 },
