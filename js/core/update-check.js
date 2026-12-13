@@ -6,7 +6,9 @@
     const RELOAD_ATTEMPT_KEY = '__wanted_reload_attempt';
     const CHECK_INTERVAL_MS = 60_000;
     const RETRY_INTERVAL_MS = 60_000;
+    const UPDATE_COUNTDOWN_MS = 10_000;
     let reloadStarted = false;
+    let countdownTimer = null;
 
     // Clean up cache-busting reload parameter from URL bar after load without causing a reload
     const currentUrl = new URL(window.location.href);
@@ -91,6 +93,73 @@
         }
     }
 
+    function showUpdateNotice(serverVersion) {
+        const notice = document.createElement('section');
+        notice.id = 'site-update-notice';
+        notice.setAttribute('role', 'alert');
+        notice.setAttribute('aria-atomic', 'true');
+
+        const message = document.createElement('div');
+        message.className = 'site-update-message';
+
+        const title = document.createElement('strong');
+        title.textContent = 'Site update ready';
+
+        const description = document.createElement('p');
+        description.textContent = 'A new version is ready. This page will refresh automatically in 10 seconds.';
+        message.append(title, description);
+
+        const countdown = document.createElement('div');
+        countdown.className = 'site-update-countdown';
+        countdown.setAttribute('aria-hidden', 'true');
+
+        const seconds = document.createElement('span');
+        seconds.textContent = '10';
+        const unit = document.createElement('small');
+        unit.textContent = 'SEC';
+        countdown.append(seconds, unit);
+
+        const reloadButton = document.createElement('button');
+        reloadButton.type = 'button';
+        reloadButton.className = 'site-update-reload';
+        reloadButton.textContent = 'Reload now';
+
+        let navigationStarted = false;
+        const executeReload = () => {
+            if (navigationStarted) return;
+            navigationStarted = true;
+            if (countdownTimer !== null) window.clearTimeout(countdownTimer);
+            const reloadUrl = new URL(window.location.href);
+            reloadUrl.searchParams.set(RELOAD_PARAM, `${serverVersion}-${Date.now()}`);
+            reloadUrl.searchParams.set('__v', serverVersion);
+            window.location.replace(reloadUrl.href);
+        };
+
+        reloadButton.addEventListener('click', executeReload);
+        notice.append(message, countdown, reloadButton);
+        document.body.appendChild(notice);
+
+        const deadline = Date.now() + UPDATE_COUNTDOWN_MS;
+        const updateCountdown = () => {
+            if (countdownTimer !== null) window.clearTimeout(countdownTimer);
+            countdownTimer = null;
+
+            const remaining = deadline - Date.now();
+            if (remaining <= 0) {
+                executeReload();
+                return;
+            }
+
+            seconds.textContent = String(Math.ceil(remaining / 1000));
+            countdownTimer = window.setTimeout(updateCountdown, Math.min(1000, remaining));
+        };
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') updateCountdown();
+        });
+        updateCountdown();
+    }
+
     async function checkForUpdate() {
         if (reloadStarted) return;
 
@@ -99,12 +168,14 @@
 
         try {
             const serverVersion = await fetchServerVersion();
-            if (!serverVersion) return;
+            if (!serverVersion || reloadStarted) return;
 
             // Running page already has the latest published version
             if (serverVersion === currentVersion) {
-                sessionStorage.removeItem(RELOAD_ATTEMPT_KEY);
-                localStorage.setItem(VERSION_KEY, serverVersion);
+                try {
+                    sessionStorage.removeItem(RELOAD_ATTEMPT_KEY);
+                    localStorage.setItem(VERSION_KEY, serverVersion);
+                } catch (_) {}
                 return;
             }
 
@@ -113,36 +184,16 @@
             if (wasReloadAttemptedRecently(serverVersion)) return;
 
             reloadStarted = true;
-            sessionStorage.setItem(RELOAD_ATTEMPT_KEY, JSON.stringify({
-                version: serverVersion,
-                time: Date.now()
-            }));
-            localStorage.setItem(VERSION_KEY, serverVersion);
+            try {
+                sessionStorage.setItem(RELOAD_ATTEMPT_KEY, JSON.stringify({
+                    version: serverVersion,
+                    time: Date.now()
+                }));
+                localStorage.setItem(VERSION_KEY, serverVersion);
+            } catch (_) {}
 
-            await clearBrowserCaches();
-
-            const executeReload = () => {
-                const reloadUrl = new URL(window.location.href);
-                reloadUrl.searchParams.set(RELOAD_PARAM, `${serverVersion}-${Date.now()}`);
-                reloadUrl.searchParams.set('__v', serverVersion);
-                window.location.replace(reloadUrl.href);
-            };
-
-            // If the user is actively typing in an input or textarea, delay reload until blur
-            const activeEl = document.activeElement;
-            const isTyping = activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA');
-            if (isTyping) {
-                let reloadScheduled = false;
-                const executeOnce = () => {
-                    if (reloadScheduled) return;
-                    reloadScheduled = true;
-                    executeReload();
-                };
-                activeEl.addEventListener('blur', executeOnce, { once: true });
-                setTimeout(executeOnce, 15_000);
-            } else {
-                executeReload();
-            }
+            void clearBrowserCaches();
+            showUpdateNotice(serverVersion);
         } catch (error) {
             reloadStarted = false;
             console.warn('Could not check for a site update.', error);

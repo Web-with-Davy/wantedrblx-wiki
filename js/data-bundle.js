@@ -4292,7 +4292,6 @@ window.WEAPON_GOLDEN_AK_47 = [
     description: "Now in gold form",
     obtaining: "Airdrop",
     contractPrice: "Un-Buyable",
-    requirement: "Found in Airdrops",
     sellPrice: 60000,
     stats: {
       ammo: "30/300",
@@ -4333,7 +4332,6 @@ window.WEAPON_GOLDEN_BARRETT_M82 = [
     description: "Now in gold form",
     obtaining: "Airdrop",
     contractPrice: "Un-Buyable",
-    requirement: "Found in Airdrops",
     sellPrice: 300000,
     stats: {
       ammo: "5/30",
@@ -4374,7 +4372,6 @@ window.WEAPON_GOLDEN_DEAGLE = [
     obtaining: "Airdrop",
     sellPrice: 21000,
     contractPrice: "Un-Buyable",
-    requirement: "Found in Airdrops",
     stats: {
       ammo: "8/160",
       ammoPrice: "$160 for 8",

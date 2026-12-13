@@ -114,6 +114,116 @@ body.low-end-mode #back-to-top {
     outline-offset: 2px;
 }
 
+#site-update-notice {
+    position: fixed;
+    top: max(12px, env(safe-area-inset-top, 0px));
+    left: 50%;
+    z-index: 12000;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 14px;
+    width: min(560px, calc(100vw - 24px));
+    padding: 14px 16px 16px;
+    overflow: hidden;
+    transform: translateX(-50%);
+    color: var(--fg);
+    background: var(--panel-raised);
+    border: 1px solid var(--accent);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-panel);
+    font-family: var(--font-body);
+    animation: site-update-enter 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.site-update-message {
+    min-width: 0;
+}
+
+.site-update-message strong {
+    display: block;
+    margin-bottom: 2px;
+    font-family: var(--font-display);
+    font-size: var(--text-sm);
+    line-height: 1.3;
+}
+
+.site-update-message p {
+    color: var(--muted);
+    font-size: var(--text-xs);
+    line-height: 1.45;
+}
+
+.site-update-countdown {
+    display: grid;
+    min-width: 48px;
+    min-height: 48px;
+    place-content: center;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--panel);
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.site-update-countdown span {
+    font-size: var(--text-lg);
+    font-weight: 800;
+    line-height: 1;
+}
+
+.site-update-countdown small {
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 0.6rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.site-update-reload {
+    min-height: 40px;
+    padding: 8px 12px;
+    border: 1px solid var(--accent);
+    border-radius: var(--radius-sm);
+    color: var(--accent-ink);
+    background: var(--accent);
+    font: 700 var(--text-xs)/1.2 var(--font-body);
+    white-space: nowrap;
+}
+
+.site-update-reload:hover {
+    filter: brightness(1.12);
+}
+
+.site-update-reload:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+}
+
+@keyframes site-update-enter {
+    from { opacity: 0; transform: translate(-50%, -8px); }
+    to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+@media (max-width: 560px) {
+    #site-update-notice {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 10px;
+        padding: 12px 12px 14px;
+    }
+
+    .site-update-reload {
+        grid-column: 1 / -1;
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #site-update-notice {
+        animation: none;
+    }
+}
+
 #theme-transition {
     position: fixed;
     inset: 0;
