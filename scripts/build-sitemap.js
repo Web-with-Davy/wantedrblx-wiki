@@ -8,20 +8,21 @@ const items = JSON.parse(fs.readFileSync(path.join(root, 'items-data.json'), 'ut
 
 const sections = [
   ['/', 'weekly', '1.0'],
-  ['/weapons', 'weekly', '0.9'],
-  ['/vehicles', 'weekly', '0.9'],
-  ['/missions', 'weekly', '0.8'],
-  ['/locations', 'monthly', '0.8'],
-  ['/npcs', 'monthly', '0.7'],
-  ['/atms', 'monthly', '0.7'],
-  ['/valuables', 'monthly', '0.7'],
-  ['/gun-crates', 'monthly', '0.7'],
-  ['/store', 'weekly', '0.7'],
-  ['/items', 'weekly', '0.7'],
-  ['/promo-codes', 'daily', '0.9'],
-  ['/tips-and-tricks', 'monthly', '0.8'],
-  ['/creator-program', 'monthly', '0.5'],
-  ['/events', 'monthly', '0.6'],
+  ['/weapons/', 'weekly', '0.9'],
+  ['/vehicles/', 'weekly', '0.9'],
+  ['/missions/', 'weekly', '0.8'],
+  ['/locations/', 'monthly', '0.8'],
+  ['/npcs/', 'monthly', '0.7'],
+  ['/atms/', 'monthly', '0.7'],
+  ['/valuables/', 'monthly', '0.7'],
+  ['/gun-crates/', 'monthly', '0.7'],
+  ['/store/', 'weekly', '0.7'],
+  ['/items/', 'weekly', '0.7'],
+  ['/promo-codes/', 'daily', '0.9'],
+  ['/tips-and-tricks/', 'monthly', '0.8'],
+  ['/creator-program/', 'monthly', '0.5'],
+  ['/events/', 'monthly', '0.6'],
+  ['/privacy/', 'monthly', '0.3'],
 ];
 
 function escapeXml(value) {
@@ -37,11 +38,22 @@ function urlEntry(url, changefreq, priority) {
   return `    <url>\n        <loc>${escapeXml(SITE + url)}</loc>\n        <changefreq>${changefreq}</changefreq>\n        <priority>${priority}</priority>\n    </url>`;
 }
 
+function hasUsefulItemContent(item) {
+  const description = String(item.d || '').trim();
+  if (description.length >= 60 && !/^(unknown|\?|tbd|coming soon)$/i.test(description)) return true;
+
+  const usefulStats = Object.values(item.s || {}).filter(value => {
+    if (!['string', 'number'].includes(typeof value)) return false;
+    const text = String(value).trim();
+    return text && !/^(\?|\? - \?|unknown|nowhere|tbd|coming soon)$/i.test(text);
+  });
+  return usefulStats.length >= 3;
+}
+
 const entries = sections.map(([url, changefreq, priority]) => urlEntry(url, changefreq, priority));
 for (const [category, categoryItems] of Object.entries(items)) {
   for (const [id, item] of Object.entries(categoryItems)) {
-    const description = String(item.d || '').trim();
-    if (description.length < 60 || /^(unknown|\?|tbd|coming soon)$/i.test(description)) continue;
+    if (!hasUsefulItemContent(item)) continue;
     entries.push(urlEntry(`/item/${encodeURIComponent(category)}/${encodeURIComponent(id)}/`, 'monthly', '0.6'));
   }
 }

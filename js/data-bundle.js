@@ -56,6 +56,13 @@ window.VAULTS_DATA = [
           'Use the Cars, Motorcycles, and Air Vehicles sections to compare like with like. The speed sort compares recorded top speed; the vehicle type and listed contract price are shown on cards, while details such as handling, seats, health, and armor appear when documented.',
           'Top speed is only one part of a vehicle choice. Check handling for maneuverability, seats for group travel, and armor or health when those fields are available. Missing values mean the wiki has not recorded that stat, not that the vehicle has none.'
         ]
+      },
+      {
+        title: 'Compare upgrade costs by vehicle class',
+        paragraphs: [
+          'Upgrade bonuses and prices vary by vehicle subcategory, so do not assume the same engine upgrade costs the same amount on every car. In the wiki\'s current notes, a Race engine for a Muscle vehicle is listed at $80,000 for +3.9% top speed and +0.9% acceleration; for a Sport vehicle, it is $400,000 for +10.6% top speed and +2.2% acceleration.',
+          'Compare the full cost with the stat you want to improve before spending, and confirm the current garage price in-game because updates can change upgrade values.'
+        ]
       }
     ],
     missions: [
@@ -166,6 +173,35 @@ window.VAULTS_DATA = [
           'The guides combine the wiki’s item, mission, vehicle, and valuables records into practical comparisons. Use the linked catalogs to check the underlying values, especially when planning a purchase or comparing a route.',
           'Game strategies can change after updates. Treat recommendations as community guidance based on the information shown here, and verify current prices, rewards, and activity availability in-game.'
         ]
+      },
+      {
+        title: 'Compare budget cars by what you need',
+        paragraphs: [
+          'The vehicle catalog lists the Beam as a $85,000 Sedan with four seats, 42 top speed, 33 acceleration, and 55 braking. The Contender is listed at $65,000 as a two-seat Muscle car, with 40 top speed, 31 acceleration, and 53 braking. Both are recorded as available from Bayview Motors.',
+          'In these recorded figures, the Beam costs $20,000 more and adds two seats with slightly higher listed speed, acceleration, and braking. Choose based on the trade-off that matters to you, and compare the vehicle detail page before buying because handling and durability also affect how a car feels.'
+        ]
+      },
+      {
+        title: 'Read mission rewards in context',
+        paragraphs: [
+          'The mission catalog lists Bang & Clear - Part 1 at 600 Police XP and $20,000, and Part 2 at 1,000 Police XP and $60,000; both are marked Easy. The higher listed reward does not show how long a mission takes or what it costs to complete, so it is not enough to calculate earnings per minute.',
+          'Before choosing a mission, check its objective, location, issuer, and whether it belongs to a sequence. Treat the reward as one comparison point, then confirm current requirements and payouts in-game.'
+        ]
+      },
+      {
+        title: 'Help keep the records useful',
+        steps: [
+          'Name the catalog entry and the exact stat or detail that needs correction.',
+          'Include the value you observed and any relevant context, such as vehicle class or mission stage. Add a screenshot when it helps show the in-game value.',
+          'Send the correction to the Wanted Wiki community so a contributor can review it against the current game.'
+        ],
+        linkLabel: 'Corrections and contributions:',
+        links: [
+          { href: 'https://discord.gg/3NqFCz5sRx', label: 'Wanted Wiki Discord' }
+        ],
+        paragraphs: [
+          'Catalog entries are community-maintained references, not official game data. Prices, rewards, and availability can change; unrecorded details should be treated as unknown rather than guessed.'
+        ]
       }
     ]
   };
@@ -185,7 +221,7 @@ window.VAULTS_DATA = [
         <h3 id="wiki-guide-${escapeHtml(category)}-${index}">${escapeHtml(section.title)}</h3>
         ${section.steps?.length ? `<ol>${section.steps.map(step => `<li>${escapeHtml(step)}</li>`).join('')}</ol>` : ''}
         ${section.paragraphs.map(paragraph => `<p>${escapeHtml(paragraph)}</p>`).join('')}
-        ${section.links?.length ? `<p class="wiki-guide-sources"><strong>Procedure checked against:</strong> ${section.links.map(link => `<a href="${escapeHtml(link.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(link.label)}</a>`).join(' · ')}</p>` : ''}
+        ${section.links?.length ? `<p class="wiki-guide-sources"><strong>${escapeHtml(section.linkLabel || 'Related reference:')}</strong> ${section.links.map(link => `<a href="${escapeHtml(link.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(link.label)}</a>`).join(' · ')}</p>` : ''}
       </section>`).join('')}
     </div>`;
   }

@@ -181,7 +181,7 @@ function makeCategoryGuides(route) {
     const sectionId = `route-guide-${route.path}-${index}`;
     const steps = section.steps?.length ? `<ol>${section.steps.map(step => `<li>${escapeHtml(step)}</li>`).join('')}</ol>` : '';
     const paragraphs = section.paragraphs.map(paragraph => `<p>${escapeHtml(paragraph)}</p>`).join('');
-    const links = section.links?.length ? `<p class="wiki-guide-sources"><strong>Procedure checked against:</strong> ${section.links.map(link => `<a href="${escapeHtml(link.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(link.label)}</a>`).join(' · ')}</p>` : '';
+    const links = section.links?.length ? `<p class="wiki-guide-sources"><strong>${escapeHtml(section.linkLabel || 'Related reference:')}</strong> ${section.links.map(link => `<a href="${escapeHtml(link.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(link.label)}</a>`).join(' · ')}</p>` : '';
     return `<section class="tips-guide-section" aria-labelledby="${sectionId}"><h2 id="${sectionId}">${escapeHtml(section.title)}</h2>${steps}${paragraphs}${links}</section>`;
   }).join('');
   return `<div class="wiki-reference-guides">${renderedSections}</div>`;
@@ -198,7 +198,7 @@ function makeRouteSections(route) {
 }
 
 function buildRoute(template, route, itemData, bundleData = {}) {
-  const routeUrl = `/${route.path}`;
+  const routeUrl = `/${route.path}/`;
   const title = route.title;
   const description = route.description;
   let html = template
@@ -216,7 +216,8 @@ function buildRoute(template, route, itemData, bundleData = {}) {
 
   const relatedLinks = route.related.map(id => {
     const related = routes.find(candidate => candidate.path === id);
-    return `<a href="/${id || ''}">${escapeHtml(related ? related.title.split(' - ')[0] : 'Home')}</a>`;
+    const relatedPath = id ? `${id}/` : '';
+    return `<a href="/${relatedPath}">${escapeHtml(related ? related.title.split(' - ')[0] : 'Home')}</a>`;
   }).join('\n            ');
   const routeSections = makeRouteSections(route);
   const categoryGuide = makeCategoryGuides(route);

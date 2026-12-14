@@ -379,6 +379,7 @@ function renderHome() {
                             ${makeCatCard('NPCs', '👥', 'NPCs and their dialogues.', 'npcs', '')}
                             ${makeCatCard('MISSIONS', '📋', 'Info on missions and how to complete them.', 'missions', 'images/missions/bank-heist.webp')}
                             ${makeCatCard('EVENTS', '🌍', 'Info on festive game events.', 'events', '')}
+                            ${makeCatCard('TIPS AND TRICKS', '💡', 'Practical comparisons and game guides.', 'tips-and-tricks', '')}
                         </div>
                     </div>
 

@@ -46,11 +46,13 @@ const PAGE_META = {
 
 function setPageMeta(page) {
     const meta = PAGE_META[page] || PAGE_META.home;
+    const canonicalPath = meta.path === '/' ? '/' : `${meta.path.replace(/\/+$/, '')}/`;
+    const canonicalUrl = `https://wantedrblx.com${canonicalPath}`;
     document.title = meta.title;
     const robots = document.querySelector('meta[name="robots"]');
     if (robots) robots.content = 'index, follow';
     const canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) canonical.href = `https://wantedrblx.com${meta.path}`;
+    if (canonical) canonical.href = canonicalUrl;
     const description = document.querySelector('meta[name="description"]');
     if (description) description.content = meta.description;
     document.querySelectorAll('meta[property="og:title"], meta[name="twitter:title"]').forEach(element => {
@@ -60,7 +62,7 @@ function setPageMeta(page) {
         element.content = meta.description;
     });
     const ogUrl = document.querySelector('meta[property="og:url"]');
-    if (ogUrl) ogUrl.content = `https://wantedrblx.com${meta.path}`;
+    if (ogUrl) ogUrl.content = canonicalUrl;
 }
 
 function getRoutePath() {

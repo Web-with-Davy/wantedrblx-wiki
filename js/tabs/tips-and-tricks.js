@@ -321,6 +321,7 @@ function renderTipsAndTricks() {
                     </article>
                 </div>
             </section>
+            ${window.renderCategoryGuide?.('tips-and-tricks') || ''}
         </div>
     `;
 }

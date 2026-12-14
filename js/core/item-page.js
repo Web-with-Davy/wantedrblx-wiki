@@ -72,6 +72,25 @@ function _ipSlug(str) {
   return (str || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 }
 
+function hasIndexableItemContent(item) {
+  const description = String(item.description || '').trim();
+  if (description.length >= 60 && !/^(unknown|\?|tbd|coming soon)$/i.test(description)) return true;
+
+  const fields = [
+    item.category, item.missionType, item.obtaining, item.location, item.commonLocation,
+    item.difficulty, item.team, item.rarity, item.gun, item.cooldown,
+    item.contractPrice, item.price, item.priceMin, item.priceMax, item.rebuyPrice,
+    item.ammoPrice, item.requirement, item.sellPrice,
+    ...Object.values(item.stats || {}),
+  ];
+  const usefulFacts = new Set(fields.filter(value => {
+    if (!['string', 'number'].includes(typeof value)) return false;
+    const text = String(value).trim();
+    return text && !/^(\?|\? - \?|unknown|nowhere|tbd|coming soon)$/i.test(text);
+  }).map(value => String(value).trim()));
+  return usefulFacts.size >= 3;
+}
+
 function setItemPageMeta(item, category, id, name, image) {
   const facts = [item.location || item.commonLocation, item.obtaining, item.gun]
     .filter(value => typeof value === 'string' && value.trim() && value !== 'Unknown' && value !== 'Nowhere');
@@ -96,7 +115,7 @@ function setItemPageMeta(item, category, id, name, image) {
   const canonicalLink = document.querySelector('link[rel="canonical"]');
   if (canonicalLink) canonicalLink.href = canonical;
   const robots = document.querySelector('meta[name="robots"]');
-  if (robots) robots.content = String(item.description || '').trim().length >= 60 ? 'index, follow' : 'noindex, follow';
+  if (robots) robots.content = hasIndexableItemContent(item) ? 'index, follow' : 'noindex, follow';
 }
 
 function _findItem(category, id) {
