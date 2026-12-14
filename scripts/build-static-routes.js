@@ -197,6 +197,88 @@ function makeRouteSections(route) {
   }).join('');
 }
 
+function replaceStaticHero(html, content) {
+  const marker = '<div id="static-hero-shell"';
+  const start = html.indexOf(marker);
+  if (start < 0) return html;
+
+  const openingEnd = html.indexOf('>', start);
+  if (openingEnd < 0) return html;
+
+  const tags = /<\/?div\b[^>]*>/gi;
+  tags.lastIndex = start;
+  let depth = 0;
+  let match;
+  while ((match = tags.exec(html))) {
+    if (match.index < start) continue;
+    depth += match[0].startsWith('</') ? -1 : 1;
+    if (depth === 0) {
+      return `${html.slice(0, start)}${content}${html.slice(tags.lastIndex)}`;
+    }
+  }
+  return html;
+}
+
+function hasIndexableItemContent(item) {
+  const description = String(item.d || '').trim();
+  if (description.length >= 60 && !/^(unknown|\?|tbd|coming soon)$/i.test(description)) return true;
+
+  const usefulStats = Object.values(item.s || {}).filter(value => {
+    if (!['string', 'number'].includes(typeof value)) return false;
+    const text = String(value).trim();
+    return text && !/^(\?|\? - \?|unknown|nowhere|tbd|coming soon)$/i.test(text);
+  });
+  return usefulStats.length >= 3;
+}
+
+function makeItemStaticContent(category, item) {
+  const categoryRoute = routes.find(route => route.path === category);
+  const categoryLabel = categoryRoute ? categoryRoute.title.split(' - ')[0] : category;
+  const description = String(item.d || '').trim();
+  const stats = Object.entries(item.s || {})
+    .filter(([, value]) => ['string', 'number'].includes(typeof value) && String(value).trim())
+    .filter(([, value]) => !['?', '? - ?', 'Unknown', 'Nowhere'].includes(String(value).trim()))
+    .map(([label, value]) => `<div class="val-stat"><dt class="val-stat-label">${escapeHtml(label)}</dt><dd class="val-stat-value">${escapeHtml(value)}</dd></div>`)
+    .join('');
+  const image = item.i || `${site}/images/logo.webp`;
+  const breadcrumbs = `<nav class="ip-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="ip-breadcrumb-sep">/</span><a href="/${escapeHtml(category)}/">${escapeHtml(categoryLabel)}</a><span class="ip-breadcrumb-sep">/</span><span class="ip-breadcrumb-current">${escapeHtml(item.n)}</span></nav>`;
+  const details = stats
+    ? `<section class="ip-body" aria-labelledby="item-details-title"><h2 id="item-details-title">Recorded details</h2><dl>${stats}</dl></section>`
+    : '';
+
+  return `<article class="ip-wrap">${breadcrumbs}<header class="ip-hero sidebar-box"><div class="ip-hero-img-wrap"><img class="ip-hero-img" src="${escapeHtml(image)}" alt="${escapeHtml(item.n)}" width="320" height="320" fetchpriority="high"></div><div class="ip-hero-info"><h1 class="ip-title">${escapeHtml(item.n)}</h1></div></header><div class="ip-body">${description ? `<p>${escapeHtml(description)}</p>` : ''}</div>${details}<p class="ip-data-note">Details are community-maintained records and may change with game updates. Check current values in-game.</p></article>`;
+}
+
+function buildItemRoute(template, category, id, item) {
+  const canonical = `${site}/item/${encodeURIComponent(category)}/${encodeURIComponent(id)}/`;
+  const title = `${item.n} - Wanted Wiki`;
+  const stats = Object.entries(item.s || {})
+    .filter(([, value]) => ['string', 'number'].includes(typeof value) && String(value).trim())
+    .filter(([, value]) => !['?', '? - ?', 'Unknown', 'Nowhere'].includes(String(value).trim()))
+    .slice(0, 4)
+    .map(([label, value]) => `${label}: ${value}`);
+  const description = String(item.d || '').trim()
+    || `${item.n} details for Roblox Wanted${stats.length ? `: ${stats.join('; ')}` : ''}.`;
+  const image = item.i || `${site}/images/logo.webp`;
+  const robots = hasIndexableItemContent(item) ? 'index, follow' : 'noindex, follow';
+  let html = template
+    .replace('<head>', '<head>\n    <base href="../../../">')
+    .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(title)}</title>`)
+    .replace(/(<link rel="canonical" href=")[^"]*(">)/, `$1${canonical}$2`);
+
+  html = replaceMeta(html, /(<meta name="description"\s+content=")[^"]*(">)/, description);
+  html = replaceMeta(html, /(<meta property="og:title"\s+content=")[^"]*(">)/, title);
+  html = replaceMeta(html, /(<meta name="twitter:title"\s+content=")[^"]*(">)/, title);
+  html = replaceMeta(html, /(<meta property="og:description"\s+content=")[^"]*(">)/, description);
+  html = replaceMeta(html, /(<meta name="twitter:description"\s+content=")[^"]*(">)/, description);
+  html = html.replace(/(<meta property="og:url"\s+content=")[^"]*(">)/, `$1${canonical}$2`);
+  html = html.replace(/(<meta property="og:image"\s+content=")[^"]*(">)/, `$1${escapeHtml(image)}$2`);
+  html = html.replace(/(<meta name="twitter:image"\s+content=")[^"]*(">)/, `$1${escapeHtml(image)}$2`);
+  html = html.replace(/(<meta name="robots"\s+content=")[^"]*(">)/, `$1${robots}$2`);
+  html = replaceStaticHero(html, makeItemStaticContent(category, item));
+  return html;
+}
+
 function buildRoute(template, route, itemData, bundleData = {}) {
   const routeUrl = `/${route.path}/`;
   const title = route.title;
@@ -227,7 +309,7 @@ function buildRoute(template, route, itemData, bundleData = {}) {
     : route.path === 'promo-codes'
       ? `<section class="route-intro">${catalogDirectory}${categoryGuide}</section>`
     : `<section class="route-intro">\n          <p>WANTED WIKI REFERENCE</p>\n          <h1>${escapeHtml(title.split(' - ')[0])}</h1>\n          <p>${escapeHtml(route.intro)}</p>${catalogDirectory}${routeSections}${categoryGuide}\n          <nav aria-label="Related wiki guides">\n            ${relatedLinks}\n          </nav>\n        </section>`;
-  html = html.replace(/<div id="static-hero-shell"[\s\S]*?<\/div>\s*<\/div>\s*<\/div>/, staticContent);
+  html = replaceStaticHero(html, staticContent);
 
   html = html.replace(/(href|src)="\/([^\"]*)"/g, (_match, attribute, target) =>
     `${attribute}="${target || './'}"`
@@ -249,9 +331,20 @@ function run() {
     fs.mkdirSync(outputDir, { recursive: true });
     fs.writeFileSync(path.join(outputDir, 'index.html'), buildRoute(template, route, itemData, bundleWindow), 'utf8');
   }
+  let itemPages = 0;
+  for (const [category, categoryItems] of Object.entries(itemData)) {
+    for (const [id, item] of Object.entries(categoryItems)) {
+      if (!/^[a-z0-9-]+$/i.test(id)) continue;
+      const outputDir = path.join(root, 'item', category, id);
+      fs.mkdirSync(outputDir, { recursive: true });
+      fs.writeFileSync(path.join(outputDir, 'index.html'), buildItemRoute(template, category, id, item), 'utf8');
+      itemPages++;
+    }
+  }
   console.log(`Generated ${routes.length} static routes.`);
+  console.log(`Generated ${itemPages} static item pages.`);
 }
 
 if (require.main === module) run();
 
-module.exports = { buildRoute, routes };
+module.exports = { buildRoute, buildItemRoute, hasIndexableItemContent, routes };
