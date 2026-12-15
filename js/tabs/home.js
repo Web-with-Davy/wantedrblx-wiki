@@ -155,6 +155,102 @@ function refreshYoutuberList() {
 document.addEventListener('youtuberDataReady', refreshYoutuberList);
 document.addEventListener('youtuberVideosUpdated', refreshYoutuberList);
 
+const HOME_DATA_PRESENTATION_FIELDS = new Set(['image', 'imageurl', 'imagepath', 'thumbnail', 'icon']);
+
+function escapeHomeDataHTML(value) {
+    return String(value ?? '').replace(/[&<>"']/g, character => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+    })[character]);
+}
+
+function formatHomeDataLabel(value) {
+    return String(value)
+        .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
+        .replace(/[_-]+/g, ' ')
+        .replace(/\b\w/g, character => character.toUpperCase());
+}
+
+function renderHomeDataValue(value, depth = 0) {
+    if (Array.isArray(value)) {
+        if (!value.length) return '<span>None listed</span>';
+        return `<ul>${value.map(entry => `<li>${renderHomeDataValue(entry, depth + 1)}</li>`).join('')}</ul>`;
+    }
+    if (value && typeof value === 'object') {
+        if (depth >= 4) return `<span>${escapeHomeDataHTML(JSON.stringify(value))}</span>`;
+        const entries = Object.entries(value);
+        if (!entries.length) return '<span>None listed</span>';
+        return `<dl class="home-data-nested">${entries.map(([key, entry]) => `
+            <div><dt>${escapeHomeDataHTML(formatHomeDataLabel(key))}</dt><dd>${renderHomeDataValue(entry, depth + 1)}</dd></div>
+        `).join('')}</dl>`;
+    }
+    if (typeof value === 'boolean') return value ? 'Yes' : 'No';
+    return escapeHomeDataHTML(value);
+}
+
+function renderHomeDataIndex() {
+    const categories = [
+        { label: 'Weapons', route: 'weapons', records: () => window.WEAPONS_DATA || [] },
+        { label: 'Vehicles', route: 'vehicles', records: () => window.VEHICLES_DATA || [] },
+        { label: 'Gun crates', route: 'gun-crates', records: () => window.GUN_CRATES_DATA || [] },
+        { label: 'Missions', route: 'missions', records: () => window.MISSIONS_DATA || [] },
+        { label: 'Locations', route: 'locations', records: () => typeof MAP_PINS !== 'undefined' ? MAP_PINS : [] },
+        { label: 'NPCs', route: 'npcs', records: () => window.NPCS_DATA || [] },
+        { label: 'Events', route: 'events', records: () => window.EVENTS_DATA || [] },
+        { label: 'ATMs and vaults', route: 'atms', records: () => window.ATMS_AND_VAULTS_DATA || [...(window.ATMS_DATA || []), ...(window.VAULTS_DATA || [])] },
+        { label: 'Store', route: 'store', records: () => window.STORE_DATA || [] },
+        { label: 'Items', route: 'items', records: () => window.ITEMS_DATA || [] },
+        { label: 'Valuables', route: 'valuables', records: () => [
+            ...(window.VALUABLES_DATA || []),
+            ...(window.CHRISTMAS_VALUABLES_DATA || []),
+            ...(window.FOURTH_OF_JULY_VALUABLES_DATA || []),
+            ...(window.EASTER_VALUABLES_DATA || [])
+        ] },
+        { label: 'Promo codes', route: 'promo-codes', records: () => window.PROMO_CODES_DATA || [] }
+    ];
+
+    const categoriesHTML = categories.map(category => {
+        const records = category.records().filter(record => record && typeof record === 'object');
+        if (!records.length) return '';
+
+        const recordsHTML = records.map((record, index) => {
+            const name = record.name || record.title || record.code || record.label || record.id || `Record ${index + 1}`;
+            const fields = Object.entries(record).filter(([key, value]) =>
+                !HOME_DATA_PRESENTATION_FIELDS.has(key.toLowerCase()) && value !== null && value !== undefined && value !== ''
+            );
+            const fieldsHTML = fields.length
+                ? `<dl class="home-data-fields">${fields.map(([key, value]) => `
+                    <div><dt>${escapeHomeDataHTML(formatHomeDataLabel(key))}</dt><dd>${renderHomeDataValue(value)}</dd></div>
+                `).join('')}</dl>`
+                : '<p>No additional fields are recorded.</p>';
+
+            return `<article class="home-data-record"><h3>${escapeHomeDataHTML(name)}</h3>${fieldsHTML}</article>`;
+        }).join('');
+
+        return `<details class="home-data-category">
+            <summary><span>${escapeHomeDataHTML(category.label)}</span><span class="home-data-count">${records.length} records</span></summary>
+            <div class="home-data-category-content">
+                <a class="home-data-catalog-link" href="/${category.route}" data-page="${category.route}">Open ${escapeHomeDataHTML(category.label)} catalog</a>
+                <div class="home-data-records">${recordsHTML}</div>
+            </div>
+        </details>`;
+    }).join('');
+
+    return `<section class="home-data-index" aria-labelledby="home-data-index-title">
+        <h2 id="home-data-index-title">GAME DATA INDEX</h2>
+        <p>Browse the same community-maintained records used by the catalogs. Values are shown as recorded and may change with game updates.</p>
+        ${categoriesHTML || '<p>Catalog data is loading. Refresh the page to try again.</p>'}
+    </section>`;
+}
+
+document.addEventListener('wantedDeferredReady', () => {
+    const dataIndex = document.querySelector('.home-data-index');
+    if (dataIndex) dataIndex.outerHTML = renderHomeDataIndex();
+});
+
 function getVaultGuesserSlotStart(date = new Date()) {
     const slotDate = new Date(date);
     slotDate.setSeconds(0, 0);
@@ -333,6 +429,7 @@ function renderHome() {
         : null;
 
     const videoCreatorsHTML = renderYoutubersHTML();
+    const homeDataIndexHTML = renderHomeDataIndex();
 
     return `
         <div class="home-container">
@@ -533,6 +630,7 @@ function renderHome() {
                 </div>
             </div>
         </div>
+        ${homeDataIndexHTML}
     `;
 }
 

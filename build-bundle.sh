@@ -27,6 +27,11 @@ echo "" >> "$OUT"
 echo "/* Sentinel: data bundle fully loaded */" >> "$OUT"
 echo "window.__WANTED_DATA_BUNDLED = true;" >> "$OUT"
 
+# Keep the homepage's raw HTML useful before client-side scripts run.
+if [ -f "$WIKI_DIR/scripts/build-home-data-index.js" ]; then
+    node "$WIKI_DIR/scripts/build-home-data-index.js"
+fi
+
 # Build Discord item embed pages
 if [ -f "$WIKI_DIR/scripts/build-item-embeds.js" ]; then
     node "$WIKI_DIR/scripts/build-item-embeds.js"
