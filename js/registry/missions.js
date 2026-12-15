@@ -37,6 +37,8 @@ const __MANIFEST_missions = [
   "js/data/missions/Game/bank-heist.js",
   "js/data/missions/Game/get-rolling.js",
   "js/data/missions/Military/introduction.js",
+  "js/data/missions/Military/lab-raider.js",
+  "js/data/missions/Military/lab-smuggler.js",
   "js/data/missions/Military/restore-power.js",
   "js/data/missions/Military/supply-hunt.js",
   "js/data/missions/Military/tank-buster.js",

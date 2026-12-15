@@ -1606,6 +1606,42 @@ window.MISSIONS_MILITARY_INTRODUCTION = [
 
 ];
 
+/* --- js/data/missions/Military/lab-raider.js --- */
+window.MISSIONS_MILITARY_LAB_RAIDER = [
+
+  {
+    id: "lab-raider",
+    image: "lab-raider",
+    title: "Lab Raider",
+    location: "Fort Emberreach – Talk to Chief",
+    description: "Deep in the lab, Vortex was doing some crazy experiments. I don't even understand what they were doing with some of this stuff. That's not for me to think about though. People will pay up for these as anomalies, so let's get crackin'!",
+    howToComplete: "Find Suspicious Cake; Find Neutrino Cola; Find Void Rose",
+    difficulty: "MEDIUM",
+    missionType: "Military",
+    rewards: ["500 Military XP", "$8,000"],
+    tipsAndInfo: []
+  },
+
+];
+
+/* --- js/data/missions/Military/lab-smuggler.js --- */
+window.MISSIONS_MILITARY_LAB_SMUGGLER = [
+
+  {
+    id: "lab-smuggler",
+    image: "lab-smuggler-1",
+    title: "Lab Smuggler - Part 1",
+    location: "Fort Emberreach – Talk to Chief",
+    description: "Get in there, grab anything that looks worthwhile, and get back out before the place seals shut. Bring it all to me and I'll get in touch with buyers. Let's make some money!",
+    howToComplete: "Sell $30,000 worth of military loot to Chief",
+    difficulty: "EASY",
+    missionType: "Military",
+    rewards: ["200 Military XP", "$10,000"],
+    tipsAndInfo: []
+  },
+
+];
+
 /* --- js/data/missions/Military/restore-power.js --- */
 window.MISSIONS_MILITARY_RESTORE_POWER = [
 
