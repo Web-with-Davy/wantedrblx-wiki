@@ -380,55 +380,107 @@
 .ip-super-upgrades {
     grid-column: 1 / -1;
     width: 100%;
+    display: grid;
+    gap: 18px;
+    padding: 18px;
+    border: 1px solid rgba(255,255,255,0.12);
+    background:
+        radial-gradient(ellipse at 12% 0%, rgba(255,255,255,0.045), transparent 44%),
+        linear-gradient(145deg, rgba(255,255,255,0.035), rgba(0,0,0,0.18));
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.ip-super-upgrades.has-selected-upgrades {
+    border-color: rgba(255,255,255,0.28);
+    background:
+        radial-gradient(ellipse at 12% 0%, rgba(255,255,255,0.075), transparent 48%),
+        linear-gradient(145deg, rgba(255,255,255,0.04), rgba(0,0,0,0.18));
 }
 
 .ip-upgrade-controls {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
-    gap: 10px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+    gap: 12px;
 }
 
 .ip-upgrade-control {
     display: grid;
-    gap: 6px;
+    gap: 9px;
     min-width: 0;
-    color: rgba(255,255,255,0.55);
-    font-size: 0.68rem;
+    padding: 13px;
+    color: rgba(255,255,255,0.64);
+    font-size: 0.7rem;
+    font-weight: 750;
     text-transform: uppercase;
+    letter-spacing: 0.08em;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(0,0,0,0.2);
+    transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+}
+
+.ip-upgrade-control:hover,
+.ip-upgrade-control:focus-within {
+    border-color: rgba(255,255,255,0.38);
+    background: rgba(255,255,255,0.045);
+    transform: translateY(-2px);
+}
+
+.ip-upgrade-control.is-selected {
+    border-color: rgba(255,255,255,0.3);
+    background: rgba(255,255,255,0.05);
 }
 
 .ip-upgrade-control select {
     width: 100%;
-    min-height: 38px;
-    padding: 8px 10px;
-    border: 1px solid rgba(255,255,255,0.16);
-    border-radius: 2px;
-    background: #17191b;
+    min-height: 44px;
+    padding: 9px 34px 9px 11px;
+    border: 1px solid rgba(255,255,255,0.17);
+    border-radius: 0;
+    background-color: #17191b;
     color: #fff;
-    font: inherit;
+    font-family: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.3;
     text-transform: none;
+    letter-spacing: 0;
+    cursor: pointer;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.ip-upgrade-control select:hover {
+    border-color: rgba(255,255,255,0.38);
+}
+
+.ip-upgrade-control select:focus-visible {
+    outline: 2px solid rgba(255,255,255,0.8);
+    outline-offset: 2px;
+    border-color: #fff;
+    box-shadow: 0 0 0 4px rgba(255,255,255,0.1);
 }
 
 .ip-upgrade-results {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    margin-top: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 138px), 1fr));
+    column-gap: 16px;
+    margin-top: 0;
     border-top: 1px solid rgba(255,255,255,0.12);
 }
 
 .ip-upgrade-result-heading {
     grid-column: 1 / -1;
-    padding: 10px 0 6px;
-    color: rgba(255,255,255,0.45);
-    font-size: 0.64rem;
+    padding: 15px 0 7px;
+    color: rgba(255,255,255,0.62);
+    font-size: 0.68rem;
     font-weight: 700;
     text-transform: uppercase;
+    letter-spacing: 0.1em;
 }
 
 .ip-upgrade-result {
     display: grid;
-    gap: 4px;
-    padding: 8px 10px 8px 0;
+    gap: 5px;
+    padding: 10px 12px 11px 0;
     border-bottom: 1px solid rgba(255,255,255,0.08);
 }
 
@@ -440,7 +492,7 @@
 
 .ip-upgrade-result > strong {
     color: #fff;
-    font-size: 0.92rem;
+    font-size: 1rem;
     font-weight: 700;
 }
 
@@ -448,17 +500,79 @@
     font: inherit;
 }
 
+.ip-upgrade-total {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: linear-gradient(100deg, rgba(255,255,255,0.075), rgba(255,255,255,0.015));
+}
+
+.ip-upgrade-total > span {
+    color: rgba(255,255,255,0.78);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.ip-upgrade-total > strong {
+    color: #fff;
+    font-size: 1.15rem;
+    white-space: nowrap;
+}
+
+.ip-super-upgrades.is-adjusting .ip-upgrade-total,
+.ip-super-upgrades.is-adjusting .ip-upgrade-results {
+    animation: upgrade-adjust 0.42s ease-out;
+}
+
+@keyframes upgrade-adjust {
+    0% { filter: brightness(1.45); }
+    100% { filter: brightness(1); }
+}
+
 .ip-upgrade-note {
     grid-column: 1 / -1;
-    margin: 10px 0 0;
+    margin: 0;
     color: rgba(255,255,255,0.44);
     font-size: 0.68rem;
     line-height: 1.5;
 }
 
 @media (max-width: 560px) {
+    .ip-super-upgrades {
+        padding: 13px;
+    }
+
     .ip-upgrade-results {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ip-upgrade-total {
+        grid-template-columns: 1fr;
+        gap: 7px;
+    }
+
+    .ip-upgrade-total > strong {
+        white-space: normal;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ip-upgrade-control,
+    .ip-upgrade-control select {
+        transition: none;
+    }
+
+        .ip-super-upgrades {
+            transition: none;
+        }
+
+    .ip-super-upgrades.is-adjusting .ip-upgrade-total,
+    .ip-super-upgrades.is-adjusting .ip-upgrade-results {
+        animation: none;
     }
 }
 

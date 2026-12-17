@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="app-version" content="20261217-181559">
-    <script>window.__WANTED_VERSION = '20261217-181559';</script>
+    <meta name="app-version" content="20261217-210955">
+    <script>window.__WANTED_VERSION = '20261217-210955';</script>
 <title>Solar GPU mining-rig</title>
 <meta name="description" content="Interactive 3D turntable of a solar-powered GPU rack with orbit, zoom, fan, and inside-view controls.">
 <style>
@@ -78,7 +78,6 @@ let spin=true,fans=true,xray=false;
 q('spin').onclick=e=>{spin=!spin;ctl.autoRotate=spin;e.target.classList.toggle('on',spin)};
 q('fans').onclick=e=>{fans=!fans;e.target.classList.toggle('on',fans)};
 q('xray').onclick=e=>{xray=!xray;e.target.classList.toggle('on',xray);frameMat.transparent=xray;frameMat.opacity=xray?.16:1;frameMat.depthWrite=!xray;frameMat.needsUpdate=true};
-q('tilt').oninput=e=>{q('tv').textContent=e.target.value+'°';tilt(+e.target.value)};
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{
 const[az,el]=b.dataset.v.split(',').map(Number),r=cam.position.distanceTo(T),A=az*Math.PI/180,E=el*Math.PI/180;
 cam.position.set(T.x+r*Math.sin(A)*Math.cos(E),T.y+r*Math.sin(E),T.z+r*Math.cos(A)*Math.cos(E));ctl.update();

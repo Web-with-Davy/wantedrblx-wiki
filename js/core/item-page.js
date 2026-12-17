@@ -1074,12 +1074,21 @@ function updateSuperCarUpgrades(select) {
   const panel = select.closest('[data-super-upgrade-panel]');
   if (!panel) return;
 
+  panel.classList.remove('is-adjusting');
+  requestAnimationFrame(() => panel.classList.add('is-adjusting'));
+  clearTimeout(panel.upgradeAdjustmentTimeout);
+  panel.upgradeAdjustmentTimeout = setTimeout(() => panel.classList.remove('is-adjusting'), 420);
+
   const vehicleType = panel.dataset.vehicleType;
   const vehicleUpgradeSet = VEHICLE_UPGRADE_BONUSES[vehicleType] || null;
   if (!vehicleUpgradeSet) return;
 
-  const selected = Object.fromEntries([...panel.querySelectorAll('[data-upgrade-category]')]
+  const controls = [...panel.querySelectorAll('[data-upgrade-category]')];
+  const selected = Object.fromEntries(controls
     .map(control => [control.dataset.upgradeCategory, control.value]));
+  controls.forEach(control => control.closest('.ip-upgrade-control')?.classList.toggle('is-selected', control.value !== 'stock'));
+  panel.classList.toggle('has-selected-upgrades', Object.values(selected).some(key => key !== 'stock'));
+
   let totalPrice = 0;
   let hasUnknownPrice = false;
   for (const [category, key] of Object.entries(selected)) {
