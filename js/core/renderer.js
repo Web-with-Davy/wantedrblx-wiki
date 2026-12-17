@@ -208,7 +208,7 @@ function renderWeaponCard(item, rarityKey, visibleContent, hiddenContent, folder
     return attachmentGroupHtml(category, itemsHTML);
   }).join('');
 
-  const contractHtml = formatPrice(item.contractPrice);
+  const contractHtml = formatPrice(item.price?.buy ?? item.contractPrice);
   const headlineHtml = contractHtml ? `<div class="val-price-row"><span class="val-price-label">Contract Price</span><span class="val-price-value">${contractHtml}</span></div>` : '';
 
   return makeUniversalCard(item, {

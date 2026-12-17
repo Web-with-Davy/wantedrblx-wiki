@@ -1,6 +1,6 @@
 function makeWeaponCard(item, displayName) {
-    const contractHtml = formatPrice(item.contractPrice);
-    const reBuyHtml = formatPrice(item.reBuyPrice);
+    const contractHtml = formatPrice(item.price?.buy ?? item.contractPrice);
+    const reBuyHtml = formatPrice(item.price?.reBuy ?? item.reBuyPrice);
 
     const visibleStats = [
       contractHtml ? { label: 'Buy Price', value: contractHtml } : null,
@@ -42,14 +42,14 @@ function renderWeapons(sort = "high") {
     if (sort === 'az') return (a.name || '').localeCompare(b.name || '');
     if (sort === 'za') return (b.name || '').localeCompare(a.name || '');
 
-    const isUnA = typeof a.contractPrice !== 'number';
-    const isUnB = typeof b.contractPrice !== 'number';
+    const isUnA = typeof (a.price?.buy ?? a.contractPrice) !== 'number';
+    const isUnB = typeof (b.price?.buy ?? b.contractPrice) !== 'number';
     if (isUnA && !isUnB) return 1;
     if (!isUnA && isUnB) return -1;
     if (isUnA && isUnB) return (a.name || '').localeCompare(b.name || '');
 
-    const pA = a.contractPrice;
-    const pB = b.contractPrice;
+    const pA = a.price?.buy ?? a.contractPrice;
+    const pB = b.price?.buy ?? b.contractPrice;
     return sort === "high" ? pB - pA : pA - pB;
   };
 

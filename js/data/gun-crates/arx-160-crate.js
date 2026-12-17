@@ -1,11 +1,3 @@
 window.GUN_CRATE_ARX_160 = [
-
-  {
-    id: "arx-160-crate",
-    name: "ARX-160 Crate",
-    gun: "ARX-160",
-    cooldown: "2 Hours",
-    location: "Bayview - Back of the Laundromat next to Ofy's Value Pawn"
-  },
-
+  { name: "ARX-160 Crate", id: "arx-160-crate", gun: "ARX-160", cooldown: "2 Hours", location: "Bayview - Back of the Laundromat next to Ofy's Value Pawn" }
 ];

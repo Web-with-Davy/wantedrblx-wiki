@@ -1,10 +1,10 @@
 const __MANIFEST_items = [
-  "js/data/Items/Dropables/mystery-gift.js",
-  "js/data/Items/Dropables/printer.js",
-  "js/data/Items/Tools/buzzsaw.js",
-  "js/data/Items/Tools/skeleton-key.js",
-  "js/data/Items/Tools/speakers-amulet.js",
-  "js/data/Items/Tools/vault-cracker.js"
+  "js/data/items/dropables/mystery-gift.js",
+  "js/data/items/dropables/printer.js",
+  "js/data/items/tools/buzzsaw.js",
+  "js/data/items/tools/skeleton-key.js",
+  "js/data/items/tools/speakers-amulet.js",
+  "js/data/items/tools/vault-cracker.js"
 ];
 
 window.__WANTED_LOADERS = window.__WANTED_LOADERS || [];

@@ -1,0 +1,13 @@
+window.VEHICLE_TRACKSTAR = [
+  {
+    name: "Trackstar",
+    category: "Car",
+    obtaining: "Bayview Motors",
+    description: "A very sturdy vehicle.",
+    type: "ground",
+    contractPrice: 220000,
+    repairPrice: 1500,
+    repairPriceGarage: 450,
+    stats: { vehicleType: "L-SUV", seats: 4, topSpeed: 47, acceleration: 36, braking: 50, Health: "Body-300/Wheels-100/Windows-100", armor: 2 }
+  }
+];

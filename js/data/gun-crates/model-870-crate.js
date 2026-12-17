@@ -1,11 +1,3 @@
 window.GUN_CRATE_MODEL_870 = [
-
-  {
-    id: "model-870-crate",
-    name: "Model 870 Crate",
-    gun: "Model 870",
-    cooldown: null,
-    location: "Bayview Sewers"
-  },
-
+  { name: "Model 870 Crate", id: "model-870-crate", gun: "Model 870", cooldown: null, location: "Bayview Sewers" }
 ];

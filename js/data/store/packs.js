@@ -1,7 +1,7 @@
 window.STORE_PACKS = [
-  { name: "Starter Pack", robuxPrice: 20, description: "Starter bundle containing Model 870 Contract, C4 Contract, 100k Cash and the Beam Car" },
-  { name: "Zoro + Zorvello", robuxPrice: 3125, description: "Unlocks the Zoro & Zorvello car." },
-  { name: "Weapon Pack", robuxPrice: 115, description: "A bundle of weapons containing the RPG, Benelli M1014, UMP 45 and Uzi." },
-  { name: "Mini-Vec Pack", robuxPrice: 815, description: "Includes the Mini Bird helicopter and Kriss Vector." },
-  { name: "Vanguard Pack", robuxPrice: 1249, description: "Includes the Vanguard car, SPAS-12 and x3 Money Printers" }
+  { name: "Starter Pack", description: "Starter bundle containing Model 870 Contract, C4 Contract, 100k Cash and the Beam Car", robuxPrice: 20 },
+  { name: "Zoro + Zorvello", description: "Unlocks the Zoro & Zorvello car.", robuxPrice: 3125 },
+  { name: "Weapon Pack", description: "A bundle of weapons containing the RPG, Benelli M1014, UMP 45 and Uzi.", robuxPrice: 115 },
+  { name: "Mini-Vec Pack", description: "Includes the Mini Bird helicopter and Kriss Vector.", robuxPrice: 815 },
+  { name: "Vanguard Pack", description: "Includes the Vanguard car, SPAS-12 and x3 Money Printers", robuxPrice: 1249 }
 ];

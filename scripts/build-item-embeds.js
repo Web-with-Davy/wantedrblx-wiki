@@ -64,7 +64,7 @@ function run() {
           Rarity: item.rarity,
           Contents: item.gun,
           Cooldown: item.cooldown,
-          Price: item.contractPrice ?? item.price,
+          Price: item.price?.buy ?? item.contractPrice ?? item.price,
           'Cash range': typeof item.priceMin === 'number' && typeof item.priceMax === 'number'
             ? `${item.priceMin}-${item.priceMax}`
             : null,

@@ -1,0 +1,13 @@
+window.VEHICLE_CRUISER = [
+  {
+    name: "Cruiser",
+    category: "Car",
+    obtaining: "Starter",
+    description: "Your first car, brings back memories",
+    type: "ground",
+    contractPrice: 250,
+    repairPrice: 0,
+    repairPriceGarage: 0,
+    stats: { vehicleType: "Sedan", seats: 4, topSpeed: 37, acceleration: 30, braking: 51, Health: "Body-200/Wheels-100/Windows-100", armor: 0 }
+  }
+];

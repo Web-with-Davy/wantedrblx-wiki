@@ -276,6 +276,7 @@ function buildItemRoute(template, category, id, item) {
   html = html.replace(/(<meta name="twitter:image"\s+content=")[^"]*(">)/, `$1${escapeHtml(image)}$2`);
   html = html.replace(/(<meta name="robots"\s+content=")[^"]*(">)/, `$1${robots}$2`);
   html = replaceStaticHero(html, makeItemStaticContent(category, item));
+  html = html.replace(/js\/data-bundle\.js/g, `js/data-bundles/${category}.js`);
   return html;
 }
 
@@ -308,12 +309,14 @@ function buildRoute(template, route, itemData, bundleData = {}) {
     ? `<article class="creator-program-page"><header class="creator-program-header"><h1>${escapeHtml(title.split(' - ')[0])}</h1><p>${escapeHtml(route.intro)}</p></header>${routeSections}<footer class="creator-program-action"><p>Already verified by the official Wanted community?</p><a class="creator-program-discord" href="https://discord.gg/3NqFCz5sRx" target="_blank" rel="noopener">Open Wanted Wiki Discord</a></footer></article>`
     : route.path === 'promo-codes'
       ? `<section class="route-intro">${catalogDirectory}${categoryGuide}</section>`
-    : `<section class="route-intro">\n          <p>WANTED WIKI REFERENCE</p>\n          <h1>${escapeHtml(title.split(' - ')[0])}</h1>\n          <p>${escapeHtml(route.intro)}</p>${catalogDirectory}${routeSections}${categoryGuide}\n          <nav aria-label="Related wiki guides">\n            ${relatedLinks}\n          </nav>\n        </section>`;
+      : `<section class="route-intro">\n          <p>WANTED WIKI REFERENCE</p>\n          <h1>${escapeHtml(title.split(' - ')[0])}</h1>\n          <p>${escapeHtml(route.intro)}</p>${catalogDirectory}${routeSections}${categoryGuide}\n          <nav aria-label="Related wiki guides">\n            ${relatedLinks}\n          </nav>\n        </section>`;
   html = replaceStaticHero(html, staticContent);
 
   html = html.replace(/(href|src)="\/([^\"]*)"/g, (_match, attribute, target) =>
     `${attribute}="${target || './'}"`
   );
+  const bundleCategory = route.path === 'home' ? 'shared' : route.path;
+  html = html.replace(/js\/data-bundle\.js/g, `js/data-bundles/${bundleCategory}.js`);
   return html;
 }
 

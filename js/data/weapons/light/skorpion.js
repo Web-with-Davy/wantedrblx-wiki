@@ -1,0 +1,12 @@
+window.WEAPON_SKORPION = [
+  {
+    name: "Skorpion",
+    category: "Light",
+    description: "It is an average gun: not too good, not too bad.",
+    price: { buy: 25000, reBuy: 1000, sell: 300 },
+    stats: { ammo: "20/220", ammoPrice: "$200 for 20", damage: "Head-9/Torso-8/Limbs-6", firerate: 1200, reload: 2, accuracy: "±0.70m @ 25m" },
+    attachments: {
+      Muzzle: [{ name: "Pistol Suppressor", price: 16000 }]
+    }
+  }
+];

@@ -12,7 +12,7 @@ const REGISTRIES = [
   { name: 'weapons', dataDir: 'weapons', manifestVar: '__MANIFEST_weapons', registryFile: 'weapons.js' },
   { name: 'vehicles', dataDir: 'vehicles', manifestVar: '__MANIFEST_vehicles', registryFile: 'vehicles.js' },
   { name: 'valuables', dataDir: 'valuables', manifestVar: '__MANIFEST_valuables', registryFile: 'valuables.js' },
-  { name: 'items', dataDir: 'Items', manifestVar: '__MANIFEST_items', registryFile: 'items.js' },
+  { name: 'items', dataDir: 'items', manifestVar: '__MANIFEST_items', registryFile: 'items.js' },
   { name: 'youtubers', dataDir: 'youtubers', manifestVar: '__MANIFEST_youtubers', registryFile: 'youtubers.js' },
   { name: 'atms', dataDir: 'atms', manifestVar: '__MANIFEST_atms', registryFile: 'atms.js' },
   { name: 'events', dataDir: 'events', manifestVar: '__MANIFEST_events', registryFile: 'events.js' },

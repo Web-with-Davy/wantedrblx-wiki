@@ -1,45 +1,45 @@
 const __MANIFEST_weapons = [
-  "js/data/weapons/Equipment/ballistic-shield.js",
-  "js/data/weapons/Explosives/c4.js",
-  "js/data/weapons/Explosives/flashbang.js",
-  "js/data/weapons/Explosives/grenade-launcher.js",
-  "js/data/weapons/Explosives/m67.js",
-  "js/data/weapons/Explosives/rpg-7.js",
-  "js/data/weapons/Golden/golden-ak-47.js",
-  "js/data/weapons/Golden/golden-barrett-m82.js",
-  "js/data/weapons/Golden/golden-deagle.js",
-  "js/data/weapons/Golden/golden-m60.js",
-  "js/data/weapons/Golden/golden-p90.js",
-  "js/data/weapons/Golden/golden-svd.js",
-  "js/data/weapons/Heavy/ak-47.js",
-  "js/data/weapons/Heavy/aug-a1.js",
-  "js/data/weapons/Heavy/awm.js",
-  "js/data/weapons/Heavy/barrett-m82.js",
-  "js/data/weapons/Heavy/flamethrower.js",
-  "js/data/weapons/Heavy/fn-fal.js",
-  "js/data/weapons/Heavy/kar98k.js",
-  "js/data/weapons/Heavy/m249-saw.js",
-  "js/data/weapons/Heavy/m4a1.js",
-  "js/data/weapons/Heavy/m60.js",
-  "js/data/weapons/Heavy/svd.js",
-  "js/data/weapons/Light/deagle.js",
-  "js/data/weapons/Light/glock-18c.js",
-  "js/data/weapons/Light/light-carbine.js",
-  "js/data/weapons/Light/m9.js",
-  "js/data/weapons/Light/raging-bull.js",
-  "js/data/weapons/Light/raygun.js",
-  "js/data/weapons/Light/sawn-off.js",
-  "js/data/weapons/Light/skorpion.js",
-  "js/data/weapons/Light/uzi.js",
-  "js/data/weapons/Medium/aks-74u.js",
-  "js/data/weapons/Medium/arx-160.js",
-  "js/data/weapons/Medium/benelli-m1014.js",
-  "js/data/weapons/Medium/kriss-vector.js",
-  "js/data/weapons/Medium/model-870.js",
-  "js/data/weapons/Medium/mp5k.js",
-  "js/data/weapons/Medium/p90.js",
-  "js/data/weapons/Medium/spas-12.js",
-  "js/data/weapons/Medium/ump-45.js"
+  "js/data/weapons/equipment/ballistic-shield.js",
+  "js/data/weapons/explosives/c4.js",
+  "js/data/weapons/explosives/flashbang.js",
+  "js/data/weapons/explosives/grenade-launcher.js",
+  "js/data/weapons/explosives/m67.js",
+  "js/data/weapons/explosives/rpg-7.js",
+  "js/data/weapons/golden/golden-ak-47.js",
+  "js/data/weapons/golden/golden-barrett-m82.js",
+  "js/data/weapons/golden/golden-deagle.js",
+  "js/data/weapons/golden/golden-m60.js",
+  "js/data/weapons/golden/golden-p90.js",
+  "js/data/weapons/golden/golden-svd.js",
+  "js/data/weapons/heavy/ak-47.js",
+  "js/data/weapons/heavy/aug-a1.js",
+  "js/data/weapons/heavy/awm.js",
+  "js/data/weapons/heavy/barrett-m82.js",
+  "js/data/weapons/heavy/flamethrower.js",
+  "js/data/weapons/heavy/fn-fal.js",
+  "js/data/weapons/heavy/kar98k.js",
+  "js/data/weapons/heavy/m249-saw.js",
+  "js/data/weapons/heavy/m4a1.js",
+  "js/data/weapons/heavy/m60.js",
+  "js/data/weapons/heavy/svd.js",
+  "js/data/weapons/light/deagle.js",
+  "js/data/weapons/light/glock-18c.js",
+  "js/data/weapons/light/light-carbine.js",
+  "js/data/weapons/light/m9.js",
+  "js/data/weapons/light/raging-bull.js",
+  "js/data/weapons/light/raygun.js",
+  "js/data/weapons/light/sawn-off.js",
+  "js/data/weapons/light/skorpion.js",
+  "js/data/weapons/light/uzi.js",
+  "js/data/weapons/medium/aks-74u.js",
+  "js/data/weapons/medium/arx-160.js",
+  "js/data/weapons/medium/benelli-m1014.js",
+  "js/data/weapons/medium/kriss-vector.js",
+  "js/data/weapons/medium/model-870.js",
+  "js/data/weapons/medium/mp5k.js",
+  "js/data/weapons/medium/p90.js",
+  "js/data/weapons/medium/spas-12.js",
+  "js/data/weapons/medium/ump-45.js"
 ];
 
 window.__WANTED_LOADERS = window.__WANTED_LOADERS || [];
@@ -51,6 +51,10 @@ window.__WANTED_LOADERS.push(loadScripts(__MANIFEST_weapons).then(() => {
     __MANIFEST_weapons.forEach(path => {
       const parts = path.split('/');
       const category = parts[parts.length - 2];
+      const displayCategory = {
+        equipment: 'Equipment', explosives: 'Explosives', golden: 'Golden',
+        heavy: 'Heavy', light: 'Light', medium: 'Medium'
+      }[category] || category;
       const filename = parts[parts.length - 1].replace('.js', '');
       const varName = 'WEAPON_' + filename.toUpperCase().replace(/-/g, '_');
       const data = window[varName];
@@ -59,10 +63,10 @@ window.__WANTED_LOADERS.push(loadScripts(__MANIFEST_weapons).then(() => {
         return;
       }
       data.forEach(item => {
-        if (!item.category) item.category = category;
+        if (!item.category) item.category = displayCategory;
       });
-      if (!byCategory[category]) byCategory[category] = [];
-      byCategory[category].push(...data);
+      if (!byCategory[displayCategory]) byCategory[displayCategory] = [];
+      byCategory[displayCategory].push(...data);
     });
 
     window.WEAPONS_BY_CATEGORY = byCategory;

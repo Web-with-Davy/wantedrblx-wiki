@@ -79,7 +79,7 @@ function hasIndexableItemContent(item) {
   const fields = [
     item.category, item.missionType, item.obtaining, item.location, item.commonLocation,
     item.difficulty, item.team, item.rarity, item.gun, item.cooldown,
-    item.contractPrice, item.price, item.priceMin, item.priceMax, item.rebuyPrice,
+    item.contractPrice, item.price?.buy, item.price?.reBuy, item.price?.sell, item.price, item.priceMin, item.priceMax, item.rebuyPrice,
     item.ammoPrice, item.requirement, item.sellPrice,
     ...Object.values(item.stats || {}),
   ];
@@ -296,10 +296,10 @@ function renderWeaponDetails(item) {
     _stat('Category', item.category),
     _stat('Obtaining', item.obtaining),
     _stat('Location', item.location || (item.stats && item.stats.location)),
-    _stat('Buy Price', f(item.contractPrice)),
-    _stat('Re-Buy Price', f(item.reBuyPrice)),
+    _stat('Buy Price', f(item.price?.buy ?? item.contractPrice)),
+    _stat('Re-Buy Price', f(item.price?.reBuy ?? item.reBuyPrice)),
     _stat('Requirement', item.requirement),
-    _stat('Sell Price', f(item.sellPrice)),
+    _stat('Sell Price', f(item.price?.sell ?? item.sellPrice)),
     _stat('Ammo', item.stats && item.stats.ammo),
     _stat('Pellets Per Shot', item.stats && item.stats.pellets),
     _stat('Ammo Cost', item.stats && item.stats.ammoPrice),

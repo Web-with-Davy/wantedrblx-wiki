@@ -14,6 +14,13 @@ echo "" >> "$OUT"
 
 DATA_DIR="$WIKI_DIR/js/data"
 
+# Normalize and format data before bundle generation so every build uses the final organized hierarchy.
+echo "Normalizing and validating data organization..."
+node "$WIKI_DIR/scripts/validate-data-folders.js"
+node "$WIKI_DIR/scripts/normalize-weapons.js"
+node "$WIKI_DIR/scripts/format-data-files.js"
+node "$WIKI_DIR/scripts/validate-data-hierarchy.js"
+
 # Concatenate all JS data files in consistent order
 find "$DATA_DIR" -type f -name "*.js" | sort | while IFS= read -r f; do
     rel="${f#$WIKI_DIR/}"
@@ -26,6 +33,16 @@ done
 echo "" >> "$OUT"
 echo "/* Sentinel: data bundle fully loaded */" >> "$OUT"
 echo "window.__WANTED_DATA_BUNDLED = true;" >> "$OUT"
+
+# Optimize static HTML images for lazy loading.
+if [ -f "$WIKI_DIR/scripts/optimize-html-images.js" ]; then
+    node "$WIKI_DIR/scripts/optimize-html-images.js"
+fi
+
+# Generate route-specific data bundles.
+if [ -f "$WIKI_DIR/scripts/build-data-bundles.js" ]; then
+    node "$WIKI_DIR/scripts/build-data-bundles.js"
+fi
 
 # Keep the homepage's raw HTML useful before client-side scripts run.
 if [ -f "$WIKI_DIR/scripts/build-home-data-index.js" ]; then
