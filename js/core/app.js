@@ -17,12 +17,12 @@ const playBGM = () => {
 
 window.loadPage = loadPage;
 
-const VALID_PAGES = ["home", "valuables", "atms", "weapons", "vehicles", "gun-crates", "missions", "npcs", "locations", "store", "items", "events", "promo-codes", "tips-and-tricks", "creator-program", "privacy"];
+const VALID_PAGES = ["home", "valuables", "atms", "weapons", "vehicles", "gun-crates", "missions", "npcs", "locations", "store", "items", "events", "promo-codes", "tips-and-tricks", "creator-program", "about", "contact", "disclaimer", "privacy"];
 const PAGE_NAMES = {
     home: 'HOME', valuables: 'VALUABLES', atms: 'ATMs & VAULTS',
     weapons: 'WEAPONS', vehicles: 'VEHICLES', 'gun-crates': 'GUN CRATES',
     missions: 'MISSIONS', npcs: 'NPCs', locations: 'LOCATIONS',
-    store: 'STORE', items: 'ITEMS', events: 'EVENTS', 'promo-codes': 'PROMO CODES', 'tips-and-tricks': 'TIPS AND TRICKS', 'creator-program': 'CREATOR PROGRAM', privacy: 'PRIVACY'
+    store: 'STORE', items: 'ITEMS', events: 'EVENTS', 'promo-codes': 'PROMO CODES', 'tips-and-tricks': 'TIPS AND TRICKS', 'creator-program': 'CREATOR PROGRAM', about: 'ABOUT', contact: 'CONTACT', disclaimer: 'DISCLAIMER', privacy: 'PRIVACY'
 };
 
 const PAGE_META = {
@@ -41,6 +41,9 @@ const PAGE_META = {
     'promo-codes': { title: 'Promo Codes - Wanted Wiki', path: '/promo-codes', description: 'Find the latest active Roblox Wanted promo codes and rewards.' },
     'tips-and-tricks': { title: 'Tips and Tricks - Wanted Wiki', path: '/tips-and-tricks', description: 'Practical Wanted game tips, starter vehicles, mission guidance, gun crate comparisons, and money printer yield.' },
     'creator-program': { title: 'Become a Wiki Content Creator - Wanted Wiki', path: '/creator-program', description: 'Learn the verified Wanted creator eligibility and how to apply to join the Wanted Wiki content creator team.' },
+    about: { title: 'About - Wanted Wiki', path: '/about', description: 'Who maintains Wanted Wiki and how game data is collected and updated.' },
+    contact: { title: 'Contact - Wanted Wiki', path: '/contact', description: 'How to contact the Wanted Wiki team or report outdated game stats.' },
+    disclaimer: { title: 'Disclaimer - Wanted Wiki', path: '/disclaimer', description: 'Unofficial fan wiki disclaimer for Wanted Wiki.' },
     privacy: { title: 'Privacy Policy - Wanted Wiki', path: '/privacy', description: 'Privacy Policy for Wanted Wiki, including advertising, cookies, local storage and third-party services.' }
 };
 
@@ -138,6 +141,9 @@ function loadPage(page, saveToHistory = true, sectionId = null) {
                 case "promo-codes": content = typeof renderPromoCodes === "function" ? renderPromoCodes() : ""; break;
                 case "tips-and-tricks": content = typeof renderTipsAndTricks === "function" ? renderTipsAndTricks() : ""; break;
                 case "creator-program": content = typeof renderCreatorProgram === "function" ? renderCreatorProgram() : ""; break;
+                case "about": content = typeof renderAbout === "function" ? renderAbout() : ""; break;
+                case "contact": content = typeof renderContact === "function" ? renderContact() : ""; break;
+                case "disclaimer": content = typeof renderDisclaimer === "function" ? renderDisclaimer() : ""; break;
                 case "privacy": content = typeof renderPrivacy === "function" ? renderPrivacy() : ""; break;
                 default: content = `<h2>Page Not Found</h2><p><a href="/" data-page="home">Return to the Wanted Wiki home page</a></p>`;
             }
@@ -414,7 +420,7 @@ function initApp() {
                 home: 'renderHome', valuables: 'renderValuables', atms: 'renderATMs',
                 weapons: 'renderWeapons', vehicles: 'renderVehicles', 'gun-crates': 'renderGunCrates',
                 missions: 'renderMissions', npcs: 'renderNPCs', locations: 'renderLocations',
-                store: 'renderStore', items: 'renderItems', events: 'renderEvents', 'promo-codes': 'renderPromoCodes', 'tips-and-tricks': 'renderTipsAndTricks', privacy: 'renderPrivacy'
+                store: 'renderStore', items: 'renderItems', events: 'renderEvents', 'promo-codes': 'renderPromoCodes', 'tips-and-tricks': 'renderTipsAndTricks', about: 'renderAbout', contact: 'renderContact', disclaimer: 'renderDisclaimer', privacy: 'renderPrivacy'
             };
             const rendererName = RENDERER_MAP[initialPage] || '';
             const rendererReady = !DEFERRED_PAGES.includes(initialPage) || typeof window[rendererName] === 'function';

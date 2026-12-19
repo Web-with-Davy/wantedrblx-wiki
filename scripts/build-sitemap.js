@@ -22,6 +22,9 @@ const sections = [
   ['/tips-and-tricks/', 'monthly', '0.8'],
   ['/creator-program/', 'monthly', '0.5'],
   ['/events/', 'monthly', '0.6'],
+  ['/about/', 'monthly', '0.4'],
+  ['/contact/', 'monthly', '0.4'],
+  ['/disclaimer/', 'monthly', '0.3'],
   ['/privacy/', 'monthly', '0.3'],
 ];
 
@@ -40,14 +43,7 @@ function urlEntry(url, changefreq, priority) {
 
 function hasUsefulItemContent(item) {
   const description = String(item.d || '').trim();
-  if (description.length >= 60 && !/^(unknown|\?|tbd|coming soon)$/i.test(description)) return true;
-
-  const usefulStats = Object.values(item.s || {}).filter(value => {
-    if (!['string', 'number'].includes(typeof value)) return false;
-    const text = String(value).trim();
-    return text && !/^(\?|\? - \?|unknown|nowhere|tbd|coming soon)$/i.test(text);
-  });
-  return usefulStats.length >= 3;
+  return description.length >= 60 && !/^(unknown|\?|tbd|coming soon)$/i.test(description);
 }
 
 const entries = sections.map(([url, changefreq, priority]) => urlEntry(url, changefreq, priority));

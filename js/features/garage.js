@@ -4,7 +4,8 @@ function initGarage(onOpen) {
     const path = window.location.pathname.replace(/^\/+|\/+$/g, '');
     const hash = window.location.hash.replace(/^#/, '');
 
-    if (path === 'privacy' || hash === 'privacy') {
+    const policyPages = ['privacy', 'about', 'contact', 'disclaimer'];
+    if (policyPages.includes(path) || policyPages.includes(hash)) {
         if (garageIntro) garageIntro.remove();
         if (onOpen) onOpen(true);
         return;

@@ -53,3 +53,87 @@ function renderPrivacy() {
         </article>
     `;
 }
+
+function renderAbout() {
+    return `
+        <article class="policy-page">
+            <header class="policy-header">
+                <p class="policy-eyebrow">SITE INFO</p>
+                <h1>About Wanted Wiki</h1>
+            </header>
+
+            <section class="policy-section">
+                <h2>What this site is</h2>
+                <p>Wanted Wiki (wantedrblx.com) is an independent, fan-run reference site for the Roblox game Wanted. It collects game data that players look up often: weapons, vehicles, missions, NPCs, valuables, ATMs and vaults, gun crates, store items, locations, events, and promo codes.</p>
+            </section>
+
+            <section class="policy-section">
+                <h2>How data is maintained</h2>
+                <p>Entries are collected and checked in-game by community contributors. Values such as prices, rewards, cooldowns, and damage stats can change after game updates. Missing fields are left blank or marked unknown rather than guessed.</p>
+            </section>
+
+            <section class="policy-section">
+                <h2>Who runs it</h2>
+                <p>Wanted Wiki is maintained by players and volunteers through the <a href="https://discord.gg/3NqFCz5sRx" target="_blank" rel="noopener">Wanted Wiki Discord server</a>. It is not run by Roblox or DevvGames.</p>
+            </section>
+
+            <a class="policy-back-link" href="/" data-page="home">← Back to the wiki</a>
+        </article>
+    `;
+}
+
+function renderContact() {
+    return `
+        <article class="policy-page">
+            <header class="policy-header">
+                <p class="policy-eyebrow">SITE INFO</p>
+                <h1>Contact</h1>
+            </header>
+
+            <section class="policy-section">
+                <h2>Reach the wiki team</h2>
+                <p>The fastest way to contact the Wanted Wiki team is through the <a href="https://discord.gg/3NqFCz5sRx" target="_blank" rel="noopener">Wanted Wiki Discord server</a>.</p>
+            </section>
+
+            <section class="policy-section">
+                <h2>Reporting wrong or outdated info</h2>
+                <p>If a stat, price, reward, location, or promo code looks out of date, post the item name and what you saw in-game on Discord. A screenshot helps contributors verify the change faster.</p>
+            </section>
+
+            <section class="policy-section">
+                <h2>Privacy and site requests</h2>
+                <p>For questions about the <a href="/privacy" data-page="privacy">Privacy Policy</a>, community giveaways, or content removal requests, message a staff member on the Discord server above.</p>
+            </section>
+
+            <a class="policy-back-link" href="/" data-page="home">← Back to the wiki</a>
+        </article>
+    `;
+}
+
+function renderDisclaimer() {
+    return `
+        <article class="policy-page">
+            <header class="policy-header">
+                <p class="policy-eyebrow">SITE INFO</p>
+                <h1>Disclaimer</h1>
+            </header>
+
+            <section class="policy-section">
+                <h2>Unofficial fan site</h2>
+                <p>Wanted Wiki is an unofficial community reference site for the Roblox game Wanted. It is not affiliated with, endorsed by, or sponsored by Roblox Corporation or DevvGames.</p>
+            </section>
+
+            <section class="policy-section">
+                <h2>Game names and assets</h2>
+                <p>Game names, trademarks, logos, and in-game content referenced on this site belong to their respective owners. Information is provided for player reference only.</p>
+            </section>
+
+            <section class="policy-section">
+                <h2>Accuracy</h2>
+                <p>Wanted is updated regularly, so prices, stats, mission rewards, spawn locations, and promo codes listed here may differ from the live game. Always check in-game before spending cash or Robux.</p>
+            </section>
+
+            <a class="policy-back-link" href="/" data-page="home">← Back to the wiki</a>
+        </article>
+    `;
+}

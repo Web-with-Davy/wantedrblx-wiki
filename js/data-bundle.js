@@ -185,6 +185,20 @@ window.VAULTS_DATA = [
         ]
       },
       {
+        title: 'Which gun crates save the most cash',
+        paragraphs: [
+          'Some gun crates are only worth a quick stop early on, while others save far more than their listed weapon price. Based on the wiki records, the ARX-160 is listed at $2,500,000 and its crate sits behind the Bayview Laundromat next to Ofy\'s Value Pawn on a 2-hour cooldown. The AWM ($2,500,000) is on top of the construction crane near Oasis Bank on a 5-day cooldown, the M4A1 ($750,000) is in Harris Airport\'s baggage area on a 5-day cooldown, and the RPG-7 ($725,000) is inside Fort Emberreach\'s tower on a 5-day cooldown.',
+          'By comparison, the Uzi ($6,500), UMP 45 ($9,000), and Model 870 ($5,000) crates are cheap enough to buy outright once you have finished a couple of missions. Use the gun crates page to check current cooldowns and exact spawn notes before making a trip.'
+        ]
+      },
+      {
+        title: 'Car upgrade prices depend on class',
+        paragraphs: [
+          'Upgrading a starter car and upgrading a Sport car are very different costs. For a Muscle car, the Race engine is listed at $80,000 (+3.9% top speed, +0.9% acceleration), Race transmission at $100,000 (+2.5% acceleration), and Heavy armor at $40,000. On a Sport car, the Race engine jumps to $400,000 (+10.6% top speed, +2.2% acceleration), Race transmission to $500,000 (+5.8% acceleration), and Heavy armor to $200,000.',
+          'Check the upgrade price before buying parts for a mid-tier car—on some classes, saving for a faster stock vehicle makes more sense than maxing out an older one.'
+        ]
+      },
+      {
         title: 'Help keep the records useful',
         steps: [
           'Name the catalog entry and the exact stat or detail that needs correction.',

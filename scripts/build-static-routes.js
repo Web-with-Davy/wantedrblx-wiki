@@ -113,10 +113,32 @@ const routes = [
     dataKey: 'events', guideKey: 'events', related: ['items', 'promo-codes', 'missions']
   },
   {
+    path: 'about', title: 'About - Wanted Wiki',
+    description: 'Who maintains Wanted Wiki and how game data is collected and updated.',
+    intro: 'Wanted Wiki is an independent, fan-run reference site for the Roblox game Wanted.',
+    policyRenderer: 'renderAbout',
+    related: ['contact', 'disclaimer', 'privacy']
+  },
+  {
+    path: 'contact', title: 'Contact - Wanted Wiki',
+    description: 'How to contact the Wanted Wiki team or report outdated game stats.',
+    intro: 'How to reach the Wanted Wiki team, report outdated stats, or ask about site policies.',
+    policyRenderer: 'renderContact',
+    related: ['about', 'disclaimer', 'privacy']
+  },
+  {
+    path: 'disclaimer', title: 'Disclaimer - Wanted Wiki',
+    description: 'Unofficial fan wiki disclaimer for Wanted Wiki.',
+    intro: 'Wanted Wiki is an unofficial fan reference site not affiliated with Roblox or DevvGames.',
+    policyRenderer: 'renderDisclaimer',
+    related: ['about', 'contact', 'privacy']
+  },
+  {
     path: 'privacy', title: 'Privacy Policy - Wanted Wiki',
     description: 'Read the Wanted Wiki privacy policy covering advertising, cookies, local storage and third-party services.',
     intro: 'Read how Wanted Wiki handles advertising, cookies, browser storage and third-party services.',
-    related: ['']
+    policyRenderer: 'renderPrivacy',
+    related: ['about', 'contact', 'disclaimer']
   }
 ];
 
@@ -221,14 +243,7 @@ function replaceStaticHero(html, content) {
 
 function hasIndexableItemContent(item) {
   const description = String(item.d || '').trim();
-  if (description.length >= 60 && !/^(unknown|\?|tbd|coming soon)$/i.test(description)) return true;
-
-  const usefulStats = Object.values(item.s || {}).filter(value => {
-    if (!['string', 'number'].includes(typeof value)) return false;
-    const text = String(value).trim();
-    return text && !/^(\?|\? - \?|unknown|nowhere|tbd|coming soon)$/i.test(text);
-  });
-  return usefulStats.length >= 3;
+  return description.length >= 60 && !/^(unknown|\?|tbd|coming soon)$/i.test(description);
 }
 
 function makeItemStaticContent(category, item) {
@@ -280,7 +295,15 @@ function buildItemRoute(template, category, id, item) {
   return html;
 }
 
-function buildRoute(template, route, itemData, bundleData = {}) {
+function loadPolicyRenderers() {
+  const policyPath = path.join(root, 'js', 'tabs', 'privacy.js');
+  if (!fs.existsSync(policyPath)) return {};
+  const context = {};
+  vm.runInNewContext(fs.readFileSync(policyPath, 'utf8'), context);
+  return context;
+}
+
+function buildRoute(template, route, itemData, bundleData = {}, policyRenderers = {}) {
   const routeUrl = `/${route.path}/`;
   const title = route.title;
   const description = route.description;
@@ -305,11 +328,16 @@ function buildRoute(template, route, itemData, bundleData = {}) {
   const routeSections = makeRouteSections(route);
   const categoryGuide = makeCategoryGuides(route);
   const catalogDirectory = makeCatalogDirectory(route, itemData, bundleData);
-  const staticContent = route.path === 'creator-program'
-    ? `<article class="creator-program-page"><header class="creator-program-header"><h1>${escapeHtml(title.split(' - ')[0])}</h1><p>${escapeHtml(route.intro)}</p></header>${routeSections}<footer class="creator-program-action"><p>Already verified by the official Wanted community?</p><a class="creator-program-discord" href="https://discord.gg/3NqFCz5sRx" target="_blank" rel="noopener">Open Wanted Wiki Discord</a></footer></article>`
-    : route.path === 'promo-codes'
-      ? `<section class="route-intro">${catalogDirectory}${categoryGuide}</section>`
-      : `<section class="route-intro">\n          <p>WANTED WIKI REFERENCE</p>\n          <h1>${escapeHtml(title.split(' - ')[0])}</h1>\n          <p>${escapeHtml(route.intro)}</p>${catalogDirectory}${routeSections}${categoryGuide}\n          <nav aria-label="Related wiki guides">\n            ${relatedLinks}\n          </nav>\n        </section>`;
+  const policyHtml = route.policyRenderer && typeof policyRenderers[route.policyRenderer] === 'function'
+    ? policyRenderers[route.policyRenderer]()
+    : null;
+  const staticContent = policyHtml
+    ? policyHtml
+    : route.path === 'creator-program'
+      ? `<article class="creator-program-page"><header class="creator-program-header"><h1>${escapeHtml(title.split(' - ')[0])}</h1><p>${escapeHtml(route.intro)}</p></header>${routeSections}<footer class="creator-program-action"><p>Already verified by the official Wanted community?</p><a class="creator-program-discord" href="https://discord.gg/3NqFCz5sRx" target="_blank" rel="noopener">Open Wanted Wiki Discord</a></footer></article>`
+      : route.path === 'promo-codes'
+        ? `<section class="route-intro">${catalogDirectory}${categoryGuide}</section>`
+        : `<section class="route-intro">\n          <p>WANTED WIKI REFERENCE</p>\n          <h1>${escapeHtml(title.split(' - ')[0])}</h1>\n          <p>${escapeHtml(route.intro)}</p>${catalogDirectory}${routeSections}${categoryGuide}\n          <nav aria-label="Related wiki guides">\n            ${relatedLinks}\n          </nav>\n        </section>`;
   html = replaceStaticHero(html, staticContent);
 
   html = html.replace(/(href|src)="\/([^\"]*)"/g, (_match, attribute, target) =>
@@ -329,10 +357,11 @@ function run() {
     const loadBundle = new Function('window', fs.readFileSync(bundlePath, 'utf8'));
     loadBundle(bundleWindow);
   }
+  const policyRenderers = loadPolicyRenderers();
   for (const route of routes) {
     const outputDir = path.join(root, route.path);
     fs.mkdirSync(outputDir, { recursive: true });
-    fs.writeFileSync(path.join(outputDir, 'index.html'), buildRoute(template, route, itemData, bundleWindow), 'utf8');
+    fs.writeFileSync(path.join(outputDir, 'index.html'), buildRoute(template, route, itemData, bundleWindow, policyRenderers), 'utf8');
   }
   let itemPages = 0;
   for (const [category, categoryItems] of Object.entries(itemData)) {
