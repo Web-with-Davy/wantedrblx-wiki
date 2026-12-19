@@ -23,8 +23,8 @@
             }
         })();
     </script>
-    <meta name="app-version" content="20261219-115500">
-    <script>window.__WANTED_VERSION = '20261219-115500';</script>
+    <meta name="app-version" content="20261219-115959">
+    <script>window.__WANTED_VERSION = '20261219-115959';</script>
 
     <!-- Resource hints for faster connections -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -128,38 +128,38 @@
     </script>
 
     <!-- Critical CSS: only what's needed for above-the-fold render -->
-    <link rel="stylesheet" href="css/base.css?v=20261219-115500">
-    <link rel="stylesheet" href="css/layout.css?v=20261219-115500">
-    <link rel="stylesheet" href="css/controls.css?v=20261219-115500">
-    <link rel="stylesheet" href="css/cards.css?v=20261219-115500">
-    <link rel="stylesheet" href="css/dropdown.css?v=20261219-115500">
-    <link rel="stylesheet" href="css/home.css?v=20261219-115500">
-    <link rel="stylesheet" href="css/features/settings.css?v=20261219-115500">
-    <link rel="stylesheet" href="css/features/wiki-ux.css?v=20261219-115500">
+    <link rel="stylesheet" href="css/base.css?v=20261219-115959">
+    <link rel="stylesheet" href="css/layout.css?v=20261219-115959">
+    <link rel="stylesheet" href="css/controls.css?v=20261219-115959">
+    <link rel="stylesheet" href="css/cards.css?v=20261219-115959">
+    <link rel="stylesheet" href="css/dropdown.css?v=20261219-115959">
+    <link rel="stylesheet" href="css/home.css?v=20261219-115959">
+    <link rel="stylesheet" href="css/features/settings.css?v=20261219-115959">
+    <link rel="stylesheet" href="css/features/wiki-ux.css?v=20261219-115959">
 
     <!-- Non-critical CSS: loaded asynchronously to unblock render -->
-    <link rel="stylesheet" href="css/features/garage.css?v=20261219-115500" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="css/features/tutorial.css?v=20261219-115500" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="css/val-cards.css?v=20261219-115500" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="css/map.css?v=20261219-115500" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="css/item-page.css?v=20261219-115500" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="css/events/4th-of-july.css?v=20261219-115500" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="css/features/frutiger-aero.css?v=20261219-115500">
-    <link rel="stylesheet" href="css/features/christmas.css?v=20261219-115500">
-    <link rel="stylesheet" href="css/features/ux-polish.css?v=20261219-115500">
+    <link rel="stylesheet" href="css/features/garage.css?v=20261219-115959" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/features/tutorial.css?v=20261219-115959" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/val-cards.css?v=20261219-115959" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/map.css?v=20261219-115959" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/item-page.css?v=20261219-115959" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/events/4th-of-july.css?v=20261219-115959" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/features/frutiger-aero.css?v=20261219-115959">
+    <link rel="stylesheet" href="css/features/christmas.css?v=20261219-115959">
+    <link rel="stylesheet" href="css/features/ux-polish.css?v=20261219-115959">
     <!-- Fallback for browsers that don't support onload on link -->
     <noscript>
-        <link rel="stylesheet" href="css/features/garage.css?v=20261219-115500">
-        <link rel="stylesheet" href="css/features/settings.css?v=20261219-115500">
-        <link rel="stylesheet" href="css/features/tutorial.css?v=20261219-115500">
-        <link rel="stylesheet" href="css/val-cards.css?v=20261219-115500">
-        <link rel="stylesheet" href="css/map.css?v=20261219-115500">
-        <link rel="stylesheet" href="css/item-page.css?v=20261219-115500">
-        <link rel="stylesheet" href="css/events/4th-of-july.css?v=20261219-115500">
+        <link rel="stylesheet" href="css/features/garage.css?v=20261219-115959">
+        <link rel="stylesheet" href="css/features/settings.css?v=20261219-115959">
+        <link rel="stylesheet" href="css/features/tutorial.css?v=20261219-115959">
+        <link rel="stylesheet" href="css/val-cards.css?v=20261219-115959">
+        <link rel="stylesheet" href="css/map.css?v=20261219-115959">
+        <link rel="stylesheet" href="css/item-page.css?v=20261219-115959">
+        <link rel="stylesheet" href="css/events/4th-of-july.css?v=20261219-115959">
     </noscript>
 
     <script>
-        if (localStorage.getItem("skipGarageIntro") === "true") {
+        if (localStorage.getItem("skipGarageIntro") !== "false") {
             const style = document.createElement('style');
             style.textContent = '#garage-intro { display: none !important; }';
             document.head.appendChild(style);
@@ -395,7 +395,7 @@
                 <div class="setting-item setting-item-toggle">
                     <button id="intro-toggle" class="intro-toggle setting-toggle-btn" title="Toggle Intro">
                         <span class="toggle-icon">🚪</span>
-                        <span class="toggle-text"><span>Intro</span>: <span id="intro-status">ON</span></span>
+                        <span class="toggle-text"><span>Intro</span>: <span id="intro-status">OFF</span></span>
                     </button>
                 </div>
             </div>
@@ -417,14 +417,14 @@
       <li><a href="item/weapons/ak-47/">AK-47</a>: A very powerful rifle, but it lacks speed Category: Heavy · Price: 90000 · ammo: 30/300 · ammoPrice: $4500 for 30 · damage: Head-10/Torso-8/Limbs-8 · firerate: 750 · reload: 2 · accuracy: ±1.50m @ 50m</li>
       <li><a href="item/weapons/aks-74u/">AKS-74U</a>: Good for beginers Category: Medium · Price: 15000 · ammo: 30/240 · ammoPrice: $150 for 30 · damage: Head-8/Torso-6/Limbs-6 · firerate: 800 · reload: 3 · accuracy: ±1.70m @ 50m</li>
       <li><a href="item/weapons/arx-160/">ARX-160</a>: A very fast rifle Category: Medium · Price: 2500000 · ammo: 30/300 · ammoPrice: $450 for 30 · damage: Head-9/Torso-8/Limbs-7 · firerate: 1200 · reload: 3 · accuracy: ±1.10m @ 50m</li>
-      <li><a href="item/weapons/aug-a1/">AUG A1</a>: SUCKS, VERY BAD GUN Category: Heavy · Price: 25000 · ammo: 30/270 · ammoPrice: $450 for 30 · damage: Head-8/Torso-7/Limbs-6 · firerate: 681 · reload: 3 · accuracy: ±0.90m @ 50m</li>
+      <li><a href="item/weapons/aug-a1/">AUG A1</a>: Budget Heavy rifle with 30-round magazines and lower damage than higher-tier rifles. Category: Heavy · Price: 25000 · ammo: 30/270 · ammoPrice: $450 for 30 · damage: Head-8/Torso-7/Limbs-6 · firerate: 681 · reload: 3 · accuracy: ±0.90m @ 50m</li>
       <li><a href="item/weapons/awm/">AWM</a>: The AWM is a bolt-action sniper rifle renowned for its exceptional range and high damage output, making it a favorite among long-distance marksmen. Category: Heavy · Price: 2500000 · ammo: 5/40 · ammoPrice: $750 for 5 · damage: Head-150/Torso-65/Limbs-50 · firerate: 30 · reload: 3.5 · accuracy: ±0.40m @ 50m</li>
       <li><a href="item/weapons/ballistic-shield/">Ballistic Shield</a>: Shield that can block bullets Category: Equipment · Obtaining: Police Level 2 · Price: 10000</li>
       <li><a href="item/weapons/barrett-m82/">Barrett M82</a>: A legendary sniper that can one-shot anyone with a headshot Category: Heavy · Obtaining: Airdrop · Price: Un-Buyable · ammo: 5/30 · ammoPrice: $1000 for 5 · damage: Head-150/Torso-80/Limbs-80 · firerate: 30 · reload: 3.5 · accuracy: ±0.40m @ 50m</li>
       <li><a href="item/weapons/benelli-m1014/">Benelli M1014</a>: Too beginner friendly, too annoying Category: Medium · Price: 45000 · ammo: 30/270 · ammoPrice: $120 for 6 · pellets: 8 · damage: Head-5/Torso-4/Limbs-3 · firerate: 230 · reload: 0.8 · accuracy: ±3.50m @ 25m</li>
       <li><a href="item/weapons/c4/">C4</a>: Explosive used for destroying vault doors Category: Explosives · Price: 3000 · ammo: 1/10 · ammoPrice: $250 for 1 · damage: 35 · firerate: 0 · reload: 0 · accuracy: 0</li>
       <li><a href="item/weapons/deagle/">Deagle</a>: A powerful pistol with high damage and recoil Category: Light · Obtaining: Syndicate Level 3 · Price: 100000 · ammo: 8/160 · ammoPrice: $80 for 8 · damage: Head-40/Torso-25/Limbs-20 · firerate: 200 · reload: 3 · accuracy: ±0.70m @ 25m</li>
-      <li><a href="item/weapons/flamethrower/">Flamethrower</a>: It is not that good, but it can be used to burn mutants. Category: Heavy · Price: Un-Buyable · ammo: 500/1500 · ammoPrice: $2500 for 500 · damage: Head-9/Torso-9/Limbs-9 · firerate: 750 · reload: 5 · accuracy: ±4.40m @ 50m</li>
+      <li><a href="item/weapons/flamethrower/">Flamethrower</a>: Halloween event Heavy weapon with 500-round capacity, mainly used against mutants. Category: Heavy · Price: Un-Buyable · ammo: 500/1500 · ammoPrice: $2500 for 500 · damage: Head-9/Torso-9/Limbs-9 · firerate: 750 · reload: 5 · accuracy: ±4.40m @ 50m</li>
       <li><a href="item/weapons/flashbang/">Flashbang</a>: A throwable grenade that creates a bright flash of light and a loud noise, temporarily blinding and deafening anyone nearby. Category: Explosives · Obtaining: Police Level 3 · Price: 50000 · ammo: 1/2 · ammoPrice: 1500 for 1 · damage: Head-0/Torso-0/Limbs-0 · firerate: 0 · reload: 0 · accuracy: 0</li>
       <li><a href="item/weapons/fn-fal/">FN FAL</a>: The FN FAL is a heavy-hitting automatic rifle with excellent range and damage, making it a favorite for mid-to-long range engagements. It features moderate recoil and a solid magazine capacity, balancing power with control. Category: Heavy · Obtaining: Syndicate Level 4 · Price: 400000 · ammo: 20/280 · ammoPrice: $200 for 20 · damage: Head-14/Torso-10/Limbs-9 · firerate: 705 · reload: 2.5 · accuracy: ±1.10m @ 50m</li>
       <li><a href="item/weapons/glock-18c/">Glock 18c</a>: A fully automatic pistol with high fire rate Category: Light · Price: 400000 · ammo: 19/285 · ammoPrice: $380 for 19 · damage: 11-9-8 · firerate: 750 · reload: 3 · accuracy: ±0.50m @ 25m</li>
@@ -440,16 +440,16 @@
       <li><a href="item/weapons/light-carbine/">Light Carbine</a>: A beginner friendly rifle Category: Light · Price: 2500 · ammo: 15/150 · ammoPrice: $75 for 15 · damage: Head-9/Torso-8/Limb-7 · firerate: 545 · reload: 1.6 · accuracy: ±1.10m @ 50m</li>
       <li><a href="item/weapons/m249-saw/">M249 SAW</a>: Overall a faster variant of the M60 Category: Heavy · Price: 5000000 · ammo: 100/800 · ammoPrice: $1000 for 100 · damage: Head-15/Torso-11/Limbs-9 · firerate: 895 · reload: 5 · accuracy: ±4.40m @ 50m</li>
       <li><a href="item/weapons/m4a1/">M4A1</a>: The M4A1 is a lightweight and versatile carbine known for its high rate of fire and low recoil. It’s a perfect all-rounder for players who need a reliable weapon in close-quarters combat and mid-range engagements. Category: Heavy · Price: 750000 · ammo: 30/420 · ammoPrice: $600 for 30 · damage: Head-11/Torso-9/Limbs-8 · firerate: 1000 · reload: 2 · accuracy: ±0.90m @ 50m</li>
-      <li><a href="item/weapons/m60/">M60</a>: Most used gun in the game, very OP Category: Heavy · Price: 6400000 · ammo: 100/800 · ammoPrice: $1000 for 100 · damage: Head-15/Torso-11/Limbs-9 · firerate: 750 · reload: 5 · accuracy: ±5.30m @ 50m</li>
+      <li><a href="item/weapons/m60/">M60</a>: High-capacity Heavy LMG with 100-round magazines and a 5-second reload. Category: Heavy · Price: 6400000 · ammo: 100/800 · ammoPrice: $1000 for 100 · damage: Head-15/Torso-11/Limbs-9 · firerate: 750 · reload: 5 · accuracy: ±5.30m @ 50m</li>
       <li><a href="item/weapons/m67/">M67</a>: A throwable grenade that explodes after a few seconds Category: Explosives · Price: 50000 · ammo: 1/3 · ammoPrice: $1500 for 1 · damage: Head-100/Torso-100/Limbs-100 · firerate: 0 · reload: 0 · accuracy: 0</li>
       <li><a href="item/weapons/m9/">M9</a>: A beginner friendly pistol Category: Light · Price: 250 · ammo: 15/300 · ammoPrice: $150 for 15 · damage: Head-14/Torso-10/Limbs-8 · firerate: 400 · reload: 2.5 · accuracy: ±0.40m @ 25m</li>
-      <li><a href="item/weapons/model-870/">Model 870</a>: It is a shotgun, but a very bad and boring gun. Category: Medium · Price: 5000 · ammo: 4/80 · ammoPrice: $60 for 4 · pellets: 7 · damage: Head-7/Torso-6/Limbs-4 · firerate: 66 · reload: 0.8 · accuracy: ±3.50m @ 25m</li>
+      <li><a href="item/weapons/model-870/">Model 870</a>: Early 4-round pump shotgun firing 7 pellets per shot. Category: Medium · Price: 5000 · ammo: 4/80 · ammoPrice: $60 for 4 · pellets: 7 · damage: Head-7/Torso-6/Limbs-4 · firerate: 66 · reload: 0.8 · accuracy: ±3.50m @ 25m</li>
       <li><a href="item/weapons/mp5k/">MP5K</a>: A very fast SMG with good damage Category: Medium · Obtaining: Daily Rewards Day 4 · Price: Un-Buyable · ammo: 30/240 · ammoPrice: $150 for 30 · damage: Head-7/Torso-6/Limbs-5 · firerate: 967 · reload: 2 · accuracy: ±1.50m @ 50m</li>
       <li><a href="item/weapons/p90/">P90</a>: The P90 is a fan favorite SMG known for its iconic bullpup design and massive 50-round magazine, allowing for sustained fire and quick reloads. Category: Medium · Obtaining: Police Level 3 · Price: 250000 · ammo: 50/700 · ammoPrice: $500 for 50 · damage: Head-9/Torso-7/Limbs-7 · firerate: 909 · reload: 3.8 · accuracy: ±0.70m @ 50m</li>
       <li><a href="item/weapons/raging-bull/">Raging Bull</a>: A semi-automatic pistol. Category: Light · Price: 100000 · ammo: 6/60 · ammoPrice: $90 for 6 · damage: Head-50/Torso-35/Limbs-25 · firerate: 142 · reload: 4.7 · accuracy: ±0.70m @ 25m</li>
       <li><a href="item/weapons/raygun/">Raygun</a>: Powerful against mutants, but not so much against players. Category: Light · Obtaining: Halloween Event · Price: Un-Buyable · ammo: 10/200 · ammoPrice: $50 for 10 · damage: Head-25/Torso-25/Limbs-25 · firerate: 193 · reload: 3.8 · accuracy: ±0.30m @ 25m</li>
       <li><a href="item/weapons/rpg-7/">RPG-7</a>: A rocket launcher that shoots rockets Category: Explosives · Price: 725000 · ammo: 1/6 · ammoPrice: $1000 for 1 · damage: 80 · firerate: 8 · reload: 7 · accuracy: ±12.20m @ 200m</li>
-      <li><a href="item/weapons/sawn-off/">Sawn Off</a>: You will not do much with this one. Category: Light · Price: 800 · ammo: 2/30 · ammoPrice: $20 for 2 · pellets: 8 · damage: Head-7/Torso-6/Limbs-4 · firerate: 193 · reload: 3.8 · accuracy: ±18.20m @ 25m</li>
+      <li><a href="item/weapons/sawn-off/">Sawn Off</a>: Cheap 2-round close-range shotgun firing 8 pellets with wide spread. Category: Light · Price: 800 · ammo: 2/30 · ammoPrice: $20 for 2 · pellets: 8 · damage: Head-7/Torso-6/Limbs-4 · firerate: 193 · reload: 3.8 · accuracy: ±18.20m @ 25m</li>
       <li><a href="item/weapons/skorpion/">Skorpion</a>: It is an average gun: not too good, not too bad. Category: Light · Price: 25000 · ammo: 20/220 · ammoPrice: $200 for 20 · damage: Head-9/Torso-8/Limbs-6 · firerate: 1200 · reload: 2 · accuracy: ±0.70m @ 25m</li>
       <li><a href="item/weapons/spas-12/">SPAS-12</a>: It is somehow more expensive than the Benelli and weaker than the Benelli. Category: Medium · Price: 2000000 · ammo: 6/90 · ammoPrice: $360 for 6 · pellets: 8 · damage: Head-7/Torso-5/Limbs-4 · firerate: 200 · reload: 0.8 · accuracy: ±3.50m @ 25m</li>
       <li><a href="item/weapons/svd/">SVD</a>: The SVD is a semi-automatic sniper rifle that balances power and rate of fire, making it effective for both aggressive and defensive playstyles. Category: Heavy · Price: 5000000 · ammo: 10/110 · ammoPrice: $600 for 10 · damage: Head-90/Torso-45/Limbs-45 · firerate: 150 · reload: 4 · accuracy: ±0.40m @ 50m</li>
@@ -477,6 +477,7 @@
 
     <footer class="site-footer">
         <span>WANTED WIKI</span>
+        <a href="guides">Guides</a>
         <a href="about" data-page="about">About</a>
         <a href="contact" data-page="contact">Contact</a>
         <a href="disclaimer" data-page="disclaimer">Disclaimer</a>
@@ -521,33 +522,33 @@
     <audio id="sfx-load" src="sounds/load.aac" preload="metadata"></audio>
 
     <!-- Core: loader must come before data-bundle and registries -->
-    <script defer src="js/core/update-check.js?v=20261219-115500"></script>
-    <script defer src="js/features/rain-bg.js?v=20261219-115500"></script>
-    <script defer src="js/core/config.js?v=20261219-115500"></script>
-    <script defer src="js/core/loader.js?v=20261219-115500"></script>
+    <script defer src="js/core/update-check.js?v=20261219-115959"></script>
+    <script defer src="js/features/rain-bg.js?v=20261219-115959"></script>
+    <script defer src="js/core/config.js?v=20261219-115959"></script>
+    <script defer src="js/core/loader.js?v=20261219-115959"></script>
 
     <!-- Data bundle: all data files merged into 1 request.
          Sets window.__WANTED_DATA_BUNDLED = true so registry scripts skip loadScripts() for data files.
          Re-run ./build-bundle.sh whenever data files are added or changed. -->
-    <script defer src="js/data-bundles/weapons.js?v=20261219-115500"></script>
+    <script defer src="js/data-bundles/weapons.js?v=20261219-115959"></script>
 
     <!-- Registry scripts: use data variables from data-bundle.js; loadScripts() for js/data/ is skipped -->
-    <script defer src="js/registry/atms.js?v=20261219-115500"></script>
-    <script defer src="js/registry/contributors.js?v=20261219-115500"></script>
-    <script defer src="js/registry/events.js?v=20261219-115500"></script>
-    <script defer src="js/registry/gun-crates.js?v=20261219-115500"></script>
-    <script defer src="js/registry/items.js?v=20261219-115500"></script>
-    <script defer src="js/registry/missions.js?v=20261219-115500"></script>
-    <script defer src="js/registry/npcs.js?v=20261219-115500"></script>
-    <script defer src="js/registry/promo-codes.js?v=20261219-115500"></script>
-    <script defer src="js/registry/store.js?v=20261219-115500"></script>
-    <script defer src="js/registry/valuables.js?v=20261219-115500"></script>
-    <script defer src="js/registry/vehicles.js?v=20261219-115500"></script>
-    <script defer src="js/registry/youtubers.js?v=20261219-115500"></script>
-    <script defer src="js/registry/weapons.js?v=20261219-115500"></script>
+    <script defer src="js/registry/atms.js?v=20261219-115959"></script>
+    <script defer src="js/registry/contributors.js?v=20261219-115959"></script>
+    <script defer src="js/registry/events.js?v=20261219-115959"></script>
+    <script defer src="js/registry/gun-crates.js?v=20261219-115959"></script>
+    <script defer src="js/registry/items.js?v=20261219-115959"></script>
+    <script defer src="js/registry/missions.js?v=20261219-115959"></script>
+    <script defer src="js/registry/npcs.js?v=20261219-115959"></script>
+    <script defer src="js/registry/promo-codes.js?v=20261219-115959"></script>
+    <script defer src="js/registry/store.js?v=20261219-115959"></script>
+    <script defer src="js/registry/valuables.js?v=20261219-115959"></script>
+    <script defer src="js/registry/vehicles.js?v=20261219-115959"></script>
+    <script defer src="js/registry/youtubers.js?v=20261219-115959"></script>
+    <script defer src="js/registry/weapons.js?v=20261219-115959"></script>
 
-    <script defer src="js/features/wiki-ux.js?v=20261219-115500"></script>
-    <script defer src="js/core/bootstrap.js?v=20261219-115500"></script>
+    <script defer src="js/features/wiki-ux.js?v=20261219-115959"></script>
+    <script defer src="js/core/bootstrap.js?v=20261219-115959"></script>
 
 
 </body>

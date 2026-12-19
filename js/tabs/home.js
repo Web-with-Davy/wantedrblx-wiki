@@ -439,10 +439,10 @@ function renderHome() {
                     <div class="hero-logo-container">
                         <img src="${assetUrl('images/logo.webp')}" alt="WANTED Logo" class="hero-logo" width="1066" height="852">
                     </div>
-                    <p class="hero-title">WANTED WIKI</p>
+                    <h1 class="hero-title">WANTED WIKI</h1>
                     <p class="hero-text">
-                        Welcome to the ultimate <strong>Wanted Wiki</strong>.<br>Here we document all information about the Roblox game Wanted.<br><br>
-                        <em>Note: This wiki is community-managed and is not affiliated with Roblox, the game Wanted, or DevvGames.</em>
+                        Community reference for the Roblox game <strong>Wanted</strong>: weapon and vehicle stats, upgrade costs, mission rewards, gun crates, active promo codes, and comparison guides.<br><br>
+                        <em>Unofficial fan wiki, not affiliated with Roblox or DevvGames.</em>
                     </p>
 
                 </div>
@@ -476,6 +476,7 @@ function renderHome() {
                             ${makeCatCard('NPCs', '👥', 'NPCs and their dialogues.', 'npcs', '')}
                             ${makeCatCard('MISSIONS', '📋', 'Info on missions and how to complete them.', 'missions', 'images/missions/bank-heist.webp')}
                             ${makeCatCard('EVENTS', '🌍', 'Info on festive game events.', 'events', '')}
+                            <a href="/guides/" class="home-category-card"><div class="cat-content"><div class="cat-header"><h3 class="cat-title">GUIDES</h3><span class="cat-icon" aria-hidden="true">📘</span></div><p class="cat-desc">Budget vehicles, upgrade costs, crates and weapon tables.</p></div></a>
                             ${makeCatCard('TIPS AND TRICKS', '💡', 'Practical comparisons and game guides.', 'tips-and-tricks', '')}
                         </div>
                     </div>

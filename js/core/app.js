@@ -512,8 +512,7 @@ function initApp() {
     const introToggle = document.getElementById("intro-toggle");
     const introStatus = document.getElementById("intro-status");
     if (introToggle && introStatus) {
-        const isSkipped = localStorage.getItem("skipGarageIntro") === "true";
-        const isOn = !isSkipped;
+        const isOn = localStorage.getItem("skipGarageIntro") === "false";
 
         if (isOn) introToggle.classList.add("active");
         introStatus.textContent = isOn ? 'ON' : 'OFF';

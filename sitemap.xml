@@ -61,6 +61,31 @@
         <priority>0.9</priority>
     </url>
     <url>
+        <loc>https://wantedrblx.com/guides/</loc>
+        <changefreq>weekly</changefreq>
+        <priority>0.9</priority>
+    </url>
+    <url>
+        <loc>https://wantedrblx.com/guides/starter-vehicles/</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://wantedrblx.com/guides/car-upgrade-costs/</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://wantedrblx.com/guides/gun-crates-vs-buying/</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
+        <loc>https://wantedrblx.com/guides/weapons-by-price/</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.8</priority>
+    </url>
+    <url>
         <loc>https://wantedrblx.com/tips-and-tricks/</loc>
         <changefreq>monthly</changefreq>
         <priority>0.8</priority>
@@ -101,7 +126,17 @@
         <priority>0.6</priority>
     </url>
     <url>
+        <loc>https://wantedrblx.com/item/weapons/aug-a1/</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
         <loc>https://wantedrblx.com/item/weapons/awm/</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://wantedrblx.com/item/weapons/flamethrower/</loc>
         <changefreq>monthly</changefreq>
         <priority>0.6</priority>
     </url>
@@ -116,7 +151,17 @@
         <priority>0.6</priority>
     </url>
     <url>
+        <loc>https://wantedrblx.com/item/weapons/m60/</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
         <loc>https://wantedrblx.com/item/weapons/svd/</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://wantedrblx.com/item/weapons/sawn-off/</loc>
         <changefreq>monthly</changefreq>
         <priority>0.6</priority>
     </url>

@@ -2,7 +2,7 @@ window.WEAPON_MODEL_870 = [
   {
     name: "Model 870",
     category: "Medium",
-    description: "It is a shotgun, but a very bad and boring gun.",
+    description: "Early 4-round pump shotgun firing 7 pellets per shot.",
     price: { buy: 5000, reBuy: 500, sell: 150 },
     stats: { ammo: "4/80", ammoPrice: "$60 for 4", pellets: 7, damage: "Head-7/Torso-6/Limbs-4", firerate: 66, reload: 0.8, accuracy: "±3.50m @ 25m" },
     attachments: {

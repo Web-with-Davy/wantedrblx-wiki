@@ -210,7 +210,7 @@ window.WEAPON_AUG_A1 = [
   {
     name: "AUG A1",
     category: "Heavy",
-    description: "SUCKS, VERY BAD GUN",
+    description: "Budget Heavy rifle with 30-round magazines and lower damage than higher-tier rifles.",
     price: { buy: 25000, reBuy: 1000, sell: 300 },
     stats: { ammo: "30/270", ammoPrice: "$450 for 30", damage: "Head-8/Torso-7/Limbs-6", firerate: 681, reload: 3, accuracy: "±0.90m @ 50m" },
     attachments: {
@@ -264,8 +264,8 @@ window.WEAPON_FLAMETHROWER = [
   {
     name: "Flamethrower",
     category: "Heavy",
-    description: "It is not that good, but it can be used to burn mutants.",
-    requirement: "Halloween Even Shop",
+    description: "Halloween event Heavy weapon with 500-round capacity, mainly used against mutants.",
+    requirement: "Halloween Event Shop",
     price: { buy: "Un-Buyable", reBuy: 6000, sell: 1800 },
     stats: { ammo: "500/1500", ammoPrice: "$2500 for 500", damage: "Head-9/Torso-9/Limbs-9", firerate: 750, reload: 5, accuracy: "±4.40m @ 50m" }
   }
@@ -352,7 +352,7 @@ window.WEAPON_M60 = [
   {
     name: "M60",
     category: "Heavy",
-    description: "Most used gun in the game, very OP",
+    description: "High-capacity Heavy LMG with 100-round magazines and a 5-second reload.",
     price: { buy: 6400000, reBuy: 10000, sell: 3000 },
     stats: { ammo: "100/800", ammoPrice: "$1000 for 100", damage: "Head-15/Torso-11/Limbs-9", firerate: 750, reload: 5, accuracy: "±5.30m @ 50m" },
     attachments: {
@@ -480,7 +480,7 @@ window.WEAPON_RAYGUN = [
     category: "Light",
     description: "Powerful against mutants, but not so much against players.",
     obtaining: "Halloween Event",
-    requirement: "Halloween Even Shop",
+    requirement: "Halloween Event Shop",
     price: { buy: "Un-Buyable", reBuy: 2500, sell: 750 },
     stats: { ammo: "10/200", ammoPrice: "$50 for 10", damage: "Head-25/Torso-25/Limbs-25", firerate: 193, reload: 3.8, accuracy: "±0.30m @ 25m" }
   }
@@ -492,7 +492,7 @@ window.WEAPON_SAWN_OFF = [
   {
     name: "Sawn Off",
     category: "Light",
-    description: "You will not do much with this one.",
+    description: "Cheap 2-round close-range shotgun firing 8 pellets with wide spread.",
     price: { buy: 800, reBuy: 150, sell: 45 },
     stats: { ammo: "2/30", ammoPrice: "$20 for 2", pellets: 8, damage: "Head-7/Torso-6/Limbs-4", firerate: 193, reload: 3.8, accuracy: "±18.20m @ 25m" }
   }
@@ -609,7 +609,7 @@ window.WEAPON_MODEL_870 = [
   {
     name: "Model 870",
     category: "Medium",
-    description: "It is a shotgun, but a very bad and boring gun.",
+    description: "Early 4-round pump shotgun firing 7 pellets per shot.",
     price: { buy: 5000, reBuy: 500, sell: 150 },
     stats: { ammo: "4/80", ammoPrice: "$60 for 4", pellets: 7, damage: "Head-7/Torso-6/Limbs-4", firerate: 66, reload: 0.8, accuracy: "±3.50m @ 25m" },
     attachments: {

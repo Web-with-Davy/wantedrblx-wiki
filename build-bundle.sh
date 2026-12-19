@@ -81,6 +81,13 @@ if [ -f "$WIKI_DIR/scripts/build-static-routes.js" ]; then
     node "$WIKI_DIR/scripts/build-static-routes.js"
 fi
 
+# Generate standalone data-backed guide pages.
+if [ -f "$WIKI_DIR/scripts/build-guides.js" ]; then
+    echo ""
+    echo "Generating static guide pages..."
+    node "$WIKI_DIR/scripts/build-guides.js"
+fi
+
 # Update site version and sync cache-busting version tags across assets and version.json
 if [ -f "$WIKI_DIR/scripts/update-version.js" ]; then
     echo ""

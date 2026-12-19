@@ -11,7 +11,7 @@ function initGarage(onOpen) {
         return;
     }
 
-    if (localStorage.getItem("skipGarageIntro") === "true") {
+    if (localStorage.getItem("skipGarageIntro") !== "false") {
         if (garageIntro) garageIntro.remove();
         if (onOpen) onOpen(true);
         return;

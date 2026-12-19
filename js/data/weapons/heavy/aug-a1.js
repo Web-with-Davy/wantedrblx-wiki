@@ -2,7 +2,7 @@ window.WEAPON_AUG_A1 = [
   {
     name: "AUG A1",
     category: "Heavy",
-    description: "SUCKS, VERY BAD GUN",
+    description: "Budget Heavy rifle with 30-round magazines and lower damage than higher-tier rifles.",
     price: { buy: 25000, reBuy: 1000, sell: 300 },
     stats: { ammo: "30/270", ammoPrice: "$450 for 30", damage: "Head-8/Torso-7/Limbs-6", firerate: 681, reload: 3, accuracy: "±0.90m @ 50m" },
     attachments: {

@@ -2,7 +2,7 @@ window.WEAPON_M60 = [
   {
     name: "M60",
     category: "Heavy",
-    description: "Most used gun in the game, very OP",
+    description: "High-capacity Heavy LMG with 100-round magazines and a 5-second reload.",
     price: { buy: 6400000, reBuy: 10000, sell: 3000 },
     stats: { ammo: "100/800", ammoPrice: "$1000 for 100", damage: "Head-15/Torso-11/Limbs-9", firerate: 750, reload: 5, accuracy: "±5.30m @ 50m" },
     attachments: {

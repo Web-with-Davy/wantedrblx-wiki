@@ -8,6 +8,7 @@ const root = path.resolve(__dirname, '..');
 const templatePath = path.join(root, 'index.html');
 const itemDataPath = path.join(root, 'items-data.json');
 const categoryGuides = require('../js/data/category-guides.js');
+const { parseUpgradeSubcategories } = require('./build-guides.js');
 const site = 'https://wantedrblx.com';
 
 const routes = [
@@ -246,7 +247,91 @@ function hasIndexableItemContent(item) {
   return description.length >= 60 && !/^(unknown|\?|tbd|coming soon)$/i.test(description);
 }
 
-function makeItemStaticContent(category, item) {
+function stripAdContainers(html) {
+  return html.replace(/\s*<div class="wiki-ad\b[\s\S]*?<\/div>/gi, '');
+}
+
+function formatCash(num) {
+  return typeof num === 'number' && Number.isFinite(num)
+    ? `$${num.toLocaleString('en-US')}`
+    : null;
+}
+
+function makeItemContextSection(category, id, item, itemData = {}, upgradesByType = new Map()) {
+  const blocks = [];
+
+  if (category === 'gun-crates') {
+    const weaponName = String(item.s?.Contents || '').trim();
+    const weaponEntry = Object.entries(itemData.weapons || {})
+      .find(([, w]) => String(w.n || '').toLowerCase() === weaponName.toLowerCase());
+    if (weaponEntry) {
+      const [wId, w] = weaponEntry;
+      const price = formatCash(w.s?.Price);
+      const cooldown = item.s?.Cooldown ? ` on a ${item.s.Cooldown} cooldown` : '';
+      blocks.push(`<p>This crate drops the <a href="/item/weapons/${encodeURIComponent(wId)}/">${escapeHtml(w.n)}</a>${price ? `, which has a listed shop price of ${escapeHtml(price)}` : ''}${escapeHtml(cooldown)}. Compare all crates in the <a href="/guides/gun-crates-vs-buying/">Gun Crates vs Buying</a> guide.</p>`);
+    }
+  } else if (category === 'weapons') {
+    const crateEntry = Object.entries(itemData['gun-crates'] || {})
+      .find(([, c]) => String(c.s?.Contents || '').toLowerCase() === String(item.n || '').toLowerCase());
+    if (crateEntry) {
+      const [cId, c] = crateEntry;
+      const loc = c.s?.Location ? ` at ${c.s.Location}` : '';
+      const cd = c.s?.Cooldown ? ` (${c.s.Cooldown} cooldown)` : '';
+      blocks.push(`<p>Also available from the <a href="/item/gun-crates/${encodeURIComponent(cId)}/">${escapeHtml(c.n)}</a>${escapeHtml(loc)}${escapeHtml(cd)}.</p>`);
+    }
+    const cat = item.s?.Category;
+    const peers = Object.entries(itemData.weapons || {})
+      .filter(([peerId, peer]) => peerId !== id && cat && peer.s?.Category === cat)
+      .sort((a, b) => (typeof a[1].s?.Price === 'number' ? a[1].s.Price : 1e12) - (typeof b[1].s?.Price === 'number' ? b[1].s.Price : 1e12))
+      .slice(0, 4);
+    if (peers.length) {
+      blocks.push(`<h3>More ${escapeHtml(cat)} weapons</h3><ul>${peers.map(([peerId, peer]) => {
+        const p = formatCash(peer.s?.Price);
+        return `<li><a href="/item/weapons/${encodeURIComponent(peerId)}/">${escapeHtml(peer.n)}</a>${p ? ` — ${escapeHtml(p)}` : ''}</li>`;
+      }).join('')}</ul><p><a href="/guides/weapons-by-price/">Compare all weapons by price</a></p>`);
+    }
+  } else if (category === 'vehicles') {
+    const vType = item.s?.vehicleType;
+    const upgrade = vType ? upgradesByType.get(vType) : null;
+    if (upgrade) {
+      const parts = [
+        upgrade.engineRace ? `Race Engine: ${upgrade.engineRace.bonus} (${upgrade.engineRace.price})` : null,
+        upgrade.transRace ? `Race Transmission: ${upgrade.transRace.bonus} (${upgrade.transRace.price})` : null,
+        upgrade.brakesRace ? `Race Brakes: ${upgrade.brakesRace.bonus} (${upgrade.brakesRace.price})` : null,
+        upgrade.armorHeavy ? `Heavy Armor: ${upgrade.armorHeavy.bonus} (${upgrade.armorHeavy.price})` : null
+      ].filter(Boolean);
+      if (parts.length) {
+        blocks.push(`<h3>${escapeHtml(vType)} class top-tier upgrades</h3><ul>${parts.map(line => `<li>${escapeHtml(line)}</li>`).join('')}</ul><p><a href="/guides/car-upgrade-costs/">View full upgrade cost table</a></p>`);
+      }
+    }
+    const cat = item.s?.Category;
+    const peers = Object.entries(itemData.vehicles || {})
+      .filter(([peerId, peer]) => peerId !== id && cat && peer.s?.Category === cat)
+      .slice(0, 4);
+    if (peers.length) {
+      blocks.push(`<h3>Other ${escapeHtml(cat)} vehicles</h3><ul>${peers.map(([peerId, peer]) => {
+        const p = formatCash(peer.s?.Price);
+        return `<li><a href="/item/vehicles/${encodeURIComponent(peerId)}/">${escapeHtml(peer.n)}</a>${p ? ` — ${escapeHtml(p)}` : ''}</li>`;
+      }).join('')}</ul><p><a href="/guides/starter-vehicles/">Compare buyable vehicles by budget</a></p>`);
+    }
+  } else if (category === 'missions') {
+    const issuer = item.s?.['Mission Type'];
+    const peers = Object.entries(itemData.missions || {})
+      .filter(([peerId, peer]) => peerId !== id && issuer && peer.s?.['Mission Type'] === issuer)
+      .slice(0, 4);
+    if (peers.length) {
+      blocks.push(`<h3>More ${escapeHtml(issuer)} missions</h3><ul>${peers.map(([peerId, peer]) => {
+        const diff = peer.s?.Difficulty ? ` (${peer.s.Difficulty})` : '';
+        return `<li><a href="/item/missions/${encodeURIComponent(peerId)}/">${escapeHtml(peer.n)}</a>${escapeHtml(diff)}</li>`;
+      }).join('')}</ul>`);
+    }
+  }
+
+  if (!blocks.length) return '';
+  return `<section class="ip-body" aria-labelledby="item-related-title"><h2 id="item-related-title">Related wiki data</h2>${blocks.join('')}</section>`;
+}
+
+function makeItemStaticContent(category, item, contextHtml = '') {
   const categoryRoute = routes.find(route => route.path === category);
   const categoryLabel = categoryRoute ? categoryRoute.title.split(' - ')[0] : category;
   const description = String(item.d || '').trim();
@@ -261,10 +346,10 @@ function makeItemStaticContent(category, item) {
     ? `<section class="ip-body" aria-labelledby="item-details-title"><h2 id="item-details-title">Recorded details</h2><dl>${stats}</dl></section>`
     : '';
 
-  return `<article class="ip-wrap">${breadcrumbs}<header class="ip-hero sidebar-box"><div class="ip-hero-img-wrap"><img class="ip-hero-img" src="${escapeHtml(image)}" alt="${escapeHtml(item.n)}" width="320" height="320" fetchpriority="high"></div><div class="ip-hero-info"><h1 class="ip-title">${escapeHtml(item.n)}</h1></div></header><div class="ip-body">${description ? `<p>${escapeHtml(description)}</p>` : ''}</div>${details}<p class="ip-data-note">Details are community-maintained records and may change with game updates. Check current values in-game.</p></article>`;
+  return `<article class="ip-wrap">${breadcrumbs}<header class="ip-hero sidebar-box"><div class="ip-hero-img-wrap"><img class="ip-hero-img" src="${escapeHtml(image)}" alt="${escapeHtml(item.n)}" width="320" height="320" fetchpriority="high"></div><div class="ip-hero-info"><h1 class="ip-title">${escapeHtml(item.n)}</h1></div></header><div class="ip-body">${description ? `<p>${escapeHtml(description)}</p>` : ''}</div>${details}${contextHtml}<p class="ip-data-note">Details are community-maintained records and may change with game updates. Check current values in-game.</p></article>`;
 }
 
-function buildItemRoute(template, category, id, item) {
+function buildItemRoute(template, category, id, item, itemData = {}, upgradesByType = new Map()) {
   const canonical = `${site}/item/${encodeURIComponent(category)}/${encodeURIComponent(id)}/`;
   const title = `${item.n} - Wanted Wiki`;
   const stats = Object.entries(item.s || {})
@@ -275,7 +360,9 @@ function buildItemRoute(template, category, id, item) {
   const description = String(item.d || '').trim()
     || `${item.n} details for Roblox Wanted${stats.length ? `: ${stats.join('; ')}` : ''}.`;
   const image = item.i || `${site}/images/logo.webp`;
-  const robots = hasIndexableItemContent(item) ? 'index, follow' : 'noindex, follow';
+  const indexable = hasIndexableItemContent(item);
+  const robots = indexable ? 'index, follow' : 'noindex, follow';
+  const contextHtml = makeItemContextSection(category, id, item, itemData, upgradesByType);
   let html = template
     .replace('<head>', '<head>\n    <base href="../../../">')
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(title)}</title>`)
@@ -290,8 +377,9 @@ function buildItemRoute(template, category, id, item) {
   html = html.replace(/(<meta property="og:image"\s+content=")[^"]*(">)/, `$1${escapeHtml(image)}$2`);
   html = html.replace(/(<meta name="twitter:image"\s+content=")[^"]*(">)/, `$1${escapeHtml(image)}$2`);
   html = html.replace(/(<meta name="robots"\s+content=")[^"]*(">)/, `$1${robots}$2`);
-  html = replaceStaticHero(html, makeItemStaticContent(category, item));
+  html = replaceStaticHero(html, makeItemStaticContent(category, item, contextHtml));
   html = html.replace(/js\/data-bundle\.js/g, `js/data-bundles/${category}.js`);
+  if (!indexable) html = stripAdContainers(html);
   return html;
 }
 
@@ -345,6 +433,9 @@ function buildRoute(template, route, itemData, bundleData = {}, policyRenderers 
   );
   const bundleCategory = route.path === 'home' ? 'shared' : route.path;
   html = html.replace(/js\/data-bundle\.js/g, `js/data-bundles/${bundleCategory}.js`);
+  if (['privacy', 'about', 'contact', 'disclaimer', 'creator-program'].includes(route.path)) {
+    html = stripAdContainers(html);
+  }
   return html;
 }
 
@@ -363,13 +454,14 @@ function run() {
     fs.mkdirSync(outputDir, { recursive: true });
     fs.writeFileSync(path.join(outputDir, 'index.html'), buildRoute(template, route, itemData, bundleWindow, policyRenderers), 'utf8');
   }
+  const upgradesByType = new Map(parseUpgradeSubcategories().map(sc => [sc.name, sc]));
   let itemPages = 0;
   for (const [category, categoryItems] of Object.entries(itemData)) {
     for (const [id, item] of Object.entries(categoryItems)) {
       if (!/^[a-z0-9-]+$/i.test(id)) continue;
       const outputDir = path.join(root, 'item', category, id);
       fs.mkdirSync(outputDir, { recursive: true });
-      fs.writeFileSync(path.join(outputDir, 'index.html'), buildItemRoute(template, category, id, item), 'utf8');
+      fs.writeFileSync(path.join(outputDir, 'index.html'), buildItemRoute(template, category, id, item, itemData, upgradesByType), 'utf8');
       itemPages++;
     }
   }
