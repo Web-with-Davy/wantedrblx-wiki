@@ -4,7 +4,7 @@ function renderPrivacy() {
             <header class="policy-header">
                 <p class="policy-eyebrow">SITE POLICY</p>
                 <h1>Privacy Policy</h1>
-                <p class="policy-updated">Last updated: December 4, 2026</p>
+                <p class="policy-updated">Last updated: December 19, 2026</p>
             </header>
 
             <section class="policy-section">
@@ -14,8 +14,9 @@ function renderPrivacy() {
 
             <section class="policy-section">
                 <h2>Information we collect</h2>
-                <p>Wanted Wiki does not require an account and does not intentionally collect your name, email address, Roblox account details, or other direct identifiers.</p>
+                <p>Wanted Wiki does not require an account. If you choose to enter the community giveaway, we collect the Roblox username you submit and the time of your entry. Do not submit a password, email address, or other personal information.</p>
                 <p>The site stores some preferences in your browser's local storage, such as theme, layout, audio, and display settings. These settings stay on your device and are not sent to us.</p>
+                <p>Giveaway usernames are sent to our Cloudflare Worker and stored in the dedicated Cloudflare D1 database for giveaway administration. Entries are retained while they are needed to administer the giveaway and related requests. Contact the Wanted Wiki team through the Discord server below with privacy questions or requests.</p>
                 <p>Our hosting and security providers may process technical information such as IP address, browser type, requested URL, and request time to deliver and protect the site.</p>
             </section>
 
@@ -34,7 +35,7 @@ function renderPrivacy() {
 
             <section class="policy-section">
                 <h2>Children's privacy</h2>
-                <p>Roblox has a broad audience that includes minors. Wanted Wiki is a general-audience reference site and does not ask visitors to create accounts or submit personal information. We do not knowingly collect personal information from children under 13. Parents or guardians can contact us through the <a href="https://discord.gg/3NqFCz5sRx" target="_blank" rel="noopener">Wanted Wiki Discord server</a>.</p>
+                <p>Roblox has a broad audience that includes minors. The giveaway is optional. If you are under 13, ask a parent or guardian before submitting a Roblox username. Parents or guardians can contact us through the <a href="https://discord.gg/3NqFCz5sRx" target="_blank" rel="noopener">Wanted Wiki Discord server</a>.</p>
             </section>
 
             <section class="policy-section">

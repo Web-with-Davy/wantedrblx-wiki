@@ -10,6 +10,12 @@ new_sqlite_classes = ["VideoAnalytics"]
 name = "VIDEO_ANALYTICS"
 class_name = "VideoAnalytics"
 
+[[d1_databases]]
+binding = "GIVEAWAY_ENTRIES"
+database_name = "wanted-giveaway-entries"
+database_id = "c3730516-6e8c-4ff9-8fc1-6d7a8bf9b1f9"
+migrations_dir = "migrations"
+
 [[ratelimits]]
 name = "YOUTUBE_REFRESH_LIMITER"
 namespace_id = "2026110301"

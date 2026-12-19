@@ -9,7 +9,8 @@
     "js/features/garage.js",
     "js/features/search.js",
     "js/core/app.js",
-    "js/features/theme-notification.js"
+    "js/features/theme-notification.js",
+    "js/features/santa-giveaway.js"
   ];
 
   const DEFERRED_SCRIPTS = [

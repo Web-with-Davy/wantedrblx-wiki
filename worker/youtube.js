@@ -546,6 +546,64 @@ async function handleVideoClick(request, env) {
   });
 }
 
+async function handleGiveawayEntry(request, env) {
+  if (request.method !== 'POST') {
+    return withCors(new Response('Method not allowed', {
+      status: 405,
+      headers: { 'Allow': 'POST', 'Cache-Control': 'no-store' }
+    }));
+  }
+
+  const clientKey = request.headers.get('cf-connecting-ip') || 'unknown-client';
+  if (await exceedsRateLimit(env, `giveaway:${clientKey}`)) {
+    return new Response(JSON.stringify({ error: 'Rate limit exceeded' }), {
+      status: 429,
+      headers: { ...responseHeaders(), 'Retry-After': '60' }
+    });
+  }
+
+  if (!env.GIVEAWAY_ENTRIES) {
+    return new Response(JSON.stringify({ error: 'Entry storage unavailable' }), {
+      status: 503,
+      headers: responseHeaders()
+    });
+  }
+
+  let payload;
+  try {
+    payload = await request.json();
+  } catch (_) {
+    return new Response(JSON.stringify({ error: 'Invalid JSON' }), {
+      status: 400,
+      headers: responseHeaders()
+    });
+  }
+
+  const username = String(payload?.username || '').trim();
+  if (payload?.consent !== true || !/^[A-Za-z0-9][A-Za-z0-9_]{1,18}[A-Za-z0-9]$/.test(username)) {
+    return new Response(JSON.stringify({ error: 'Enter a valid Roblox username and consent to entry storage' }), {
+      status: 400,
+      headers: responseHeaders()
+    });
+  }
+
+  try {
+    await env.GIVEAWAY_ENTRIES.prepare(
+      `INSERT INTO giveaway_entries (username_normalized, username, submitted_at)
+       VALUES (?, ?, ?)
+       ON CONFLICT(username_normalized) DO NOTHING`
+    ).bind(username.toLowerCase(), username, Date.now()).run();
+  } catch (error) {
+    console.error('Giveaway entry insert failed:', error);
+    return new Response(JSON.stringify({ error: 'Entry storage unavailable' }), {
+      status: 503,
+      headers: responseHeaders()
+    });
+  }
+
+  return Response.json({ accepted: true }, { headers: responseHeaders() });
+}
+
 export class VideoAnalytics {
   constructor(state) {
     this.state = state;
@@ -644,6 +702,9 @@ export default {
 
       if (url.pathname === '/youtube/click') {
         return await handleVideoClick(request, env);
+      }
+      if (url.pathname === '/giveaway/entries') {
+        return await handleGiveawayEntry(request, env);
       }
       if (url.pathname !== '/youtube/videos') {
         return withCors(new Response('Not found', {
