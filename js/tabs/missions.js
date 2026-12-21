@@ -41,7 +41,8 @@ function renderMissions(order = "hard") {
     { type: 'Sir. B', label: "Sir. B's Missions", id: 'missions-sirb' },
     { type: 'Bert', label: "Bert's Missions", id: 'missions-bert' },
     { type: 'Easter', label: 'Easter Missions', id: 'missions-easter' },
-    { type: 'Christmas', label: 'Christmas Missions', id: 'missions-christmas' },
+    { type: 'Christmas 2025', label: 'Christmas 2025 Missions', id: 'missions-christmas-2025' },
+    { type: 'Christmas 2026', label: 'Christmas 2026 Missions', id: 'missions-christmas-2026' },
   ];
 
   const jumpLinks = categories

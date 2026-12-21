@@ -47,7 +47,7 @@ window.WEAPON_GRENADE_LAUNCHER = [
     obtaining: "Police Level 4",
     requirement: "Police LVL 30",
     price: { buy: 1200000, reBuy: 8000, sell: 2400 },
-    stats: { ammo: "1/8", ammoPrice: "Cant buy ammo", damage: "80", firerate: 13, reload: 4.5, accuracy: "±12.20m @ 200m" }
+    stats: { ammo: "1/8", ammoPrice: "Can't buy ammo", damage: "80", firerate: 13, reload: 4.5, accuracy: "±12.20m @ 200m" }
   }
 ];
 
@@ -519,7 +519,7 @@ window.WEAPON_UZI = [
   {
     name: "Uzi",
     category: "Light",
-    description: "Very annoying to go against",
+    description: "High fire rate Light SMG (1,500 RPM) with 25-round magazines.",
     price: { buy: 6500, reBuy: 500, sell: 150 },
     stats: { ammo: "25/250", ammoPrice: "$250 for 25", damage: "Head-7/Torso-6/Limbs-5", firerate: 1500, reload: 2.2, accuracy: "±0.90m @ 50m" },
     attachments: {
@@ -535,12 +535,12 @@ window.WEAPON_AKS_74U = [
   {
     name: "AKS-74U",
     category: "Medium",
-    description: "Good for beginers",
+    description: "Good for beginners",
     requirement: "Military LVL 10",
     price: { buy: 15000, reBuy: 750, sell: 225 },
     stats: { ammo: "30/240", ammoPrice: "$150 for 30", damage: "Head-8/Torso-6/Limbs-6", firerate: 800, reload: 3, accuracy: "±1.70m @ 50m" },
     attachments: {
-      Optics: [{ name: "Holographic Sight", price: 12500 }, { name: "Reflex Sight", price: 20000 }, { name: "AGOC", price: 250000 }],
+      Optics: [{ name: "Holographic Sight", price: 12500 }, { name: "Reflex Sight", price: 20000 }, { name: "ACOG", price: 250000 }],
       Muzzle: [{ name: "Mono Suppressor", price: 32000 }],
       Underbarrel: [{ name: "Horizontal Foregrip", price: 5000 }, { name: "Vertical Foregrip", price: 7500 }],
       Tactical: [{ name: "Flashlight", price: 5000 }, { name: "Tactical Laser", price: 50000 }]
@@ -572,7 +572,7 @@ window.WEAPON_BENELLI_M1014 = [
   {
     name: "Benelli M1014",
     category: "Medium",
-    description: "Too beginner friendly, too annoying",
+    description: "Semi-automatic shotgun firing 8 pellets per shot with a 0.8-second reload.",
     price: { buy: 45000, reBuy: 1000, sell: 300 },
     stats: { ammo: "30/270", ammoPrice: "$120 for 6", pellets: 8, damage: "Head-5/Torso-4/Limbs-3", firerate: 230, reload: 0.8, accuracy: "±3.50m @ 25m" },
     attachments: {
@@ -666,7 +666,7 @@ window.WEAPON_SPAS_12 = [
   {
     name: "SPAS-12",
     category: "Medium",
-    description: "It is somehow more expensive than the Benelli and weaker than the Benelli.",
+    description: "6-round Medium shotgun firing 8 pellets per shot with a 0.8-second reload.",
     price: { buy: 2000000, reBuy: 6000, sell: 1800 },
     stats: { ammo: "6/90", ammoPrice: "$360 for 6", pellets: 8, damage: "Head-7/Torso-5/Limbs-4", firerate: 200, reload: 0.8, accuracy: "±3.50m @ 25m" },
     attachments: {
@@ -685,7 +685,7 @@ window.WEAPON_UMP_45 = [
   {
     name: "UMP 45",
     category: "Medium",
-    description: "A police SMG; it is okay, I guess.",
+    description: "Police SMG with 30-round magazines and a 2-second reload.",
     price: { buy: 9000, reBuy: 500, sell: 150 },
     stats: { ammo: "30/240", ammoPrice: "$300 for 30", damage: "Head-9/Torso-7/Limbs-6", firerate: 750, reload: 2, accuracy: "±1.70m @ 50m" },
     attachments: {

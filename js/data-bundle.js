@@ -358,7 +358,7 @@ window.GUN_CRATE_LIGHT_CARBINE = [
 
 /* --- js/data/gun-crates/m4a1-crate.js --- */
 window.GUN_CRATE_M4A1 = [
-  { name: "M4A1 Crate", id: "m4a1-crate", description: "It is a crate that gives you a free M4A1 with an ACOG Sight, Horizontal Foregrip, and Tactical Laser pre-attached.", showMoreButton: false, gun: "M4A1", cooldown: "5 Days", location: "Harris Airports baggage area, next to where the planes dock" }
+  { name: "M4A1 Crate", id: "m4a1-crate", description: "It is a crate that gives you a free M4A1 with an ACOG Sight, Horizontal Foregrip, and Tactical Laser pre-attached.", showMoreButton: false, gun: "M4A1", cooldown: "5 Days", location: "Harris Airport's baggage area, next to where the planes dock" }
 ];
 
 /* --- js/data/gun-crates/model-870-crate.js --- */
@@ -388,7 +388,7 @@ window.GUN_CRATE_UMP_45 = [
 
 /* --- js/data/gun-crates/uzi-crate.js --- */
 window.GUN_CRATE_UZI = [
-  { name: "Uzi Crate", id: "uzi-crate", description: "It is a crate that gives you a free Uzi with an Uzi Stock pre-attached", gun: "Uzi", cooldown: "1 Day", location: "Outside Fort Emberreach's - Desert Area in a RV" }
+  { name: "Uzi Crate", id: "uzi-crate", description: "It is a crate that gives you a free Uzi with an Uzi Stock pre-attached.", gun: "Uzi", cooldown: "1 Day", location: "Outside Fort Emberreach - Desert Area in an RV" }
 ];
 
 /* --- js/data/items/dropables/mystery-gift.js --- */
@@ -1039,11 +1039,11 @@ window.MISSIONS_BERT_WHEN_PIGS_FLY = [
   }
 ];
 
-/* --- js/data/missions/christmas/jingle-balls.js --- */
-window.MISSIONS_CHRISTMAS_JINGLE_BALLS = [
+/* --- js/data/missions/christmas-2025/jingle-balls.js --- */
+window.MISSIONS_CHRISTMAS_2025_JINGLE_BALLS = [
   {
     title: "Jingle Balls - Part 1",
-    missionType: "Christmas",
+    missionType: "Christmas 2025",
     difficulty: "CHRISTMAS",
     location: "Park – Talk to Santa",
     description: "Mrs. Claus doesn't think our tree is fancy enough... In the spirit of Christmas, can you find me some ornaments?",
@@ -1055,7 +1055,7 @@ window.MISSIONS_CHRISTMAS_JINGLE_BALLS = [
   },
   {
     title: "Jingle Balls - Part 2",
-    missionType: "Christmas",
+    missionType: "Christmas 2025",
     difficulty: "CHRISTMAS",
     location: "Park – Talk to Santa",
     description: "Mrs. Claus doesn't think our tree is fancy enough... In the spirit of Christmas, can you find me some extra expensive ornaments?",
@@ -1067,11 +1067,11 @@ window.MISSIONS_CHRISTMAS_JINGLE_BALLS = [
   }
 ];
 
-/* --- js/data/missions/christmas/santas-helper.js --- */
-window.MISSIONS_CHRISTMAS_SANTAS_HELPER = [
+/* --- js/data/missions/christmas-2025/santas-helper.js --- */
+window.MISSIONS_CHRISTMAS_2025_SANTAS_HELPER = [
   {
     title: "Santas Helper",
-    missionType: "Christmas",
+    missionType: "Christmas 2025",
     difficulty: "CHRISTMAS",
     location: "Park – Talk to Santa",
     description: "I was flying over the mountains into the city and a gust of wind knocked my sleigh and presents out of the sky! Please, help me find them! Christmas depends on it!",
@@ -1083,11 +1083,11 @@ window.MISSIONS_CHRISTMAS_SANTAS_HELPER = [
   }
 ];
 
-/* --- js/data/missions/christmas/toy-drive.js --- */
-window.MISSIONS_CHRISTMAS_TOY_DRIVE = [
+/* --- js/data/missions/christmas-2025/toy-drive.js --- */
+window.MISSIONS_CHRISTMAS_2025_TOY_DRIVE = [
   {
     title: "Toy Drive- Part 1",
-    missionType: "Christmas",
+    missionType: "Christmas 2025",
     difficulty: "CHRISTMAS",
     location: "Park – Talk to Santa",
     description: "It turns out there were some priceless toys in this year's presents that I can't afford to lose. Bring them back to me and I'll make it worth your while!",
@@ -1099,7 +1099,7 @@ window.MISSIONS_CHRISTMAS_TOY_DRIVE = [
   },
   {
     title: "Toy Drive - Part 2",
-    missionType: "Christmas",
+    missionType: "Christmas 2025",
     difficulty: "CHRISTMAS",
     location: "Park – Talk to Santa",
     description: "Kids are getting more and more spoiled every year! These toys will be harder to find, but I'll put in a good word for you with the Easter Bunny if you succeed!",
@@ -1108,6 +1108,86 @@ window.MISSIONS_CHRISTMAS_TOY_DRIVE = [
     tipsAndInfo: [],
     id: "2-toy-drive",
     image: "2-toy-drive"
+  }
+];
+
+/* --- js/data/missions/christmas-2026/deck-the-halls.js --- */
+window.MISSIONS_CHRISTMAS_2026_DECK_THE_HALLS = [
+  {
+    title: "Deck The Halls",
+    missionType: "Christmas 2026",
+    difficulty: "CHRISTMAS",
+    location: "Park – Talk to Santa",
+    description: "Mrs. Claus and I need some things for our annual holiday party! Won't you please help us? We need to impress our new billionaire neighbors!",
+    howToComplete: "Bring Santa 1 Wreath and 1 Fruit Cake and 1 Holiday Bell",
+    rewards: ["7,500 Snowflakes"],
+    tipsAndInfo: [],
+    id: "deck-the-halls",
+    image: "deck-the-halls"
+  }
+];
+
+/* --- js/data/missions/christmas-2026/light-festival.js --- */
+window.MISSIONS_CHRISTMAS_2026_LIGHT_FESTIVAL = [
+  {
+    title: "Light Festival",
+    missionType: "Christmas 2026",
+    difficulty: "CHRISTMAS",
+    location: "Park – Talk to Santa",
+    description: "We need some candles to make dinner fancy, could you keep an eye out for us? Maybe a nice candelabra? Something to really tie the room together!",
+    howToComplete: "Sell 1 Menorah",
+    rewards: ["750 Snowflakes"],
+    tipsAndInfo: [],
+    id: "light-festival",
+    image: "light-festival"
+  }
+];
+
+/* --- js/data/missions/christmas-2026/lost-elves.js --- */
+window.MISSIONS_CHRISTMAS_2026_LOST_ELVES = [
+  {
+    title: "Lost Elves",
+    missionType: "Christmas 2026",
+    difficulty: "CHRISTMAS",
+    location: "North Pole – Talk to Santa",
+    description: "Ho ho ho, Santa's in a little bit of a pickle you see! I left the workshop unlocked last night, and all my elves escaped. If you can find them for me, I'll put you on the nice list!",
+    howToComplete: "Find 16 lost elves",
+    rewards: ["Christmas Bag", "1,500 Snowflakes"],
+    tipsAndInfo: [],
+    id: "lost-elves",
+    image: "lost-elves"
+  }
+];
+
+/* --- js/data/missions/christmas-2026/silent-night.js --- */
+window.MISSIONS_CHRISTMAS_2026_SILENT_NIGHT = [
+  {
+    title: "Silent Night",
+    missionType: "Christmas 2026",
+    difficulty: "CHRISTMAS",
+    location: "North Pole – Talk to Santa",
+    description: "Ho ho ho, some dastardly criminals have been raiding us in the North Pole! I believe they're after my presents! If you could put a good scare into them, maybe they'll stay away until next year!",
+    howToComplete: "Get 20 kills at night",
+    rewards: ["10,000 Snowflakes"],
+    tipsAndInfo: [],
+    id: "silent-night",
+    image: "silent-night"
+  }
+];
+
+/* --- js/data/missions/christmas-2026/unwrapper.js --- */
+window.MISSIONS_CHRISTMAS_2026_UNWRAPPER = [
+  {
+    title: "Unwrapper",
+    missionType: "Christmas 2026",
+    difficulty: "CHRISTMAS",
+    location: "Park – Talk to Santa",
+    description: "Santa doesn't wrap all these gifts just for no-one to open them! Go open 30 gifts!",
+    howToComplete: "Open 30 Presents",
+    rewards: ["1,500 Snowflakes"],
+    tipsAndInfo: [],
+    id: "unwrapper",
+    image: "unwrapper"
   }
 ];
 
@@ -1315,6 +1395,22 @@ window.MISSIONS_GAME_GET_ROLLING = [
   }
 ];
 
+/* --- js/data/missions/military/globe-trotter.js --- */
+window.MISSIONS_MILITARY_GLOBE_TROTTER = [
+  {
+    title: "Globe Trotter",
+    missionType: "Military",
+    difficulty: "MEDIUM",
+    location: "Fort Emberreach – Talk to Chief",
+    description: "That antique globe in the library – someone from high command has their eye on it. Doing them a favor could really get you going places. Go see if you can rip that thing off.",
+    howToComplete: "Find the Old Globe and teleport with the Old Globe",
+    rewards: ["1,200 Military XP", "$40,000"],
+    tipsAndInfo: [],
+    id: "globe-trotter",
+    image: "globe-trotter"
+  }
+];
+
 /* --- js/data/missions/military/introduction.js --- */
 window.MISSIONS_MILITARY_INTRODUCTION = [
   {
@@ -1339,7 +1435,7 @@ window.MISSIONS_MILITARY_LAB_RAIDER = [
     difficulty: "MEDIUM",
     location: "Fort Emberreach – Talk to Chief",
     description: "Deep in the lab, Vortex was doing some crazy experiments. I don't even understand what they were doing with some of this stuff. That's not for me to think about though. People will pay up for these as anomalies, so let's get crackin'!",
-    howToComplete: "Find Suspicious Cake; Find Neutrino Cola; Find Void Rose",
+    howToComplete: "Find Suspicious Cake and Neutrino Cola and Void Rose",
     rewards: ["500 Military XP", "$8,000"],
     tipsAndInfo: [],
     id: "lab-raider",
@@ -1360,6 +1456,18 @@ window.MISSIONS_MILITARY_LAB_SMUGGLER = [
     tipsAndInfo: [],
     id: "lab-smuggler",
     image: "lab-smuggler-1"
+  },
+  {
+    title: "Lab Smuggler - Part 2",
+    missionType: "Military",
+    difficulty: "MEDIUM",
+    location: "Fort Emberreach – Talk to Chief",
+    description: "Get in there, grab anything that looks worthwhile, and get back out before the place seals shut. Bring it all to me and I'll get in touch with buyers. Let's make some money!",
+    howToComplete: "Sell $100,000 worth of military loot to Chief",
+    rewards: ["350 Military XP", "$20,000"],
+    tipsAndInfo: [],
+    id: "lab-smuggler-2",
+    image: "lab-smuggler-2"
   }
 ];
 
@@ -1371,7 +1479,7 @@ window.MISSIONS_MILITARY_RESTORE_POWER = [
     difficulty: "MEDIUM",
     location: "Fort Emberreach – Talk to Chief",
     description: "We need you to spearhead our bunker assault – right now it's impossible for us to maneuver down there. Get in there, get the power on, and clear us a path.",
-    howToComplete: "Locate Bunker 01; Restore floor power",
+    howToComplete: "Locate Bunker 01 and restore floor power",
     rewards: ["250 Military XP", "$7,500"],
     tipsAndInfo: [],
     id: "restore-power",
@@ -1383,7 +1491,7 @@ window.MISSIONS_MILITARY_RESTORE_POWER = [
     difficulty: "MEDIUM",
     location: "Fort Emberreach – Talk to Chief",
     description: "We need you to spearhead our bunker assault – right now it's impossible for us to maneuver down there. Get in there, get the power on, and clear us a path.",
-    howToComplete: "Reach Floor 2; Power on all 6 electrical panels",
+    howToComplete: "To complete this objective, you must reach Floor 2 and power on all 6 electrical panels.",
     rewards: ["400 Military XP", "$12,000"],
     tipsAndInfo: [],
     id: "restore-power-2",
@@ -1399,7 +1507,7 @@ window.MISSIONS_MILITARY_SUPPLY_HUNT = [
     difficulty: "MEDIUM",
     location: "Fort Emberreach – Talk to Chief",
     description: "We're stretched thin down there: our supply chain isn't looking so hot. We're going to have to cannibalize the bunker for supplies. Break open those storage crates and let's see what we can find.",
-    howToComplete: "Open 40 Green Military Cargo Crates; Open 5 Red Military Cargo Crates",
+    howToComplete: "Open 40 Green Military Cargo Crates and 5 Red Military Cargo Crates",
     rewards: ["300 Military XP", "$6,000"],
     tipsAndInfo: [],
     id: "supply-hunt",
@@ -1432,6 +1540,22 @@ window.MISSIONS_MILITARY_TANK_BUSTER = [
     tipsAndInfo: [],
     id: "tank-buster-2",
     image: "tank-buster"
+  }
+];
+
+/* --- js/data/missions/military/void-hunter.js --- */
+window.MISSIONS_MILITARY_VOID_HUNTER = [
+  {
+    title: "Void Hunter",
+    missionType: "Military",
+    difficulty: "MEDIUM",
+    location: "Fort Emberreach – Talk to Chief",
+    description: "Intel suggests that Vortex Corporation had some kind of top secret research program investigating the properties of a rare 'Void Gem'. We've searched the bunker all over and we couldn't find it: but it's in there somewhere. Pull it out for us.",
+    howToComplete: "Find 1 Void Gem and bring Chief 1 Void Gem",
+    rewards: ["2,000 Military XP", "$60,000"],
+    tipsAndInfo: [],
+    id: "void-hunter",
+    image: "void-hunter"
   }
 ];
 
@@ -2420,7 +2544,7 @@ window.PROMO_CODES_EXPIRED = [
   { code: "LAUNDER", reward: "x2 Basic Vehicle Crates", active: false },
   { code: "FREECRATE", reward: "x1 Basic Vehicle Crate", active: false },
   { code: "SANTA", reward: "$10,000 Cash", active: false },
-  { code: "ZORVELLO", reward: "Zorvello Chair Funiture", active: false },
+  { code: "ZORVELLO", reward: "Zorvello Chair Furniture", active: false },
   { code: "EASTER", reward: "Egg Display Furniture", active: false },
   { code: "ADMINABUSE", reward: "Sir. B's Car Cowboy Hat", active: false },
   { code: "USA250", reward: "2026 Firework Wrap", active: false },
@@ -2452,7 +2576,7 @@ window.STORE_CASH = [
 /* --- js/data/store/money-printers.js --- */
 window.STORE_MONEY_PRINTERS = [
   { name: "Daily Printer", description: "Gives you one Money Printer at 50% of the price.", robuxPrice: 45 },
-  { name: "x11 Money Printers", description: "Gives x11 Money Printers and and extra 2 for first purchase.", robuxPrice: 845 },
+  { name: "x11 Money Printers", description: "Gives x11 Money Printers and an extra 2 for first purchase.", robuxPrice: 845 },
   { name: "Money Printer", description: "Gives x1 Money Printer.", robuxPrice: 95 }
 ];
 
@@ -2484,11 +2608,106 @@ window.VALUABLES_4TH_OF_JULY = [
 
 /* --- js/data/valuables/christmas.js --- */
 window.VALUABLES_CHRISTMAS = [
-  { name: "Green Ornament", rarity: "CHRISTMAS", price: 75, priceNonContract: false, weight: 1, commonLocation: "Small Presents", description: "" },
-  { name: "Blue Ornament", rarity: "CHRISTMAS", price: 100, priceNonContract: false, weight: 1, commonLocation: "Small Presents", description: "" },
-  { name: "Red Ornament", rarity: "CHRISTMAS", price: 125, priceNonContract: false, weight: 1, commonLocation: "Small Presents", description: "" },
-  { name: "Striped Ornament", rarity: "CHRISTMAS", price: 275, priceNonContract: false, weight: 1, commonLocation: "Small Presents", description: "" },
-  { name: "Candy Cane", rarity: "CHRISTMAS", price: 777, priceNonContract: false, weight: 2, commonLocation: "Huge Presents", description: "" },
+  {
+    name: "Green Ornament",
+    rarity: "CHRISTMAS",
+    price: 50,
+    priceNonContract: false,
+    weight: 1,
+    commonLocation: "Small Presents",
+    sellRewards: [{ currency: "Snowflakes", amount: 50 }],
+    description: ""
+  },
+  {
+    name: "Blue Ornament",
+    rarity: "CHRISTMAS",
+    price: 75,
+    priceNonContract: false,
+    weight: 1,
+    commonLocation: "Small Presents",
+    sellRewards: [{ currency: "Snowflakes", amount: 75 }],
+    description: ""
+  },
+  {
+    name: "Red Ornament",
+    rarity: "CHRISTMAS",
+    price: 100,
+    priceNonContract: false,
+    weight: 1,
+    commonLocation: "Small Presents",
+    sellRewards: [{ currency: "Snowflakes", amount: 100 }],
+    description: ""
+  },
+  {
+    name: "Striped Ornament",
+    rarity: "CHRISTMAS",
+    price: 200,
+    priceNonContract: false,
+    weight: 1,
+    commonLocation: "Small Presents",
+    sellRewards: [{ currency: "Snowflakes", amount: 200 }],
+    description: ""
+  },
+  {
+    name: "Candy Cane",
+    rarity: "CHRISTMAS",
+    price: 555,
+    priceNonContract: false,
+    weight: 2,
+    commonLocation: "Huge Presents",
+    sellRewards: [{ currency: "Snowflakes", amount: 666 }],
+    description: ""
+  },
+  {
+    name: "Blue Candy Cane",
+    rarity: "CHRISTMAS",
+    price: 777,
+    priceNonContract: false,
+    weight: 2,
+    commonLocation: "Huge Presents",
+    sellRewards: [{ currency: "Snowflakes", amount: 888 }],
+    description: ""
+  },
+  {
+    name: "Fruit Cake",
+    rarity: "CHRISTMAS",
+    price: 300,
+    priceNonContract: false,
+    weight: 4,
+    commonLocation: "Small Presents",
+    sellRewards: [{ currency: "Snowflakes", amount: 200 }],
+    description: ""
+  },
+  {
+    name: "Holiday Bell",
+    rarity: "CHRISTMAS",
+    price: 250,
+    priceNonContract: false,
+    weight: 4,
+    commonLocation: "Small Presents",
+    sellRewards: [{ currency: "Snowflakes", amount: 300 }],
+    description: ""
+  },
+  {
+    name: "Peppermint Bark",
+    rarity: "CHRISTMAS",
+    price: 50,
+    priceNonContract: false,
+    weight: 1,
+    commonLocation: "Small Presents",
+    sellRewards: [{ currency: "Snowflakes", amount: 75 }],
+    description: ""
+  },
+  {
+    name: "Wreath",
+    rarity: "CHRISTMAS",
+    price: 200,
+    priceNonContract: false,
+    weight: 3,
+    commonLocation: "Small Presents",
+    sellRewards: [{ currency: "Snowflakes", amount: 125 }],
+    description: ""
+  },
   { name: "Gold Ornament", rarity: "CHRISTMAS", price: 1000, priceNonContract: false, weight: 1, commonLocation: "Huge Presents", description: "" },
   { name: "Nutcracker", rarity: "CHRISTMAS", price: 1892, priceNonContract: false, weight: 3, commonLocation: "Huge Presents", description: "" },
   { name: "Snowglobe", rarity: "CHRISTMAS", price: 8888, priceNonContract: false, weight: 6, commonLocation: "Huge Presents", description: "" },
@@ -2876,30 +3095,30 @@ window.VALUABLES_MILITARY = [
     name: "Anti-Matter Capsule",
     rarity: "MYTHIC",
     category: "Military",
-    price: 7777,
+    price: 5555,
     weight: 10,
     commonLocation: "Fort Emberreach",
-    sellRewards: [{ currency: "Military XP", amount: 1777 }],
+    sellRewards: [{ currency: "Military XP", amount: 555 }],
     description: ""
   },
   {
     name: "Cryo Coolant",
     rarity: "EPIC",
     category: "Military",
-    price: 750,
+    price: 500,
     weight: 4,
     commonLocation: "Fort Emberreach",
-    sellRewards: [{ currency: "Military XP", amount: 125 }],
+    sellRewards: [{ currency: "Military XP", amount: 100 }],
     description: ""
   },
   {
     name: "Ice Crystal",
     rarity: "EPIC",
     category: "Military",
-    price: 2500,
+    price: 2000,
     weight: 4,
     commonLocation: "Fort Emberreach",
-    sellRewards: [{ currency: "Military XP", amount: 300 }],
+    sellRewards: [{ currency: "Military XP", amount: 200 }],
     description: ""
   },
   {
@@ -2919,7 +3138,7 @@ window.VALUABLES_MILITARY = [
     price: 6666,
     weight: 2,
     commonLocation: "Fort Emberreach",
-    sellRewards: [{ currency: "Military XP", amount: 600 }],
+    sellRewards: [{ currency: "Military XP", amount: 300 }],
     description: ""
   },
   {
@@ -3116,7 +3335,8 @@ window.VALUABLES_MILITARY = [
 
 /* --- js/data/valuables/miscellaneous.js --- */
 window.VALUABLES_MISCELLANEOUS = [
-
+  { name: "Bank Cash Pile", rarity: "COMMON", category: "Miscellaneous", price: 200, weight: 0, commonLocation: "Bank of Oasis", description: "" },
+  { name: "Military Cash Pile", rarity: "EPIC", category: "Miscellaneous", price: 2500, weight: 0, commonLocation: "Fort Emberreach", description: "" }
 ];
 
 /* --- js/data/valuables/mission-items.js --- */
@@ -3233,7 +3453,7 @@ window.VEHICLE_RIFT = [
   {
     name: "Rift",
     category: "Motorcycle",
-    obtaining: "Randys Motorshop",
+    obtaining: "Randy's Motorshop",
     description: "The best and rarest motorcycle",
     type: "ground",
     contractPrice: "Un-Buyable",
@@ -3249,7 +3469,7 @@ window.VEHICLE_ROAD_HOG = [
   {
     name: "Road Hog",
     category: "Motorcycle",
-    obtaining: "Randys Motorshop",
+    obtaining: "Randy's Motorshop",
     description: "A beginner-friendly motorcycle.",
     type: "ground",
     contractPrice: 30000,
@@ -3264,7 +3484,7 @@ window.VEHICLE_ROOSTER = [
   {
     name: "Rooster",
     category: "Motorcycle",
-    obtaining: "Randys Motorshop",
+    obtaining: "Randy's Motorshop",
     description: "Cheapest of the motorcycles, gets the job done",
     type: "ground",
     contractPrice: 1000,
@@ -3279,7 +3499,7 @@ window.VEHICLE_SHINOBI = [
   {
     name: "Shinobi",
     category: "Motorcycle",
-    obtaining: "Randys Motorshop",
+    obtaining: "Randy's Motorshop",
     description: "Most expensive motorcycle, not the rarest",
     type: "ground",
     contractPrice: 700000,
@@ -3490,7 +3710,7 @@ window.VEHICLE_SPECTRE = [
     name: "Spectre",
     category: "Car",
     obtaining: "Bayview Motors",
-    description: "The most expensive car in the game, bought for flex and speed",
+    description: "High-end Super car sold at Bayview Motors with 74 top speed and 67 acceleration.",
     type: "ground",
     contractPrice: 8000000,
     repairPrice: 7500,
@@ -3595,7 +3815,7 @@ window.VEHICLE_EMPYREAN = [
     name: "Empyrean",
     category: "Car",
     obtaining: "Vehicle Crates",
-    description: "Fastest ground vehicle in the game, flex rights",
+    description: "Fastest ground vehicle in the game, obtained from Premium Vehicle Crates.",
     type: "ground",
     contractPrice: "Un-Buyable",
     repairPrice: 7500,
@@ -3611,7 +3831,7 @@ window.VEHICLE_HORIZON = [
     name: "Horizon",
     category: "Car",
     obtaining: "Vehicle Crates",
-    description: "Beginner-friendly, though it is difficult to obtain from crates, so I do not know whether it is worth it.",
+    description: "Sport car from Basic or Premium Vehicle Crates with 46 top speed and 36 acceleration.",
     type: "ground",
     contractPrice: "Un-Buyable",
     repairPrice: 3000,
@@ -3627,7 +3847,7 @@ window.VEHICLE_PULSE_477_RS = [
     name: "Pulse 477 RS",
     category: "Car",
     obtaining: "Vehicle Crates",
-    description: "Fast but not the fastest. It is a speedy car, but let's be honest: you wanted the Empyrean.",
+    description: "Sport car from Premium Vehicle Crates with 66 top speed and 60 acceleration.",
     type: "ground",
     contractPrice: "Un-Buyable",
     repairPrice: 3000,
@@ -3643,7 +3863,7 @@ window.VEHICLE_ROKU = [
     name: "Roku",
     category: "Car",
     obtaining: "Vehicle Crates",
-    description: "Beginner-friendly, though it is difficult to obtain from crates, so I do not know whether it is worth it.",
+    description: "Sport car from Basic or Premium Vehicle Crates with 36 top speed and 33 acceleration.",
     type: "ground",
     contractPrice: "Un-Buyable",
     repairPrice: 3000,
@@ -3659,7 +3879,7 @@ window.VEHICLE_TEMPORO = [
     name: "Temporo",
     category: "Car",
     obtaining: "Vehicle Crates",
-    description: "It looks like a car made out of LEGO, but it is very speedy.",
+    description: "Super car from Premium Vehicle Crates with 71 top speed and 62 acceleration.",
     type: "ground",
     contractPrice: "Un-Buyable",
     repairPrice: 7500,
@@ -3696,7 +3916,7 @@ window.VEHICLE_RATTLER = [
     contractPrice: "Un-Buyable",
     repairPrice: 7500,
     repairPriceGarage: 2250,
-    requirement: "Halloween Even Shop",
+    requirement: "Halloween Event Shop",
     stats: { vehicleType: "Sport", seats: 2, topSpeed: 46, acceleration: 47, braking: 57, Health: "Body-400/Wheels-100/Windows-100", armor: 2 }
   }
 ];
@@ -3712,7 +3932,7 @@ window.VEHICLE_REAPER = [
     contractPrice: "Un-Buyable",
     repairPrice: 7500,
     repairPriceGarage: 2250,
-    requirement: "Halloween Even Shop",
+    requirement: "Halloween Event Shop",
     stats: { vehicleType: "Super", seats: 2, topSpeed: 70, acceleration: 65, braking: 77, Health: "Body-200/Wheels-100", armor: 0 }
   }
 ];
@@ -3738,7 +3958,7 @@ window.VEHICLE_MULE = [
   {
     name: "Mule",
     category: "Military",
-    obtaining: "Randys Motorshop",
+    obtaining: "Randy's Motorshop",
     description: "A three-seat cruiser motorcycle.",
     type: "ground",
     contractPrice: 25000,
@@ -3858,7 +4078,7 @@ window.WEAPON_GRENADE_LAUNCHER = [
     obtaining: "Police Level 4",
     requirement: "Police LVL 30",
     price: { buy: 1200000, reBuy: 8000, sell: 2400 },
-    stats: { ammo: "1/8", ammoPrice: "Cant buy ammo", damage: "80", firerate: 13, reload: 4.5, accuracy: "±12.20m @ 200m" }
+    stats: { ammo: "1/8", ammoPrice: "Can't buy ammo", damage: "80", firerate: 13, reload: 4.5, accuracy: "±12.20m @ 200m" }
   }
 ];
 
@@ -4302,7 +4522,7 @@ window.WEAPON_UZI = [
   {
     name: "Uzi",
     category: "Light",
-    description: "Very annoying to go against",
+    description: "High fire rate Light SMG (1,500 RPM) with 25-round magazines.",
     price: { buy: 6500, reBuy: 500, sell: 150 },
     stats: { ammo: "25/250", ammoPrice: "$250 for 25", damage: "Head-7/Torso-6/Limbs-5", firerate: 1500, reload: 2.2, accuracy: "±0.90m @ 50m" },
     attachments: {
@@ -4317,12 +4537,12 @@ window.WEAPON_AKS_74U = [
   {
     name: "AKS-74U",
     category: "Medium",
-    description: "Good for beginers",
+    description: "Good for beginners",
     requirement: "Military LVL 10",
     price: { buy: 15000, reBuy: 750, sell: 225 },
     stats: { ammo: "30/240", ammoPrice: "$150 for 30", damage: "Head-8/Torso-6/Limbs-6", firerate: 800, reload: 3, accuracy: "±1.70m @ 50m" },
     attachments: {
-      Optics: [{ name: "Holographic Sight", price: 12500 }, { name: "Reflex Sight", price: 20000 }, { name: "AGOC", price: 250000 }],
+      Optics: [{ name: "Holographic Sight", price: 12500 }, { name: "Reflex Sight", price: 20000 }, { name: "ACOG", price: 250000 }],
       Muzzle: [{ name: "Mono Suppressor", price: 32000 }],
       Underbarrel: [{ name: "Horizontal Foregrip", price: 5000 }, { name: "Vertical Foregrip", price: 7500 }],
       Tactical: [{ name: "Flashlight", price: 5000 }, { name: "Tactical Laser", price: 50000 }]
@@ -4352,7 +4572,7 @@ window.WEAPON_BENELLI_M1014 = [
   {
     name: "Benelli M1014",
     category: "Medium",
-    description: "Too beginner friendly, too annoying",
+    description: "Semi-automatic shotgun firing 8 pellets per shot with a 0.8-second reload.",
     price: { buy: 45000, reBuy: 1000, sell: 300 },
     stats: { ammo: "30/270", ammoPrice: "$120 for 6", pellets: 8, damage: "Head-5/Torso-4/Limbs-3", firerate: 230, reload: 0.8, accuracy: "±3.50m @ 25m" },
     attachments: {
@@ -4441,7 +4661,7 @@ window.WEAPON_SPAS_12 = [
   {
     name: "SPAS-12",
     category: "Medium",
-    description: "It is somehow more expensive than the Benelli and weaker than the Benelli.",
+    description: "6-round Medium shotgun firing 8 pellets per shot with a 0.8-second reload.",
     price: { buy: 2000000, reBuy: 6000, sell: 1800 },
     stats: { ammo: "6/90", ammoPrice: "$360 for 6", pellets: 8, damage: "Head-7/Torso-5/Limbs-4", firerate: 200, reload: 0.8, accuracy: "±3.50m @ 25m" },
     attachments: {
@@ -4459,7 +4679,7 @@ window.WEAPON_UMP_45 = [
   {
     name: "UMP 45",
     category: "Medium",
-    description: "A police SMG; it is okay, I guess.",
+    description: "Police SMG with 30-round magazines and a 2-second reload.",
     price: { buy: 9000, reBuy: 500, sell: 150 },
     stats: { ammo: "30/240", ammoPrice: "$300 for 30", damage: "Head-9/Torso-7/Limbs-6", firerate: 750, reload: 2, accuracy: "±1.70m @ 50m" },
     attachments: {

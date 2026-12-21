@@ -1,7 +1,7 @@
-window.MISSIONS_CHRISTMAS_JINGLE_BALLS = [
+window.MISSIONS_CHRISTMAS_2025_JINGLE_BALLS = [
   {
     title: "Jingle Balls - Part 1",
-    missionType: "Christmas",
+    missionType: "Christmas 2025",
     difficulty: "CHRISTMAS",
     location: "Park – Talk to Santa",
     description: "Mrs. Claus doesn't think our tree is fancy enough... In the spirit of Christmas, can you find me some ornaments?",
@@ -13,7 +13,7 @@ window.MISSIONS_CHRISTMAS_JINGLE_BALLS = [
   },
   {
     title: "Jingle Balls - Part 2",
-    missionType: "Christmas",
+    missionType: "Christmas 2025",
     difficulty: "CHRISTMAS",
     location: "Park – Talk to Santa",
     description: "Mrs. Claus doesn't think our tree is fancy enough... In the spirit of Christmas, can you find me some extra expensive ornaments?",

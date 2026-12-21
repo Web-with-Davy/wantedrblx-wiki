@@ -2,7 +2,7 @@ window.VEHICLE_ROOSTER = [
   {
     name: "Rooster",
     category: "Motorcycle",
-    obtaining: "Randys Motorshop",
+    obtaining: "Randy's Motorshop",
     description: "Cheapest of the motorcycles, gets the job done",
     type: "ground",
     contractPrice: 1000,

@@ -166,6 +166,16 @@
         <priority>0.6</priority>
     </url>
     <url>
+        <loc>https://wantedrblx.com/item/weapons/uzi/</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://wantedrblx.com/item/weapons/benelli-m1014/</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
         <loc>https://wantedrblx.com/item/weapons/p90/</loc>
         <changefreq>monthly</changefreq>
         <priority>0.6</priority>
@@ -267,6 +277,11 @@
     </url>
     <url>
         <loc>https://wantedrblx.com/item/vehicles/zorvello/</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://wantedrblx.com/item/vehicles/empyrean/</loc>
         <changefreq>monthly</changefreq>
         <priority>0.6</priority>
     </url>
@@ -526,6 +541,31 @@
         <priority>0.6</priority>
     </url>
     <url>
+        <loc>https://wantedrblx.com/item/missions/deck-the-halls/</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://wantedrblx.com/item/missions/light-festival/</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://wantedrblx.com/item/missions/lost-elves/</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://wantedrblx.com/item/missions/silent-night/</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://wantedrblx.com/item/missions/unwrapper/</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
         <loc>https://wantedrblx.com/item/missions/forbidden-meat/</loc>
         <changefreq>monthly</changefreq>
         <priority>0.6</priority>
@@ -601,6 +641,11 @@
         <priority>0.6</priority>
     </url>
     <url>
+        <loc>https://wantedrblx.com/item/missions/globe-trotter/</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
         <loc>https://wantedrblx.com/item/missions/introduction-chief/</loc>
         <changefreq>monthly</changefreq>
         <priority>0.6</priority>
@@ -612,6 +657,11 @@
     </url>
     <url>
         <loc>https://wantedrblx.com/item/missions/lab-smuggler/</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://wantedrblx.com/item/missions/lab-smuggler-2/</loc>
         <changefreq>monthly</changefreq>
         <priority>0.6</priority>
     </url>
@@ -637,6 +687,11 @@
     </url>
     <url>
         <loc>https://wantedrblx.com/item/missions/tank-buster-2/</loc>
+        <changefreq>monthly</changefreq>
+        <priority>0.6</priority>
+    </url>
+    <url>
+        <loc>https://wantedrblx.com/item/missions/void-hunter/</loc>
         <changefreq>monthly</changefreq>
         <priority>0.6</priority>
     </url>

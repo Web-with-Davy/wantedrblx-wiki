@@ -3,7 +3,7 @@ window.VEHICLE_HORIZON = [
     name: "Horizon",
     category: "Car",
     obtaining: "Vehicle Crates",
-    description: "Beginner-friendly, though it is difficult to obtain from crates, so I do not know whether it is worth it.",
+    description: "Sport car from Basic or Premium Vehicle Crates with 46 top speed and 36 acceleration.",
     type: "ground",
     contractPrice: "Un-Buyable",
     repairPrice: 3000,

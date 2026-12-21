@@ -86,7 +86,7 @@ window.VEHICLE_RIFT = [
   {
     name: "Rift",
     category: "Motorcycle",
-    obtaining: "Randys Motorshop",
+    obtaining: "Randy's Motorshop",
     description: "The best and rarest motorcycle",
     type: "ground",
     contractPrice: "Un-Buyable",
@@ -103,7 +103,7 @@ window.VEHICLE_ROAD_HOG = [
   {
     name: "Road Hog",
     category: "Motorcycle",
-    obtaining: "Randys Motorshop",
+    obtaining: "Randy's Motorshop",
     description: "A beginner-friendly motorcycle.",
     type: "ground",
     contractPrice: 30000,
@@ -119,7 +119,7 @@ window.VEHICLE_ROOSTER = [
   {
     name: "Rooster",
     category: "Motorcycle",
-    obtaining: "Randys Motorshop",
+    obtaining: "Randy's Motorshop",
     description: "Cheapest of the motorcycles, gets the job done",
     type: "ground",
     contractPrice: 1000,
@@ -135,7 +135,7 @@ window.VEHICLE_SHINOBI = [
   {
     name: "Shinobi",
     category: "Motorcycle",
-    obtaining: "Randys Motorshop",
+    obtaining: "Randy's Motorshop",
     description: "Most expensive motorcycle, not the rarest",
     type: "ground",
     contractPrice: 700000,
@@ -360,7 +360,7 @@ window.VEHICLE_SPECTRE = [
     name: "Spectre",
     category: "Car",
     obtaining: "Bayview Motors",
-    description: "The most expensive car in the game, bought for flex and speed",
+    description: "High-end Super car sold at Bayview Motors with 74 top speed and 67 acceleration.",
     type: "ground",
     contractPrice: 8000000,
     repairPrice: 7500,
@@ -472,7 +472,7 @@ window.VEHICLE_EMPYREAN = [
     name: "Empyrean",
     category: "Car",
     obtaining: "Vehicle Crates",
-    description: "Fastest ground vehicle in the game, flex rights",
+    description: "Fastest ground vehicle in the game, obtained from Premium Vehicle Crates.",
     type: "ground",
     contractPrice: "Un-Buyable",
     repairPrice: 7500,
@@ -489,7 +489,7 @@ window.VEHICLE_HORIZON = [
     name: "Horizon",
     category: "Car",
     obtaining: "Vehicle Crates",
-    description: "Beginner-friendly, though it is difficult to obtain from crates, so I do not know whether it is worth it.",
+    description: "Sport car from Basic or Premium Vehicle Crates with 46 top speed and 36 acceleration.",
     type: "ground",
     contractPrice: "Un-Buyable",
     repairPrice: 3000,
@@ -506,7 +506,7 @@ window.VEHICLE_PULSE_477_RS = [
     name: "Pulse 477 RS",
     category: "Car",
     obtaining: "Vehicle Crates",
-    description: "Fast but not the fastest. It is a speedy car, but let's be honest: you wanted the Empyrean.",
+    description: "Sport car from Premium Vehicle Crates with 66 top speed and 60 acceleration.",
     type: "ground",
     contractPrice: "Un-Buyable",
     repairPrice: 3000,
@@ -523,7 +523,7 @@ window.VEHICLE_ROKU = [
     name: "Roku",
     category: "Car",
     obtaining: "Vehicle Crates",
-    description: "Beginner-friendly, though it is difficult to obtain from crates, so I do not know whether it is worth it.",
+    description: "Sport car from Basic or Premium Vehicle Crates with 36 top speed and 33 acceleration.",
     type: "ground",
     contractPrice: "Un-Buyable",
     repairPrice: 3000,
@@ -540,7 +540,7 @@ window.VEHICLE_TEMPORO = [
     name: "Temporo",
     category: "Car",
     obtaining: "Vehicle Crates",
-    description: "It looks like a car made out of LEGO, but it is very speedy.",
+    description: "Super car from Premium Vehicle Crates with 71 top speed and 62 acceleration.",
     type: "ground",
     contractPrice: "Un-Buyable",
     repairPrice: 7500,
@@ -579,7 +579,7 @@ window.VEHICLE_RATTLER = [
     contractPrice: "Un-Buyable",
     repairPrice: 7500,
     repairPriceGarage: 2250,
-    requirement: "Halloween Even Shop",
+    requirement: "Halloween Event Shop",
     stats: { vehicleType: "Sport", seats: 2, topSpeed: 46, acceleration: 47, braking: 57, Health: "Body-400/Wheels-100/Windows-100", armor: 2 }
   }
 ];
@@ -596,7 +596,7 @@ window.VEHICLE_REAPER = [
     contractPrice: "Un-Buyable",
     repairPrice: 7500,
     repairPriceGarage: 2250,
-    requirement: "Halloween Even Shop",
+    requirement: "Halloween Event Shop",
     stats: { vehicleType: "Super", seats: 2, topSpeed: 70, acceleration: 65, braking: 77, Health: "Body-200/Wheels-100", armor: 0 }
   }
 ];
@@ -624,7 +624,7 @@ window.VEHICLE_MULE = [
   {
     name: "Mule",
     category: "Military",
-    obtaining: "Randys Motorshop",
+    obtaining: "Randy's Motorshop",
     description: "A three-seat cruiser motorcycle.",
     type: "ground",
     contractPrice: 25000,

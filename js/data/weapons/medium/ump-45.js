@@ -2,7 +2,7 @@ window.WEAPON_UMP_45 = [
   {
     name: "UMP 45",
     category: "Medium",
-    description: "A police SMG; it is okay, I guess.",
+    description: "Police SMG with 30-round magazines and a 2-second reload.",
     price: { buy: 9000, reBuy: 500, sell: 150 },
     stats: { ammo: "30/240", ammoPrice: "$300 for 30", damage: "Head-9/Torso-7/Limbs-6", firerate: 750, reload: 2, accuracy: "±1.70m @ 50m" },
     attachments: {

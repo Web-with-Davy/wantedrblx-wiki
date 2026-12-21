@@ -2,7 +2,7 @@ window.VEHICLE_ROAD_HOG = [
   {
     name: "Road Hog",
     category: "Motorcycle",
-    obtaining: "Randys Motorshop",
+    obtaining: "Randy's Motorshop",
     description: "A beginner-friendly motorcycle.",
     type: "ground",
     contractPrice: 30000,

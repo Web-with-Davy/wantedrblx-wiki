@@ -3,7 +3,7 @@ window.VEHICLE_SPECTRE = [
     name: "Spectre",
     category: "Car",
     obtaining: "Bayview Motors",
-    description: "The most expensive car in the game, bought for flex and speed",
+    description: "High-end Super car sold at Bayview Motors with 74 top speed and 67 acceleration.",
     type: "ground",
     contractPrice: 8000000,
     repairPrice: 7500,

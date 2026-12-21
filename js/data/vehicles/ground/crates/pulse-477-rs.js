@@ -3,7 +3,7 @@ window.VEHICLE_PULSE_477_RS = [
     name: "Pulse 477 RS",
     category: "Car",
     obtaining: "Vehicle Crates",
-    description: "Fast but not the fastest. It is a speedy car, but let's be honest: you wanted the Empyrean.",
+    description: "Sport car from Premium Vehicle Crates with 66 top speed and 60 acceleration.",
     type: "ground",
     contractPrice: "Un-Buyable",
     repairPrice: 3000,

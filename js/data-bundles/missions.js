@@ -619,11 +619,11 @@ window.MISSIONS_BERT_WHEN_PIGS_FLY = [
 ];
 
 
-/* --- js/data/missions/christmas/jingle-balls.js --- */
-window.MISSIONS_CHRISTMAS_JINGLE_BALLS = [
+/* --- js/data/missions/christmas-2025/jingle-balls.js --- */
+window.MISSIONS_CHRISTMAS_2025_JINGLE_BALLS = [
   {
     title: "Jingle Balls - Part 1",
-    missionType: "Christmas",
+    missionType: "Christmas 2025",
     difficulty: "CHRISTMAS",
     location: "Park – Talk to Santa",
     description: "Mrs. Claus doesn't think our tree is fancy enough... In the spirit of Christmas, can you find me some ornaments?",
@@ -635,7 +635,7 @@ window.MISSIONS_CHRISTMAS_JINGLE_BALLS = [
   },
   {
     title: "Jingle Balls - Part 2",
-    missionType: "Christmas",
+    missionType: "Christmas 2025",
     difficulty: "CHRISTMAS",
     location: "Park – Talk to Santa",
     description: "Mrs. Claus doesn't think our tree is fancy enough... In the spirit of Christmas, can you find me some extra expensive ornaments?",
@@ -648,11 +648,11 @@ window.MISSIONS_CHRISTMAS_JINGLE_BALLS = [
 ];
 
 
-/* --- js/data/missions/christmas/santas-helper.js --- */
-window.MISSIONS_CHRISTMAS_SANTAS_HELPER = [
+/* --- js/data/missions/christmas-2025/santas-helper.js --- */
+window.MISSIONS_CHRISTMAS_2025_SANTAS_HELPER = [
   {
     title: "Santas Helper",
-    missionType: "Christmas",
+    missionType: "Christmas 2025",
     difficulty: "CHRISTMAS",
     location: "Park – Talk to Santa",
     description: "I was flying over the mountains into the city and a gust of wind knocked my sleigh and presents out of the sky! Please, help me find them! Christmas depends on it!",
@@ -665,11 +665,11 @@ window.MISSIONS_CHRISTMAS_SANTAS_HELPER = [
 ];
 
 
-/* --- js/data/missions/christmas/toy-drive.js --- */
-window.MISSIONS_CHRISTMAS_TOY_DRIVE = [
+/* --- js/data/missions/christmas-2025/toy-drive.js --- */
+window.MISSIONS_CHRISTMAS_2025_TOY_DRIVE = [
   {
     title: "Toy Drive- Part 1",
-    missionType: "Christmas",
+    missionType: "Christmas 2025",
     difficulty: "CHRISTMAS",
     location: "Park – Talk to Santa",
     description: "It turns out there were some priceless toys in this year's presents that I can't afford to lose. Bring them back to me and I'll make it worth your while!",
@@ -681,7 +681,7 @@ window.MISSIONS_CHRISTMAS_TOY_DRIVE = [
   },
   {
     title: "Toy Drive - Part 2",
-    missionType: "Christmas",
+    missionType: "Christmas 2025",
     difficulty: "CHRISTMAS",
     location: "Park – Talk to Santa",
     description: "Kids are getting more and more spoiled every year! These toys will be harder to find, but I'll put in a good word for you with the Easter Bunny if you succeed!",
@@ -690,6 +690,91 @@ window.MISSIONS_CHRISTMAS_TOY_DRIVE = [
     tipsAndInfo: [],
     id: "2-toy-drive",
     image: "2-toy-drive"
+  }
+];
+
+
+/* --- js/data/missions/christmas-2026/deck-the-halls.js --- */
+window.MISSIONS_CHRISTMAS_2026_DECK_THE_HALLS = [
+  {
+    title: "Deck The Halls",
+    missionType: "Christmas 2026",
+    difficulty: "CHRISTMAS",
+    location: "Park – Talk to Santa",
+    description: "Mrs. Claus and I need some things for our annual holiday party! Won't you please help us? We need to impress our new billionaire neighbors!",
+    howToComplete: "Bring Santa 1 Wreath and 1 Fruit Cake and 1 Holiday Bell",
+    rewards: ["7,500 Snowflakes"],
+    tipsAndInfo: [],
+    id: "deck-the-halls",
+    image: "deck-the-halls"
+  }
+];
+
+
+/* --- js/data/missions/christmas-2026/light-festival.js --- */
+window.MISSIONS_CHRISTMAS_2026_LIGHT_FESTIVAL = [
+  {
+    title: "Light Festival",
+    missionType: "Christmas 2026",
+    difficulty: "CHRISTMAS",
+    location: "Park – Talk to Santa",
+    description: "We need some candles to make dinner fancy, could you keep an eye out for us? Maybe a nice candelabra? Something to really tie the room together!",
+    howToComplete: "Sell 1 Menorah",
+    rewards: ["750 Snowflakes"],
+    tipsAndInfo: [],
+    id: "light-festival",
+    image: "light-festival"
+  }
+];
+
+
+/* --- js/data/missions/christmas-2026/lost-elves.js --- */
+window.MISSIONS_CHRISTMAS_2026_LOST_ELVES = [
+  {
+    title: "Lost Elves",
+    missionType: "Christmas 2026",
+    difficulty: "CHRISTMAS",
+    location: "North Pole – Talk to Santa",
+    description: "Ho ho ho, Santa's in a little bit of a pickle you see! I left the workshop unlocked last night, and all my elves escaped. If you can find them for me, I'll put you on the nice list!",
+    howToComplete: "Find 16 lost elves",
+    rewards: ["Christmas Bag", "1,500 Snowflakes"],
+    tipsAndInfo: [],
+    id: "lost-elves",
+    image: "lost-elves"
+  }
+];
+
+
+/* --- js/data/missions/christmas-2026/silent-night.js --- */
+window.MISSIONS_CHRISTMAS_2026_SILENT_NIGHT = [
+  {
+    title: "Silent Night",
+    missionType: "Christmas 2026",
+    difficulty: "CHRISTMAS",
+    location: "North Pole – Talk to Santa",
+    description: "Ho ho ho, some dastardly criminals have been raiding us in the North Pole! I believe they're after my presents! If you could put a good scare into them, maybe they'll stay away until next year!",
+    howToComplete: "Get 20 kills at night",
+    rewards: ["10,000 Snowflakes"],
+    tipsAndInfo: [],
+    id: "silent-night",
+    image: "silent-night"
+  }
+];
+
+
+/* --- js/data/missions/christmas-2026/unwrapper.js --- */
+window.MISSIONS_CHRISTMAS_2026_UNWRAPPER = [
+  {
+    title: "Unwrapper",
+    missionType: "Christmas 2026",
+    difficulty: "CHRISTMAS",
+    location: "Park – Talk to Santa",
+    description: "Santa doesn't wrap all these gifts just for no-one to open them! Go open 30 gifts!",
+    howToComplete: "Open 30 Presents",
+    rewards: ["1,500 Snowflakes"],
+    tipsAndInfo: [],
+    id: "unwrapper",
+    image: "unwrapper"
   }
 ];
 
@@ -904,6 +989,23 @@ window.MISSIONS_GAME_GET_ROLLING = [
 ];
 
 
+/* --- js/data/missions/military/globe-trotter.js --- */
+window.MISSIONS_MILITARY_GLOBE_TROTTER = [
+  {
+    title: "Globe Trotter",
+    missionType: "Military",
+    difficulty: "MEDIUM",
+    location: "Fort Emberreach – Talk to Chief",
+    description: "That antique globe in the library – someone from high command has their eye on it. Doing them a favor could really get you going places. Go see if you can rip that thing off.",
+    howToComplete: "Find the Old Globe and teleport with the Old Globe",
+    rewards: ["1,200 Military XP", "$40,000"],
+    tipsAndInfo: [],
+    id: "globe-trotter",
+    image: "globe-trotter"
+  }
+];
+
+
 /* --- js/data/missions/military/introduction.js --- */
 window.MISSIONS_MILITARY_INTRODUCTION = [
   {
@@ -929,7 +1031,7 @@ window.MISSIONS_MILITARY_LAB_RAIDER = [
     difficulty: "MEDIUM",
     location: "Fort Emberreach – Talk to Chief",
     description: "Deep in the lab, Vortex was doing some crazy experiments. I don't even understand what they were doing with some of this stuff. That's not for me to think about though. People will pay up for these as anomalies, so let's get crackin'!",
-    howToComplete: "Find Suspicious Cake; Find Neutrino Cola; Find Void Rose",
+    howToComplete: "Find Suspicious Cake and Neutrino Cola and Void Rose",
     rewards: ["500 Military XP", "$8,000"],
     tipsAndInfo: [],
     id: "lab-raider",
@@ -951,6 +1053,18 @@ window.MISSIONS_MILITARY_LAB_SMUGGLER = [
     tipsAndInfo: [],
     id: "lab-smuggler",
     image: "lab-smuggler-1"
+  },
+  {
+    title: "Lab Smuggler - Part 2",
+    missionType: "Military",
+    difficulty: "MEDIUM",
+    location: "Fort Emberreach – Talk to Chief",
+    description: "Get in there, grab anything that looks worthwhile, and get back out before the place seals shut. Bring it all to me and I'll get in touch with buyers. Let's make some money!",
+    howToComplete: "Sell $100,000 worth of military loot to Chief",
+    rewards: ["350 Military XP", "$20,000"],
+    tipsAndInfo: [],
+    id: "lab-smuggler-2",
+    image: "lab-smuggler-2"
   }
 ];
 
@@ -963,7 +1077,7 @@ window.MISSIONS_MILITARY_RESTORE_POWER = [
     difficulty: "MEDIUM",
     location: "Fort Emberreach – Talk to Chief",
     description: "We need you to spearhead our bunker assault – right now it's impossible for us to maneuver down there. Get in there, get the power on, and clear us a path.",
-    howToComplete: "Locate Bunker 01; Restore floor power",
+    howToComplete: "Locate Bunker 01 and restore floor power",
     rewards: ["250 Military XP", "$7,500"],
     tipsAndInfo: [],
     id: "restore-power",
@@ -975,7 +1089,7 @@ window.MISSIONS_MILITARY_RESTORE_POWER = [
     difficulty: "MEDIUM",
     location: "Fort Emberreach – Talk to Chief",
     description: "We need you to spearhead our bunker assault – right now it's impossible for us to maneuver down there. Get in there, get the power on, and clear us a path.",
-    howToComplete: "Reach Floor 2; Power on all 6 electrical panels",
+    howToComplete: "To complete this objective, you must reach Floor 2 and power on all 6 electrical panels.",
     rewards: ["400 Military XP", "$12,000"],
     tipsAndInfo: [],
     id: "restore-power-2",
@@ -992,7 +1106,7 @@ window.MISSIONS_MILITARY_SUPPLY_HUNT = [
     difficulty: "MEDIUM",
     location: "Fort Emberreach – Talk to Chief",
     description: "We're stretched thin down there: our supply chain isn't looking so hot. We're going to have to cannibalize the bunker for supplies. Break open those storage crates and let's see what we can find.",
-    howToComplete: "Open 40 Green Military Cargo Crates; Open 5 Red Military Cargo Crates",
+    howToComplete: "Open 40 Green Military Cargo Crates and 5 Red Military Cargo Crates",
     rewards: ["300 Military XP", "$6,000"],
     tipsAndInfo: [],
     id: "supply-hunt",
@@ -1026,6 +1140,23 @@ window.MISSIONS_MILITARY_TANK_BUSTER = [
     tipsAndInfo: [],
     id: "tank-buster-2",
     image: "tank-buster"
+  }
+];
+
+
+/* --- js/data/missions/military/void-hunter.js --- */
+window.MISSIONS_MILITARY_VOID_HUNTER = [
+  {
+    title: "Void Hunter",
+    missionType: "Military",
+    difficulty: "MEDIUM",
+    location: "Fort Emberreach – Talk to Chief",
+    description: "Intel suggests that Vortex Corporation had some kind of top secret research program investigating the properties of a rare 'Void Gem'. We've searched the bunker all over and we couldn't find it: but it's in there somewhere. Pull it out for us.",
+    howToComplete: "Find 1 Void Gem and bring Chief 1 Void Gem",
+    rewards: ["2,000 Military XP", "$60,000"],
+    tipsAndInfo: [],
+    id: "void-hunter",
+    image: "void-hunter"
   }
 ];
 

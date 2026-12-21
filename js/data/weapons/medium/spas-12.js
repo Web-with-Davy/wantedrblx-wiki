@@ -2,7 +2,7 @@ window.WEAPON_SPAS_12 = [
   {
     name: "SPAS-12",
     category: "Medium",
-    description: "It is somehow more expensive than the Benelli and weaker than the Benelli.",
+    description: "6-round Medium shotgun firing 8 pellets per shot with a 0.8-second reload.",
     price: { buy: 2000000, reBuy: 6000, sell: 1800 },
     stats: { ammo: "6/90", ammoPrice: "$360 for 6", pellets: 8, damage: "Head-7/Torso-5/Limbs-4", firerate: 200, reload: 0.8, accuracy: "±3.50m @ 25m" },
     attachments: {

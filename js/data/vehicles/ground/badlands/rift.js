@@ -2,7 +2,7 @@ window.VEHICLE_RIFT = [
   {
     name: "Rift",
     category: "Motorcycle",
-    obtaining: "Randys Motorshop",
+    obtaining: "Randy's Motorshop",
     description: "The best and rarest motorcycle",
     type: "ground",
     contractPrice: "Un-Buyable",

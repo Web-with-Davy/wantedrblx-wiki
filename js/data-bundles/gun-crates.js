@@ -43,7 +43,7 @@ window.GUN_CRATE_LIGHT_CARBINE = [
 
 /* --- js/data/gun-crates/m4a1-crate.js --- */
 window.GUN_CRATE_M4A1 = [
-  { name: "M4A1 Crate", id: "m4a1-crate", description: "It is a crate that gives you a free M4A1 with an ACOG Sight, Horizontal Foregrip, and Tactical Laser pre-attached.", showMoreButton: false, gun: "M4A1", cooldown: "5 Days", location: "Harris Airports baggage area, next to where the planes dock" }
+  { name: "M4A1 Crate", id: "m4a1-crate", description: "It is a crate that gives you a free M4A1 with an ACOG Sight, Horizontal Foregrip, and Tactical Laser pre-attached.", showMoreButton: false, gun: "M4A1", cooldown: "5 Days", location: "Harris Airport's baggage area, next to where the planes dock" }
 ];
 
 
@@ -79,7 +79,7 @@ window.GUN_CRATE_UMP_45 = [
 
 /* --- js/data/gun-crates/uzi-crate.js --- */
 window.GUN_CRATE_UZI = [
-  { name: "Uzi Crate", id: "uzi-crate", description: "It is a crate that gives you a free Uzi with an Uzi Stock pre-attached", gun: "Uzi", cooldown: "1 Day", location: "Outside Fort Emberreach's - Desert Area in a RV" }
+  { name: "Uzi Crate", id: "uzi-crate", description: "It is a crate that gives you a free Uzi with an Uzi Stock pre-attached.", gun: "Uzi", cooldown: "1 Day", location: "Outside Fort Emberreach - Desert Area in an RV" }
 ];
 
 window.__WANTED_DATA_BUNDLED = true;

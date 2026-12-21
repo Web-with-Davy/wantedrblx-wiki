@@ -2,7 +2,7 @@ window.WEAPON_BENELLI_M1014 = [
   {
     name: "Benelli M1014",
     category: "Medium",
-    description: "Too beginner friendly, too annoying",
+    description: "Semi-automatic shotgun firing 8 pellets per shot with a 0.8-second reload.",
     price: { buy: 45000, reBuy: 1000, sell: 300 },
     stats: { ammo: "30/270", ammoPrice: "$120 for 6", pellets: 8, damage: "Head-5/Torso-4/Limbs-3", firerate: 230, reload: 0.8, accuracy: "±3.50m @ 25m" },
     attachments: {

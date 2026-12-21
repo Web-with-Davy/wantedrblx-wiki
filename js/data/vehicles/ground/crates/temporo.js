@@ -3,7 +3,7 @@ window.VEHICLE_TEMPORO = [
     name: "Temporo",
     category: "Car",
     obtaining: "Vehicle Crates",
-    description: "It looks like a car made out of LEGO, but it is very speedy.",
+    description: "Super car from Premium Vehicle Crates with 71 top speed and 62 acceleration.",
     type: "ground",
     contractPrice: "Un-Buyable",
     repairPrice: 7500,

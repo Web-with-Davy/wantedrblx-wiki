@@ -53,30 +53,30 @@ window.VALUABLES_MILITARY = [
     name: "Anti-Matter Capsule",
     rarity: "MYTHIC",
     category: "Military",
-    price: 7777,
+    price: 5555,
     weight: 10,
     commonLocation: "Fort Emberreach",
-    sellRewards: [{ currency: "Military XP", amount: 1777 }],
+    sellRewards: [{ currency: "Military XP", amount: 555 }],
     description: ""
   },
   {
     name: "Cryo Coolant",
     rarity: "EPIC",
     category: "Military",
-    price: 750,
+    price: 500,
     weight: 4,
     commonLocation: "Fort Emberreach",
-    sellRewards: [{ currency: "Military XP", amount: 125 }],
+    sellRewards: [{ currency: "Military XP", amount: 100 }],
     description: ""
   },
   {
     name: "Ice Crystal",
     rarity: "EPIC",
     category: "Military",
-    price: 2500,
+    price: 2000,
     weight: 4,
     commonLocation: "Fort Emberreach",
-    sellRewards: [{ currency: "Military XP", amount: 300 }],
+    sellRewards: [{ currency: "Military XP", amount: 200 }],
     description: ""
   },
   {
@@ -96,7 +96,7 @@ window.VALUABLES_MILITARY = [
     price: 6666,
     weight: 2,
     commonLocation: "Fort Emberreach",
-    sellRewards: [{ currency: "Military XP", amount: 600 }],
+    sellRewards: [{ currency: "Military XP", amount: 300 }],
     description: ""
   },
   {

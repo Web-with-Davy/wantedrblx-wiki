@@ -2,7 +2,7 @@ window.VEHICLE_MULE = [
   {
     name: "Mule",
     category: "Military",
-    obtaining: "Randys Motorshop",
+    obtaining: "Randy's Motorshop",
     description: "A three-seat cruiser motorcycle.",
     type: "ground",
     contractPrice: 25000,

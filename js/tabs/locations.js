@@ -138,7 +138,7 @@ const MAP_PINS = [
   },
   {
     id: "motorshop",
-    name: "Randys Motorshop",
+    name: "Randy's Motorshop",
     color: "#893f4c",
     icon: "images/map/Markers/Motorshop.webp",
     iconSize: 36,

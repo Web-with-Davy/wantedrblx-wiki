@@ -1,7 +1,7 @@
-window.MISSIONS_CHRISTMAS_SANTAS_HELPER = [
+window.MISSIONS_CHRISTMAS_2025_SANTAS_HELPER = [
   {
     title: "Santas Helper",
-    missionType: "Christmas",
+    missionType: "Christmas 2025",
     difficulty: "CHRISTMAS",
     location: "Park – Talk to Santa",
     description: "I was flying over the mountains into the city and a gust of wind knocked my sleigh and presents out of the sky! Please, help me find them! Christmas depends on it!",

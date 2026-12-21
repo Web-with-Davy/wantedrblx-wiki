@@ -7,11 +7,106 @@ window.VALUABLES_4TH_OF_JULY = [
 
 /* --- js/data/valuables/christmas.js --- */
 window.VALUABLES_CHRISTMAS = [
-  { name: "Green Ornament", rarity: "CHRISTMAS", price: 75, priceNonContract: false, weight: 1, commonLocation: "Small Presents", description: "" },
-  { name: "Blue Ornament", rarity: "CHRISTMAS", price: 100, priceNonContract: false, weight: 1, commonLocation: "Small Presents", description: "" },
-  { name: "Red Ornament", rarity: "CHRISTMAS", price: 125, priceNonContract: false, weight: 1, commonLocation: "Small Presents", description: "" },
-  { name: "Striped Ornament", rarity: "CHRISTMAS", price: 275, priceNonContract: false, weight: 1, commonLocation: "Small Presents", description: "" },
-  { name: "Candy Cane", rarity: "CHRISTMAS", price: 777, priceNonContract: false, weight: 2, commonLocation: "Huge Presents", description: "" },
+  {
+    name: "Green Ornament",
+    rarity: "CHRISTMAS",
+    price: 50,
+    priceNonContract: false,
+    weight: 1,
+    commonLocation: "Small Presents",
+    sellRewards: [{ currency: "Snowflakes", amount: 50 }],
+    description: ""
+  },
+  {
+    name: "Blue Ornament",
+    rarity: "CHRISTMAS",
+    price: 75,
+    priceNonContract: false,
+    weight: 1,
+    commonLocation: "Small Presents",
+    sellRewards: [{ currency: "Snowflakes", amount: 75 }],
+    description: ""
+  },
+  {
+    name: "Red Ornament",
+    rarity: "CHRISTMAS",
+    price: 100,
+    priceNonContract: false,
+    weight: 1,
+    commonLocation: "Small Presents",
+    sellRewards: [{ currency: "Snowflakes", amount: 100 }],
+    description: ""
+  },
+  {
+    name: "Striped Ornament",
+    rarity: "CHRISTMAS",
+    price: 200,
+    priceNonContract: false,
+    weight: 1,
+    commonLocation: "Small Presents",
+    sellRewards: [{ currency: "Snowflakes", amount: 200 }],
+    description: ""
+  },
+  {
+    name: "Candy Cane",
+    rarity: "CHRISTMAS",
+    price: 555,
+    priceNonContract: false,
+    weight: 2,
+    commonLocation: "Huge Presents",
+    sellRewards: [{ currency: "Snowflakes", amount: 666 }],
+    description: ""
+  },
+  {
+    name: "Blue Candy Cane",
+    rarity: "CHRISTMAS",
+    price: 777,
+    priceNonContract: false,
+    weight: 2,
+    commonLocation: "Huge Presents",
+    sellRewards: [{ currency: "Snowflakes", amount: 888 }],
+    description: ""
+  },
+  {
+    name: "Fruit Cake",
+    rarity: "CHRISTMAS",
+    price: 300,
+    priceNonContract: false,
+    weight: 4,
+    commonLocation: "Small Presents",
+    sellRewards: [{ currency: "Snowflakes", amount: 200 }],
+    description: ""
+  },
+  {
+    name: "Holiday Bell",
+    rarity: "CHRISTMAS",
+    price: 250,
+    priceNonContract: false,
+    weight: 4,
+    commonLocation: "Small Presents",
+    sellRewards: [{ currency: "Snowflakes", amount: 300 }],
+    description: ""
+  },
+  {
+    name: "Peppermint Bark",
+    rarity: "CHRISTMAS",
+    price: 50,
+    priceNonContract: false,
+    weight: 1,
+    commonLocation: "Small Presents",
+    sellRewards: [{ currency: "Snowflakes", amount: 75 }],
+    description: ""
+  },
+  {
+    name: "Wreath",
+    rarity: "CHRISTMAS",
+    price: 200,
+    priceNonContract: false,
+    weight: 3,
+    commonLocation: "Small Presents",
+    sellRewards: [{ currency: "Snowflakes", amount: 125 }],
+    description: ""
+  },
   { name: "Gold Ornament", rarity: "CHRISTMAS", price: 1000, priceNonContract: false, weight: 1, commonLocation: "Huge Presents", description: "" },
   { name: "Nutcracker", rarity: "CHRISTMAS", price: 1892, priceNonContract: false, weight: 3, commonLocation: "Huge Presents", description: "" },
   { name: "Snowglobe", rarity: "CHRISTMAS", price: 8888, priceNonContract: false, weight: 6, commonLocation: "Huge Presents", description: "" },
@@ -405,30 +500,30 @@ window.VALUABLES_MILITARY = [
     name: "Anti-Matter Capsule",
     rarity: "MYTHIC",
     category: "Military",
-    price: 7777,
+    price: 5555,
     weight: 10,
     commonLocation: "Fort Emberreach",
-    sellRewards: [{ currency: "Military XP", amount: 1777 }],
+    sellRewards: [{ currency: "Military XP", amount: 555 }],
     description: ""
   },
   {
     name: "Cryo Coolant",
     rarity: "EPIC",
     category: "Military",
-    price: 750,
+    price: 500,
     weight: 4,
     commonLocation: "Fort Emberreach",
-    sellRewards: [{ currency: "Military XP", amount: 125 }],
+    sellRewards: [{ currency: "Military XP", amount: 100 }],
     description: ""
   },
   {
     name: "Ice Crystal",
     rarity: "EPIC",
     category: "Military",
-    price: 2500,
+    price: 2000,
     weight: 4,
     commonLocation: "Fort Emberreach",
-    sellRewards: [{ currency: "Military XP", amount: 300 }],
+    sellRewards: [{ currency: "Military XP", amount: 200 }],
     description: ""
   },
   {
@@ -448,7 +543,7 @@ window.VALUABLES_MILITARY = [
     price: 6666,
     weight: 2,
     commonLocation: "Fort Emberreach",
-    sellRewards: [{ currency: "Military XP", amount: 600 }],
+    sellRewards: [{ currency: "Military XP", amount: 300 }],
     description: ""
   },
   {
@@ -646,7 +741,8 @@ window.VALUABLES_MILITARY = [
 
 /* --- js/data/valuables/miscellaneous.js --- */
 window.VALUABLES_MISCELLANEOUS = [
-
+  { name: "Bank Cash Pile", rarity: "COMMON", category: "Miscellaneous", price: 200, weight: 0, commonLocation: "Bank of Oasis", description: "" },
+  { name: "Military Cash Pile", rarity: "EPIC", category: "Miscellaneous", price: 2500, weight: 0, commonLocation: "Fort Emberreach", description: "" }
 ];
 
 

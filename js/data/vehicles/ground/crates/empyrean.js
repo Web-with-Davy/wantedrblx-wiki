@@ -3,7 +3,7 @@ window.VEHICLE_EMPYREAN = [
     name: "Empyrean",
     category: "Car",
     obtaining: "Vehicle Crates",
-    description: "Fastest ground vehicle in the game, flex rights",
+    description: "Fastest ground vehicle in the game, obtained from Premium Vehicle Crates.",
     type: "ground",
     contractPrice: "Un-Buyable",
     repairPrice: 7500,

@@ -8,7 +8,7 @@ window.VEHICLE_REAPER = [
     contractPrice: "Un-Buyable",
     repairPrice: 7500,
     repairPriceGarage: 2250,
-    requirement: "Halloween Even Shop",
+    requirement: "Halloween Event Shop",
     stats: { vehicleType: "Super", seats: 2, topSpeed: 70, acceleration: 65, braking: 77, Health: "Body-200/Wheels-100", armor: 0 }
   }
 ];
