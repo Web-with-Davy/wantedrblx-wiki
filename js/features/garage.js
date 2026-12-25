@@ -26,9 +26,18 @@ function initGarage(onOpen) {
         if (garageIntro) garageIntro.classList.add("open");
         if (onOpen) onOpen(false);
 
-        setTimeout(() => {
-            if (garageIntro) garageIntro.remove();
-        }, 1500);
+        if (!garageIntro) return;
+
+        if (typeof garageIntro.animate === 'function' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            garageIntro.style.pointerEvents = 'none';
+            garageIntro.animate(
+                [{ opacity: 1 }, { opacity: 0 }],
+                { duration: 900, easing: 'ease-out', fill: 'forwards' }
+            ).finished.catch(() => {}).then(() => garageIntro.remove());
+            return;
+        }
+
+        garageIntro.remove();
     };
 
     setTimeout(openSequence, 500);
