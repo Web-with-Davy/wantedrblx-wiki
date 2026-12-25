@@ -27,4 +27,4 @@ window.VAULTS_DATA = [
   { name: "Diamond Vault", rarity: "UNOBTAINABLE", rarityPercent: "Admin Abuse Only", priceMin: 300000, priceMax: 325000 }
 ];
 
-window.__WANTED_DATA_BUNDLED = true;
+window.__WANTED_DATA_BUNDLE_CATEGORIES = ["atms"];

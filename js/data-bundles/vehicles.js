@@ -703,4 +703,4 @@ window.VEHICLE_BLADE = [
   }
 ];
 
-window.__WANTED_DATA_BUNDLED = true;
+window.__WANTED_DATA_BUNDLE_CATEGORIES = ["vehicles"];

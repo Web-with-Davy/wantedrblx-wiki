@@ -1,8 +1,13 @@
 function loadScripts(paths) {
   const version = window.__WANTED_VERSION || document.querySelector('meta[name="app-version"]')?.content;
-  const filteredPaths = window.__WANTED_DATA_BUNDLED
-    ? paths.filter(p => !p.startsWith('js/data/'))
-    : paths;
+  const allDataBundled = window.__WANTED_DATA_BUNDLED === true;
+  const bundledCategories = new Set(window.__WANTED_DATA_BUNDLE_CATEGORIES || []);
+  const filteredPaths = paths.filter(path => {
+    if (!path.startsWith('js/data/')) return true;
+    if (allDataBundled) return false;
+    const category = path.split('/')[2];
+    return !bundledCategories.has(category);
+  });
 
   if (filteredPaths.length === 0) return Promise.resolve();
 

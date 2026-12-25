@@ -35,13 +35,14 @@ for (const [name, directory] of Object.entries(groups)) {
     const guides = path.join(dataDir, 'category-guides.js');
     if (fs.existsSync(guides)) sections.push(fs.readFileSync(guides, 'utf8'));
   }
-  const output = `/* AUTO-GENERATED data bundle: ${name} */\n${sections.join('\n\n')}\nwindow.__WANTED_DATA_BUNDLED = true;\n`;
+  const bundledCategories = name === 'shared' ? [] : [name];
+  const output = `/* AUTO-GENERATED data bundle: ${name} */\n${sections.join('\n\n')}\nwindow.__WANTED_DATA_BUNDLE_CATEGORIES = ${JSON.stringify(bundledCategories)};\n`;
   fs.writeFileSync(path.join(outputDir, `${name}.js`), output, 'utf8');
 }
 
 const guides = path.join(dataDir, 'category-guides.js');
 if (fs.existsSync(guides)) {
-  fs.writeFileSync(path.join(outputDir, 'shared.js'), `/* AUTO-GENERATED shared wiki data */\n${fs.readFileSync(guides, 'utf8')}\nwindow.__WANTED_DATA_BUNDLED = true;\n`, 'utf8');
+  fs.writeFileSync(path.join(outputDir, 'shared.js'), `/* AUTO-GENERATED shared wiki data */\n${fs.readFileSync(guides, 'utf8')}\nwindow.__WANTED_DATA_BUNDLE_CATEGORIES = [];\n`, 'utf8');
 }
 
 console.log(`Built ${fs.readdirSync(outputDir).filter(file => file.endsWith('.js')).length} route data bundles.`);

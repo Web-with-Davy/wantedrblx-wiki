@@ -2098,4 +2098,4 @@ window.MISSIONS_SIR_B_WEAPONS_CACHE = [
   }
 ];
 
-window.__WANTED_DATA_BUNDLED = true;
+window.__WANTED_DATA_BUNDLE_CATEGORIES = ["missions"];

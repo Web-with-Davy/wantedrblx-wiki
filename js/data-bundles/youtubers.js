@@ -30,4 +30,4 @@ window.YOUTUBER_CREATOR_4 = {
   channelUrl: "https://www.youtube.com/@Revndetta"
 };
 
-window.__WANTED_DATA_BUNDLED = true;
+window.__WANTED_DATA_BUNDLE_CATEGORIES = ["youtubers"];

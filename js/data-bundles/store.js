@@ -49,4 +49,4 @@ window.STORE_PACKS = [
   { name: "Vanguard Pack", description: "Includes the Vanguard car, SPAS-12 and x3 Money Printers", robuxPrice: 1249 }
 ];
 
-window.__WANTED_DATA_BUNDLED = true;
+window.__WANTED_DATA_BUNDLE_CATEGORIES = ["store"];

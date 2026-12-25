@@ -30,4 +30,4 @@ window.PROMO_CODES_EXPIRED = [
   { code: "EVIDENCE", reward: "x2 Basic Vehicle Crates", active: false }
 ];
 
-window.__WANTED_DATA_BUNDLED = true;
+window.__WANTED_DATA_BUNDLE_CATEGORIES = ["promo-codes"];

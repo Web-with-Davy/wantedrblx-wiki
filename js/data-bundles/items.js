@@ -60,4 +60,4 @@ window.ITEM_TOOLS_VAULT_CRACKER = [
   }
 ];
 
-window.__WANTED_DATA_BUNDLED = true;
+window.__WANTED_DATA_BUNDLE_CATEGORIES = ["items"];

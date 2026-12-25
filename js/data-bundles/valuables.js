@@ -839,4 +839,4 @@ window.VALUABLES_TECH = [
   { name: "RAM", rarity: "COMMON", category: "Tech", price: 100, weight: 1, commonLocation: "Tech Shack Store", description: "" }
 ];
 
-window.__WANTED_DATA_BUNDLED = true;
+window.__WANTED_DATA_BUNDLE_CATEGORIES = ["valuables"];

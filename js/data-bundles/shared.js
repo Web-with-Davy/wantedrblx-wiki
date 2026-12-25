@@ -215,4 +215,4 @@
   }
 })(typeof window === 'object' ? window : globalThis);
 
-window.__WANTED_DATA_BUNDLED = true;
+window.__WANTED_DATA_BUNDLE_CATEGORIES = [];

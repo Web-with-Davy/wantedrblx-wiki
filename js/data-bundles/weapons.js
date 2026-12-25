@@ -697,4 +697,4 @@ window.WEAPON_UMP_45 = [
   }
 ];
 
-window.__WANTED_DATA_BUNDLED = true;
+window.__WANTED_DATA_BUNDLE_CATEGORIES = ["weapons"];

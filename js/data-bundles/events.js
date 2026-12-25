@@ -58,4 +58,4 @@ window.EVENT_JULY_4TH_2026 = [
   }
 ];
 
-window.__WANTED_DATA_BUNDLED = true;
+window.__WANTED_DATA_BUNDLE_CATEGORIES = ["events"];

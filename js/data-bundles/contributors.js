@@ -22,4 +22,4 @@ window.CONTRIBUTORS_STAFF = [
   { name: "Hyper", title: "Wiki Staff" }
 ];
 
-window.__WANTED_DATA_BUNDLED = true;
+window.__WANTED_DATA_BUNDLE_CATEGORIES = ["contributors"];
