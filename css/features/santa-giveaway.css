@@ -342,6 +342,63 @@
     color: #345b43;
 }
 
+.santa-winner-name {
+    margin: 0 0 14px;
+    color: #345b43;
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 5vw, 2.25rem);
+    font-weight: 800;
+    line-height: 1.12;
+}
+
+.santa-winner-copy {
+    margin: 0 0 10px;
+    max-width: 54ch;
+    font-family: var(--font-body);
+}
+
+.santa-giveaway-entries {
+    margin-top: 14px;
+    border-top: 1px solid #c9b999;
+    border-bottom: 1px solid #c9b999;
+    font-family: var(--font-body);
+}
+
+.santa-giveaway-entries summary {
+    padding: 11px 2px;
+    color: #345b43;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.santa-giveaway-entries summary:focus-visible {
+    outline: 3px solid #2a6947;
+    outline-offset: 3px;
+}
+
+.santa-giveaway-entries ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-height: 180px;
+    overflow-y: auto;
+    gap: 4px 14px;
+    margin: 0;
+    padding: 4px 2px 12px;
+    list-style: none;
+}
+
+.santa-giveaway-entries li {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    color: #514936;
+    font-size: .78rem;
+}
+
+.santa-giveaway-entries .santa-winner-entry {
+    color: #345b43;
+    font-weight: 900;
+}
+
 @media (max-width: 480px) {
     .santa-giveaway-notice {
         right: 10px;
@@ -380,6 +437,11 @@
     .santa-letter-actions {
         display: grid;
         grid-template-columns: 1fr;
+    }
+
+    .santa-giveaway-entries ul {
+        grid-template-columns: 1fr;
+        max-height: 180px;
     }
 }
 

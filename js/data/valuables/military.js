@@ -226,17 +226,17 @@ window.VALUABLES_MILITARY = [
     price: 1000,
     weight: 2,
     commonLocation: "Fort Emberreach",
-    sellRewards: [{ currency: "Military XP", amount: 250 }],
+    sellRewards: [{ currency: "Military XP", amount: 200 }],
     description: ""
   },
   {
     name: "Warp Drive",
     rarity: "EPIC",
     category: "Military",
-    price: 1800,
+    price: 1300,
     weight: 6,
     commonLocation: "Fort Emberreach",
-    sellRewards: [{ currency: "Military XP", amount: 550 }],
+    sellRewards: [{ currency: "Military XP", amount: 120 }],
     description: ""
   },
   {

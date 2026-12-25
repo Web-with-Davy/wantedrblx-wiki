@@ -11,55 +11,6 @@ afterEach(() => {
   else globalThis.caches = originalCaches;
 });
 
-test('stores an opted-in giveaway username through the Cloudflare Worker route', async () => {
-  let insertedEntry;
-  const database = {
-    prepare(statement) {
-      return {
-        bind(...values) {
-          return {
-            async run() {
-              insertedEntry = { statement, values };
-              return { success: true };
-            }
-          };
-        }
-      };
-    }
-  };
-
-  const response = await worker.fetch(new Request('https://worker.test/giveaway/entries', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ username: 'Test_User', consent: true })
-  }), { GIVEAWAY_ENTRIES: database });
-
-  assert.equal(response.status, 200);
-  assert.deepEqual(await response.json(), { accepted: true });
-  assert.deepEqual(insertedEntry.values.slice(0, 2), ['test_user', 'Test_User']);
-  assert.match(insertedEntry.statement, /INSERT INTO giveaway_entries/);
-  assert.match(insertedEntry.statement, /ON CONFLICT\(username_normalized\) DO NOTHING/);
-});
-
-test('rejects giveaway entries without consent or a valid Roblox username', async () => {
-  let called = false;
-  const database = {
-    prepare() {
-      called = true;
-      throw new Error('Invalid entry should not reach D1');
-    }
-  };
-
-  const response = await worker.fetch(new Request('https://worker.test/giveaway/entries', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ username: 'x!', consent: false })
-  }), { GIVEAWAY_ENTRIES: database });
-
-  assert.equal(response.status, 400);
-  assert.equal(called, false);
-});
-
 test('returns Wanted livestreams with public views and likes', async () => {
   globalThis.caches = {
     default: {
@@ -390,4 +341,24 @@ test('falls back to channel videos page when RSS feed returns 404', async () => 
   assert.equal(payload.videos.ExampleCreator[0].title, 'Roblox Wanted: Big Update');
   assert.equal(payload.videos.ExampleCreator[0].views, 500);
   assert.equal(payload.videos.ExampleCreator[0].likes, 11);
+});
+
+test('rejects giveaway entries after the event is closed', async () => {
+  let called = false;
+  const database = {
+    prepare() {
+      called = true;
+      throw new Error('Closed entries should not reach D1');
+    }
+  };
+
+  const response = await worker.fetch(new Request('https://worker.test/giveaway/entries', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ username: 'Test_User', consent: true })
+  }), { GIVEAWAY_ENTRIES: database });
+
+  assert.equal(response.status, 410);
+  assert.deepEqual(await response.json(), { error: 'Giveaway closed', winner: 'hiztmg' });
+  assert.equal(called, false);
 });
