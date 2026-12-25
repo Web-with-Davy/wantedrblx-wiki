@@ -65,9 +65,14 @@ function run() {
           Contents: item.gun,
           Cooldown: item.cooldown,
           Price: item.price?.buy ?? item.contractPrice ?? item.price,
-          'Cash range': typeof item.priceMin === 'number' && typeof item.priceMax === 'number'
-            ? `${item.priceMin}-${item.priceMax}`
-            : null,
+          'Buy price': item.price?.buy,
+          'Rebuy price': item.price?.reBuy ?? item.rebuyPrice,
+          'Sell price': item.price?.sell ?? item.sellPrice,
+          'Minimum cash': item.priceMin,
+          'Maximum cash': item.priceMax,
+          'Cash limit': item.cashLimit,
+          'Ammo price': item.ammoPrice,
+          Requirement: item.requirement,
           Reward: Array.isArray(item.rewards) ? item.rewards.join(', ') : item.rewards,
           ...stats,
         };
@@ -89,6 +94,7 @@ function run() {
     if (key.startsWith('VEHICLE_')) mapItem('vehicles', 'vehicles');
     if (key.startsWith('GUN_CRATE_')) mapItem('gun-crates', 'crates');
     if (key.startsWith('ITEM_')) mapItem('items', 'items');
+    if (key.startsWith('STORE_')) mapItem('store', 'store');
     if (key.startsWith('MISSIONS_')) mapItem('missions', 'missions');
     if (key.startsWith('NPC_')) mapItem('npcs', 'npcs');
     if (key.startsWith('EVENT_')) mapItem('events', 'events');

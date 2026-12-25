@@ -31,7 +31,15 @@ const ITEM_PAGE_REGISTRY = {
   },
   valuables: {
     label: 'VALUABLES', emoji: '💎',
-    getData: () => [...(window.VALUABLES_DATA || []), ...(window.CHRISTMAS_VALUABLES_DATA || []), ...(window.FOURTH_OF_JULY_VALUABLES_DATA || []), ...(window.EASTER_VALUABLES_DATA || []), ...(window.HALLOWEEN_VALUABLES_DATA || [])],
+    getData: () => {
+      const records = [...(window.VALUABLES_DATA || []), ...(window.CHRISTMAS_VALUABLES_DATA || []), ...(window.FOURTH_OF_JULY_VALUABLES_DATA || []), ...(window.EASTER_VALUABLES_DATA || []), ...(window.HALLOWEEN_VALUABLES_DATA || [])];
+      const uniqueRecords = new Map();
+      for (const item of records) {
+        const id = item.id || _ipSlug(item.name || item.title || item.code || '');
+        uniqueRecords.set(id, item);
+      }
+      return [...uniqueRecords.values()];
+    },
     folder: 'valuables',
     renderDetails: renderValuableDetails,
   },
@@ -61,7 +69,7 @@ const ITEM_PAGE_REGISTRY = {
   },
   atms: {
     label: 'ATMs & VAULTS', emoji: '🏧',
-    getData: () => window.ATMS_DATA || [],
+    getData: () => [...(window.ATMS_DATA || []), ...(window.VAULTS_DATA || [])],
     folder: 'atms',
     renderDetails: renderATMDetails,
   },
@@ -73,22 +81,7 @@ function _ipSlug(str) {
 }
 
 function hasIndexableItemContent(item) {
-  const description = String(item.description || '').trim();
-  if (description.length >= 60 && !/^(unknown|\?|tbd|coming soon)$/i.test(description)) return true;
-
-  const fields = [
-    item.category, item.missionType, item.obtaining, item.location, item.commonLocation,
-    item.difficulty, item.team, item.rarity, item.gun, item.cooldown,
-    item.contractPrice, item.price?.buy, item.price?.reBuy, item.price?.sell, item.price, item.priceMin, item.priceMax, item.rebuyPrice,
-    item.ammoPrice, item.requirement, item.sellPrice,
-    ...Object.values(item.stats || {}),
-  ];
-  const usefulFacts = new Set(fields.filter(value => {
-    if (!['string', 'number'].includes(typeof value)) return false;
-    const text = String(value).trim();
-    return text && !/^(\?|\? - \?|unknown|nowhere|tbd|coming soon)$/i.test(text);
-  }).map(value => String(value).trim()));
-  return usefulFacts.size >= 3;
+  return window.WANTED_ITEM_INDEXABILITY?.isIndexableItemContent(item) || false;
 }
 
 function setItemPageMeta(item, category, id, name, image) {
@@ -1310,10 +1303,14 @@ function renderEventDetails(item) {
 
 function renderATMDetails(item) {
   const f = typeof formatPrice === 'function' ? formatPrice : (v => v);
+  const cashRange = typeof item.priceMin === 'number' && typeof item.priceMax === 'number'
+    ? `${f(item.priceMin)} – ${f(item.priceMax)}`
+    : null;
   const statsHtml = [
     _stat('Type', item.type),
     _stat('Location', item.location),
     _stat('Cash Limit', f(item.cashLimit) || item.cashLimit),
+    _stat('Cash Range', cashRange),
   ].join('');
 
   return `

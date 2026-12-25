@@ -29,7 +29,8 @@ function renderPrivacy() {
 
             <section class="policy-section">
                 <h2>Cookies and consent</h2>
-                <p>Google AdSense is loaded only on eligible game-reference pages; this privacy page does not request an advertisement. Available advertising personalization and consent options depend on Google's controls and your location. Ad Settings can change personalization preferences but may not disable all advertising.</p>
+                <p>Google ad requests are made only on eligible game-reference pages after the site receives a completed TCF consent signal. If a consent platform is unavailable or has not completed its signal, the site does not request ads. In regions where Google requires a certified consent platform, the publisher must configure an eligible Google-certified CMP. Available advertising personalization options depend on your choices and location.</p>
+                <p>This privacy page does not request an advertisement. You can manage available advertising personalization settings at <a href="https://adssettings.google.com/" target="_blank" rel="noopener">Google Ad Settings</a>; changing those settings may not disable all advertising.</p>
                 <p>Disabling cookies or using an ad blocker may affect advertising, but it does not prevent you from using the wiki.</p>
             </section>
 

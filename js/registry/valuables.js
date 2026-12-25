@@ -16,7 +16,7 @@ const __MANIFEST_valuables = [
 window.__WANTED_LOADERS = window.__WANTED_LOADERS || [];
 window.__WANTED_LOADERS.push(loadScripts(__MANIFEST_valuables).then(() => {
   try {
-    const SEASONAL = new Set(['christmas', '4th-of-july', 'easter']);
+    const SEASONAL = new Set(['christmas', '4th-of-july', 'easter', 'halloween']);
 
     window.VALUABLES_DATA = __MANIFEST_valuables.flatMap(path => {
       const filename = path.split('/').pop().replace('.js', '');

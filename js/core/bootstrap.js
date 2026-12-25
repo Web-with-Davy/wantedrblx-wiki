@@ -3,6 +3,7 @@
     "js/tabs/home.js",
     "js/tabs/privacy.js",
     "js/core/renderer.js",
+    "js/core/item-indexability.js",
     "js/core/item-page.js",
     "js/core/ui.js",
     "js/features/settings.js",

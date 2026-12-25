@@ -1,6 +1,6 @@
 window.EVENT_HALLOWEEN_2026 = [
   {
-    title: "Halloween 2026",
+    title: "Halloween 2026 (Past Event)",
     id: "halloween-2026",
     description: "The first annual Halloween event in Wanted! Mutants have taken over the map and need to be defeated.",
     date: "October 2026",

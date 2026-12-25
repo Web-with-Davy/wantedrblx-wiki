@@ -5,8 +5,7 @@ const SITE = 'https://wantedrblx.com';
 const root = path.resolve(__dirname, '..');
 const sitemapPath = path.join(root, 'sitemap.xml');
 const items = JSON.parse(fs.readFileSync(path.join(root, 'items-data.json'), 'utf8'));
-const { getDuplicateMissionDescriptionIds } = require('./item-indexability.js');
-const duplicateMissionIds = getDuplicateMissionDescriptionIds(items.missions);
+const { isIndexableItemContent } = require('./item-indexability.js');
 
 const sections = [
   ['/', 'weekly', '1.0'],
@@ -48,16 +47,10 @@ function urlEntry(url, changefreq, priority) {
   return `    <url>\n        <loc>${escapeXml(SITE + url)}</loc>\n        <changefreq>${changefreq}</changefreq>\n        <priority>${priority}</priority>\n    </url>`;
 }
 
-function hasUsefulItemContent(item) {
-  const description = String(item.d || '').trim();
-  return description.length >= 60 && !/^(unknown|\?|tbd|coming soon)$/i.test(description);
-}
-
 const entries = sections.map(([url, changefreq, priority]) => urlEntry(url, changefreq, priority));
 for (const [category, categoryItems] of Object.entries(items)) {
   for (const [id, item] of Object.entries(categoryItems)) {
-    if (!hasUsefulItemContent(item)) continue;
-    if (category === 'missions' && duplicateMissionIds.has(id)) continue;
+    if (!isIndexableItemContent(item)) continue;
     entries.push(urlEntry(`/item/${encodeURIComponent(category)}/${encodeURIComponent(id)}/`, 'monthly', '0.6'));
   }
 }

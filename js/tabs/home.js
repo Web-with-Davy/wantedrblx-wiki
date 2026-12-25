@@ -635,7 +635,28 @@ function renderHome() {
     `;
 }
 
+function hasCompletedAdConsent() {
+    if (window.__WANTED_TCF_CONSENT_READY) return true;
+    if (typeof window.__tcfapi !== 'function') return false;
+
+    if (!window.__WANTED_TCF_CONSENT_LISTENER) {
+        window.__WANTED_TCF_CONSENT_LISTENER = true;
+        window.__tcfapi('addEventListener', 2, (tcData, success) => {
+            if (!success || !tcData) return;
+            if (!['tcloaded', 'useractioncomplete'].includes(tcData.eventStatus)) return;
+            if (typeof tcData.gdprApplies !== 'boolean') return;
+            if (tcData.gdprApplies && !tcData.tcString) return;
+
+            window.__WANTED_TCF_CONSENT_READY = true;
+            if (window.__WANTED_ADS_PAGE) initAdSense(window.__WANTED_ADS_PAGE);
+        });
+    }
+
+    return false;
+}
+
 function initAdSense(page) {
+    window.__WANTED_ADS_PAGE = page;
     const adEligiblePages = new Set([
         'valuables', 'weapons', 'vehicles', 'gun-crates',
         'missions', 'npcs', 'tips-and-tricks'
@@ -649,6 +670,7 @@ function initAdSense(page) {
         adBox.hidden = !shouldShowAds;
     });
     if (!shouldShowAds) return;
+    if (!hasCompletedAdConsent()) return;
 
     const config = window.ADSENSE_CONFIG || {};
     const ads = [...document.querySelectorAll('.wiki-ad ins.adsbygoogle')];

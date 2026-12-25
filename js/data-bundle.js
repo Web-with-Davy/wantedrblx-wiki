@@ -296,7 +296,7 @@ window.EVENT_EASTER_2026 = [
 /* --- js/data/events/halloween-2026.js --- */
 window.EVENT_HALLOWEEN_2026 = [
   {
-    title: "Halloween 2026",
+    title: "Halloween 2026 (Past Event)",
     id: "halloween-2026",
     description: "The first annual Halloween event in Wanted! Mutants have taken over the map and need to be defeated.",
     date: "October 2026",
@@ -310,7 +310,7 @@ window.EVENT_HALLOWEEN_2026 = [
 /* --- js/data/events/july-4th-2026.js --- */
 window.EVENT_JULY_4TH_2026 = [
   {
-    title: "4th of July 2026",
+    title: "4th of July 2026 (Past Event)",
     id: "july-4th-2026",
     description: "The first annual 4th of July event in Wanted!",
     date: "July 2026",
