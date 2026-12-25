@@ -334,7 +334,6 @@ function buildGuidesIndex() {
   <article class="guide-article">
     <nav class="guide-breadcrumb" aria-label="Breadcrumb"><a href="./">Home</a> / <span>Guides</span></nav>
     <h1>Wanted Wiki Guides</h1>
-    <p>Reference breakdowns built directly from the wiki's current game data. Every table updates automatically when vehicle, weapon, crate, or upgrade records change.</p>
     <div class="guide-cards">
       <a class="guide-card" href="guides/starter-vehicles/">
         <h2>Buyable Vehicles by Budget</h2>
