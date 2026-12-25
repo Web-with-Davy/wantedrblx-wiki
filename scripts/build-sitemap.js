@@ -5,6 +5,8 @@ const SITE = 'https://wantedrblx.com';
 const root = path.resolve(__dirname, '..');
 const sitemapPath = path.join(root, 'sitemap.xml');
 const items = JSON.parse(fs.readFileSync(path.join(root, 'items-data.json'), 'utf8'));
+const { getDuplicateMissionDescriptionIds } = require('./item-indexability.js');
+const duplicateMissionIds = getDuplicateMissionDescriptionIds(items.missions);
 
 const sections = [
   ['/', 'weekly', '1.0'],
@@ -55,6 +57,7 @@ const entries = sections.map(([url, changefreq, priority]) => urlEntry(url, chan
 for (const [category, categoryItems] of Object.entries(items)) {
   for (const [id, item] of Object.entries(categoryItems)) {
     if (!hasUsefulItemContent(item)) continue;
+    if (category === 'missions' && duplicateMissionIds.has(id)) continue;
     entries.push(urlEntry(`/item/${encodeURIComponent(category)}/${encodeURIComponent(id)}/`, 'monthly', '0.6'));
   }
 }

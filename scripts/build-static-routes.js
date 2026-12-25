@@ -9,6 +9,7 @@ const templatePath = path.join(root, 'index.html');
 const itemDataPath = path.join(root, 'items-data.json');
 const categoryGuides = require('../js/data/category-guides.js');
 const { parseUpgradeSubcategories } = require('./build-guides.js');
+const { getDuplicateMissionDescriptionIds } = require('./item-indexability.js');
 const site = 'https://wantedrblx.com';
 
 const routes = [
@@ -349,7 +350,7 @@ function makeItemStaticContent(category, item, contextHtml = '') {
   return `<article class="ip-wrap">${breadcrumbs}<header class="ip-hero sidebar-box"><div class="ip-hero-img-wrap"><img class="ip-hero-img" src="${escapeHtml(image)}" alt="${escapeHtml(item.n)}" width="320" height="320" fetchpriority="high"></div><div class="ip-hero-info"><h1 class="ip-title">${escapeHtml(item.n)}</h1></div></header><div class="ip-body">${description ? `<p>${escapeHtml(description)}</p>` : ''}</div>${details}${contextHtml}<p class="ip-data-note">Details are community-maintained records and may change with game updates. Check current values in-game.</p></article>`;
 }
 
-function buildItemRoute(template, category, id, item, itemData = {}, upgradesByType = new Map()) {
+function buildItemRoute(template, category, id, item, itemData = {}, upgradesByType = new Map(), duplicateMissionIds = new Set()) {
   const canonical = `${site}/item/${encodeURIComponent(category)}/${encodeURIComponent(id)}/`;
   const title = `${item.n} - Wanted Wiki`;
   const stats = Object.entries(item.s || {})
@@ -360,7 +361,8 @@ function buildItemRoute(template, category, id, item, itemData = {}, upgradesByT
   const description = String(item.d || '').trim()
     || `${item.n} details for Roblox Wanted${stats.length ? `: ${stats.join('; ')}` : ''}.`;
   const image = item.i || `${site}/images/logo.webp`;
-  const indexable = hasIndexableItemContent(item);
+  const indexable = hasIndexableItemContent(item)
+    && !(category === 'missions' && duplicateMissionIds.has(id));
   const robots = indexable ? 'index, follow' : 'noindex, follow';
   const contextHtml = makeItemContextSection(category, id, item, itemData, upgradesByType);
   let html = template
@@ -455,13 +457,14 @@ function run() {
     fs.writeFileSync(path.join(outputDir, 'index.html'), buildRoute(template, route, itemData, bundleWindow, policyRenderers), 'utf8');
   }
   const upgradesByType = new Map(parseUpgradeSubcategories().map(sc => [sc.name, sc]));
+  const duplicateMissionIds = getDuplicateMissionDescriptionIds(itemData.missions);
   let itemPages = 0;
   for (const [category, categoryItems] of Object.entries(itemData)) {
     for (const [id, item] of Object.entries(categoryItems)) {
       if (!/^[a-z0-9-]+$/i.test(id)) continue;
       const outputDir = path.join(root, 'item', category, id);
       fs.mkdirSync(outputDir, { recursive: true });
-      fs.writeFileSync(path.join(outputDir, 'index.html'), buildItemRoute(template, category, id, item, itemData, upgradesByType), 'utf8');
+      fs.writeFileSync(path.join(outputDir, 'index.html'), buildItemRoute(template, category, id, item, itemData, upgradesByType, duplicateMissionIds), 'utf8');
       itemPages++;
     }
   }

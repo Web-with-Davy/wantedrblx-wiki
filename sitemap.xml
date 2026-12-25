@@ -331,11 +331,6 @@
         <priority>0.6</priority>
     </url>
     <url>
-        <loc>https://wantedrblx.com/item/missions/bang-and-clear-2/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.6</priority>
-    </url>
-    <url>
         <loc>https://wantedrblx.com/item/missions/bulletproof/</loc>
         <changefreq>monthly</changefreq>
         <priority>0.6</priority>
@@ -386,16 +381,6 @@
         <priority>0.6</priority>
     </url>
     <url>
-        <loc>https://wantedrblx.com/item/missions/first-responder-2/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.6</priority>
-    </url>
-    <url>
-        <loc>https://wantedrblx.com/item/missions/first-responder-3/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.6</priority>
-    </url>
-    <url>
         <loc>https://wantedrblx.com/item/missions/hot-pursuit/</loc>
         <changefreq>monthly</changefreq>
         <priority>0.6</priority>
@@ -407,11 +392,6 @@
     </url>
     <url>
         <loc>https://wantedrblx.com/item/missions/loss-prevention/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.6</priority>
-    </url>
-    <url>
-        <loc>https://wantedrblx.com/item/missions/loss-prevention-2/</loc>
         <changefreq>monthly</changefreq>
         <priority>0.6</priority>
     </url>
@@ -436,42 +416,12 @@
         <priority>0.6</priority>
     </url>
     <url>
-        <loc>https://wantedrblx.com/item/missions/on-patrol-2/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.6</priority>
-    </url>
-    <url>
-        <loc>https://wantedrblx.com/item/missions/on-patrol-3/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.6</priority>
-    </url>
-    <url>
-        <loc>https://wantedrblx.com/item/missions/on-patrol-7/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.6</priority>
-    </url>
-    <url>
         <loc>https://wantedrblx.com/item/missions/police-sharpshooter/</loc>
         <changefreq>monthly</changefreq>
         <priority>0.6</priority>
     </url>
     <url>
         <loc>https://wantedrblx.com/item/missions/public-relations-1/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.6</priority>
-    </url>
-    <url>
-        <loc>https://wantedrblx.com/item/missions/public-relations-2/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.6</priority>
-    </url>
-    <url>
-        <loc>https://wantedrblx.com/item/missions/public-relations-3/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.6</priority>
-    </url>
-    <url>
-        <loc>https://wantedrblx.com/item/missions/public-relations-4/</loc>
         <changefreq>monthly</changefreq>
         <priority>0.6</priority>
     </url>
@@ -581,16 +531,6 @@
         <priority>0.6</priority>
     </url>
     <url>
-        <loc>https://wantedrblx.com/item/missions/the-egg-hunt-2/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.6</priority>
-    </url>
-    <url>
-        <loc>https://wantedrblx.com/item/missions/the-egg-hunt-3/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.6</priority>
-    </url>
-    <url>
         <loc>https://wantedrblx.com/item/missions/artisan/</loc>
         <changefreq>monthly</changefreq>
         <priority>0.6</priority>
@@ -661,17 +601,7 @@
         <priority>0.6</priority>
     </url>
     <url>
-        <loc>https://wantedrblx.com/item/missions/lab-smuggler-2/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.6</priority>
-    </url>
-    <url>
         <loc>https://wantedrblx.com/item/missions/restore-power/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.6</priority>
-    </url>
-    <url>
-        <loc>https://wantedrblx.com/item/missions/restore-power-2/</loc>
         <changefreq>monthly</changefreq>
         <priority>0.6</priority>
     </url>
@@ -697,21 +627,6 @@
     </url>
     <url>
         <loc>https://wantedrblx.com/item/missions/contraband/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.6</priority>
-    </url>
-    <url>
-        <loc>https://wantedrblx.com/item/missions/contraband-2/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.6</priority>
-    </url>
-    <url>
-        <loc>https://wantedrblx.com/item/missions/contraband-3/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.6</priority>
-    </url>
-    <url>
-        <loc>https://wantedrblx.com/item/missions/contraband-4/</loc>
         <changefreq>monthly</changefreq>
         <priority>0.6</priority>
     </url>
@@ -772,26 +687,6 @@
     </url>
     <url>
         <loc>https://wantedrblx.com/item/missions/gem-collector/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.6</priority>
-    </url>
-    <url>
-        <loc>https://wantedrblx.com/item/missions/gem-collector-2/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.6</priority>
-    </url>
-    <url>
-        <loc>https://wantedrblx.com/item/missions/gem-collector-3/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.6</priority>
-    </url>
-    <url>
-        <loc>https://wantedrblx.com/item/missions/gem-collector-4/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.6</priority>
-    </url>
-    <url>
-        <loc>https://wantedrblx.com/item/missions/gem-collector-5/</loc>
         <changefreq>monthly</changefreq>
         <priority>0.6</priority>
     </url>
@@ -1002,11 +897,6 @@
     </url>
     <url>
         <loc>https://wantedrblx.com/item/missions/weapons-cache/</loc>
-        <changefreq>monthly</changefreq>
-        <priority>0.6</priority>
-    </url>
-    <url>
-        <loc>https://wantedrblx.com/item/missions/weapons-cache-2/</loc>
         <changefreq>monthly</changefreq>
         <priority>0.6</priority>
     </url>
