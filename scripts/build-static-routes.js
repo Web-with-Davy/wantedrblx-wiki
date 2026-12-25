@@ -325,18 +325,63 @@ function makeItemContextSection(category, id, item, itemData = {}, upgradesByTyp
         return `<li><a href="/item/missions/${encodeURIComponent(peerId)}/">${escapeHtml(peer.n)}</a>${escapeHtml(diff)}</li>`;
       }).join('')}</ul>`);
     }
+    const seriesMatch = String(item.n || '').match(/^(.*?)\s*-\s*Part\s+(\d+)$/i);
+    if (seriesMatch) {
+      const seriesName = seriesMatch[1].trim();
+      const currentPart = Number(seriesMatch[2]);
+      const series = Object.entries(itemData.missions || {}).map(([peerId, peer]) => {
+        const peerMatch = String(peer.n || '').match(/^(.*?)\s*-\s*Part\s+(\d+)$/i);
+        return peerMatch && peerMatch[1].trim().toLowerCase() === seriesName.toLowerCase()
+          ? { id: peerId, item: peer, part: Number(peerMatch[2]) }
+          : null;
+      }).filter(Boolean).sort((a, b) => a.part - b.part);
+      if (series.length > 1) {
+        blocks.push(`<h3>${escapeHtml(seriesName)} sequence</h3><p>This is Part ${currentPart} of ${series.length}. Compare each stage's recorded reward and requirement before choosing where to continue.</p><ol>${series.map(stage => `<li><a href="/item/missions/${encodeURIComponent(stage.id)}/">Part ${stage.part}</a>${stage.item.s?.Reward ? ` — ${escapeHtml(stage.item.s.Reward)}` : ''}</li>`).join('')}</ol>`);
+      }
+    }
+  } else if (category === 'valuables') {
+    const price = Number(item.s?.Price);
+    const weight = Number(item.s?.Weight);
+    const subcategory = String(item.s?.Category || '').trim();
+    const comparable = Object.values(itemData.valuables || {}).filter(value => {
+      const peerPrice = Number(value.s?.Price);
+      const peerWeight = Number(value.s?.Weight);
+      return Number.isFinite(peerPrice) && peerPrice > 0
+        && Number.isFinite(peerWeight) && peerWeight > 0
+        && (!subcategory || value.s?.Category === subcategory);
+    });
+    if (Number.isFinite(price) && price > 0 && Number.isFinite(weight) && weight > 0 && comparable.length) {
+      const valuePerKg = price / weight;
+      const rank = 1 + comparable.filter(value => Number(value.s.Price) / Number(value.s.Weight) > valuePerKg).length;
+      const categoryName = subcategory || 'valuables';
+      blocks.push(`<h3>Carry-value comparison</h3><p>The recorded price of ${escapeHtml(formatCash(price))} over ${escapeHtml(weight)} kg equals ${escapeHtml(formatCash(Math.round(valuePerKg)))} per kg. That ranks ${rank} of ${comparable.length} ${escapeHtml(categoryName)} records with both price and weight available. This comparison uses listed values only; it does not account for availability, route risk, or contract bonuses.</p><p><a href="/guides/">See the wiki's comparison guides</a></p>`);
+    }
   }
 
   if (!blocks.length) return '';
   return `<section class="ip-body" aria-labelledby="item-related-title"><h2 id="item-related-title">Related wiki data</h2>${blocks.join('')}</section>`;
 }
 
+function makeItemProvenanceNote(item) {
+  const provenance = item.p || {};
+  const source = provenance.source
+    ? `Source: ${escapeHtml(provenance.source)}`
+    : 'Source: community-maintained wiki record; item-specific source not recorded';
+  const verifiedAt = provenance.verifiedAt
+    ? `Last verified: ${escapeHtml(provenance.verifiedAt)}`
+    : 'Last verified: date not recorded';
+  const verifiedBy = provenance.verifiedBy ? ` by ${escapeHtml(provenance.verifiedBy)}` : '';
+  return `<p class="ip-data-note">${source}. ${verifiedAt}${verifiedBy}. <a href="/contact/">Report a correction</a>.</p>`;
+}
+
 function makeItemStaticContent(category, item, contextHtml = '') {
   const categoryRoute = routes.find(route => route.path === category);
   const categoryLabel = categoryRoute ? categoryRoute.title.split(' - ')[0] : category;
   const description = String(item.d || '').trim();
+  const objective = String(item.s?.['How to Complete'] || '').trim();
+  const tips = String(item.s?.['Tips and Info'] || '').trim();
   const stats = Object.entries(item.s || {})
-    .filter(([, value]) => ['string', 'number'].includes(typeof value) && String(value).trim())
+    .filter(([label, value]) => label !== 'How to Complete' && label !== 'Tips and Info' && ['string', 'number'].includes(typeof value) && String(value).trim())
     .filter(([, value]) => !['?', '? - ?', 'Unknown', 'Nowhere'].includes(String(value).trim()))
     .map(([label, value]) => `<div class="val-stat"><dt class="val-stat-label">${escapeHtml(label)}</dt><dd class="val-stat-value">${escapeHtml(value)}</dd></div>`)
     .join('');
@@ -345,8 +390,14 @@ function makeItemStaticContent(category, item, contextHtml = '') {
   const details = stats
     ? `<section class="ip-body" aria-labelledby="item-details-title"><h2 id="item-details-title">Recorded details</h2><dl>${stats}</dl></section>`
     : '';
+  const objectiveSection = objective
+    ? `<section class="ip-body" aria-labelledby="item-objective-title"><h2 id="item-objective-title">How to Complete</h2><p>${escapeHtml(objective)}</p></section>`
+    : '';
+  const tipsSection = tips
+    ? `<section class="ip-body" aria-labelledby="item-tips-title"><h2 id="item-tips-title">Tips and Info</h2><p>${escapeHtml(tips)}</p></section>`
+    : '';
 
-  return `<article class="ip-wrap">${breadcrumbs}<header class="ip-hero sidebar-box"><div class="ip-hero-img-wrap"><img class="ip-hero-img" src="${escapeHtml(image)}" alt="${escapeHtml(item.n)}" width="320" height="320" fetchpriority="high"></div><div class="ip-hero-info"><h1 class="ip-title">${escapeHtml(item.n)}</h1></div></header><div class="ip-body">${description ? `<p>${escapeHtml(description)}</p>` : ''}</div>${details}${contextHtml}<p class="ip-data-note">Details are community-maintained records and may change with game updates. Check current values in-game.</p></article>`;
+  return `<article class="ip-wrap">${breadcrumbs}<header class="ip-hero sidebar-box"><div class="ip-hero-img-wrap"><img class="ip-hero-img" src="${escapeHtml(image)}" alt="${escapeHtml(item.n)}" width="320" height="320" fetchpriority="high"></div><div class="ip-hero-info"><h1 class="ip-title">${escapeHtml(item.n)}</h1></div></header><div class="ip-body">${description ? `<p>${escapeHtml(description)}</p>` : ''}</div>${objectiveSection}${details}${tipsSection}${contextHtml}${makeItemProvenanceNote(item)}</article>`;
 }
 
 function buildItemRoute(template, category, id, item, itemData = {}, upgradesByType = new Map()) {

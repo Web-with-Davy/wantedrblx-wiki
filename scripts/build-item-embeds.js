@@ -59,6 +59,7 @@ function run() {
           Category: item.category || item.missionType,
           Obtaining: item.obtaining,
           Location: item.location || item.commonLocation,
+          Weight: item.weight,
           Difficulty: item.difficulty,
           Team: item.team,
           Rarity: item.rarity,
@@ -73,6 +74,13 @@ function run() {
           'Cash limit': item.cashLimit,
           'Ammo price': item.ammoPrice,
           Requirement: item.requirement,
+          'How to Complete': item.howToComplete,
+          'Tips and Info': Array.isArray(item.tipsAndInfo)
+            ? item.tipsAndInfo.map(tip => typeof tip === 'string' ? tip : JSON.stringify(tip)).join(' · ')
+            : item.tipsAndInfo,
+          Date: item.date,
+          Type: item.type,
+          Features: Array.isArray(item.features) ? item.features.join('; ') : item.features,
           Reward: Array.isArray(item.rewards) ? item.rewards.join(', ') : item.rewards,
           ...stats,
         };
@@ -81,12 +89,20 @@ function run() {
           && String(value).trim()
           && !['?', '? - ?', 'Unknown', 'Nowhere'].includes(String(value).trim())
         ));
-        itemsData[cat][slug] = {
+        const record = {
           n: name,
           d: typeof item.description === 'string' && item.description.trim() ? item.description.trim() : null,
           i: `${SITE}/images/${folder}/${slug}.webp`,
           s: detailStats
         };
+        const provenance = item.provenance && typeof item.provenance === 'object' ? item.provenance : {};
+        const source = item.source || provenance.source;
+        const verifiedAt = item.verifiedAt || provenance.verifiedAt;
+        const verifiedBy = item.verifiedBy || provenance.verifiedBy;
+        if (source || verifiedAt || verifiedBy) {
+          record.p = { source: source || null, verifiedAt: verifiedAt || null, verifiedBy: verifiedBy || null };
+        }
+        itemsData[cat][slug] = record;
       });
     };
 

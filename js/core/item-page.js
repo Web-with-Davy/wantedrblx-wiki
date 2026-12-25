@@ -198,6 +198,21 @@ function _descBlock(text) {
   return `<div class="ip-desc-block sidebar-box">${text}</div>`;
 }
 
+function _itemProvenanceNote(item) {
+  const provenance = item.provenance || {};
+  const source = provenance.source || item.source;
+  const verifiedAt = provenance.verifiedAt || item.verifiedAt;
+  const verifiedBy = provenance.verifiedBy || item.verifiedBy;
+  const sourceText = source
+    ? `Source: ${source}`
+    : 'Source: community-maintained wiki record; item-specific source not recorded';
+  const verificationText = verifiedAt
+    ? `Last verified: ${verifiedAt}${verifiedBy ? ` by ${verifiedBy}` : ''}`
+    : 'Last verified: date not recorded';
+
+  return `<p class="ip-data-note">${sourceText}. ${verificationText}. <a href="/contact/" data-page="contact">Report a correction</a>.</p>`;
+}
+
 function getPrinterYieldStats(printerStats) {
   if (!printerStats?.cashOutcomes?.length || !printerStats?.printOutcomes?.length) return null;
   const cashChanceTotal = printerStats.cashOutcomes.reduce((total, outcome) => total + outcome.chance, 0);
@@ -1196,6 +1211,34 @@ function renderNPCDetails(item) {
   `;
 }
 
+function _missionSequenceContext(item) {
+  const name = item.name || item.title || '';
+  const match = name.match(/^(.*?)\s*-\s*Part\s+(\d+)$/i);
+  if (!match) return '';
+
+  const seriesName = match[1].trim();
+  const currentPart = Number(match[2]);
+  const parts = ITEM_PAGE_REGISTRY.missions.getData().map(mission => {
+    const missionName = mission.name || mission.title || '';
+    const partMatch = missionName.match(/^(.*?)\s*-\s*Part\s+(\d+)$/i);
+    if (!partMatch || partMatch[1].trim().toLowerCase() !== seriesName.toLowerCase()) return null;
+    return { mission, part: Number(partMatch[2]), name: missionName };
+  }).filter(Boolean).sort((a, b) => a.part - b.part);
+
+  if (parts.length < 2) return '';
+
+  const list = parts.map(({ mission, part, name: partName }) => {
+    const id = mission.id || _ipSlug(partName);
+    const rewards = (mission.rewards || []).map(reward => {
+      if (typeof reward === 'string') return reward;
+      return [reward.amount, reward.currency || reward.type].filter(Boolean).join(' ');
+    }).filter(Boolean).join(', ');
+    return `<li><a href="/item/missions/${encodeURIComponent(id)}/">Part ${part}</a>${rewards ? ` — ${rewards}` : ''}</li>`;
+  }).join('');
+
+  return _section('📚 Mission sequence', `<p>This is Part ${currentPart} of ${parts.length} in the ${seriesName} sequence. Compare the recorded rewards and requirements across stages.</p><ol>${list}</ol>`);
+}
+
 function renderMissionDetails(item) {
   const f = typeof formatReward === 'function' ? formatReward : (r => JSON.stringify(r));
   const rewardStr = (item.rewards || []).map(f).join(', ');
@@ -1221,6 +1264,7 @@ function renderMissionDetails(item) {
     ${_section('📊 Mission Info', statsHtml)}
     ${item.howToComplete ? _section('📋 How to Complete', howToHtml) : ''}
     ${tipsHtml ? _section('💡 Tips & Info', tipsHtml) : ''}
+    ${_missionSequenceContext(item)}
   `;
 }
 
@@ -1228,6 +1272,20 @@ function renderValuableDetails(item) {
   const f = typeof formatPrice === 'function' ? formatPrice : (v => v);
   const perKg = (item.weight > 0 && typeof item.price === 'number')
     ? `${Math.round(item.price / item.weight).toLocaleString()} $/kg` : null;
+  const category = String(item.category || '').trim();
+  const comparable = ITEM_PAGE_REGISTRY.valuables.getData().filter(peer =>
+    (!category || peer.category === category)
+    && typeof peer.price === 'number' && peer.price > 0
+    && typeof peer.weight === 'number' && peer.weight > 0
+  );
+  const currentValuePerKg = item.price > 0 && item.weight > 0 ? item.price / item.weight : null;
+  const rank = currentValuePerKg == null
+    ? null
+    : 1 + comparable.filter(peer => peer.price / peer.weight > currentValuePerKg).length;
+  const comparisonHtml = rank == null || !comparable.length ? '' : _section(
+    '📈 Carry-value comparison',
+    `<p>Among ${comparable.length} recorded ${category || 'valuable'} entries with price and weight available, this ranks ${rank} of ${comparable.length} by listed value per kg. The calculation is listed sell price divided by recorded weight; it does not account for availability, route risk, or contract bonuses.</p>`
+  );
 
   const statsHtml = [
     _stat('Category', item.category),
@@ -1242,6 +1300,7 @@ function renderValuableDetails(item) {
   return `
     ${_descBlock(item.description)}
     ${_section('📊 Info', statsHtml)}
+    ${comparisonHtml}
   `;
 }
 
@@ -1406,6 +1465,7 @@ function _renderItemPage(category, id, back) {
         <div class="ip-body">
           ${detailHtml || '<p class="ip-empty">No additional details available.</p>'}
         </div>
+        ${_itemProvenanceNote(item)}
 
       </div>
     `;

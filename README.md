@@ -32,6 +32,10 @@ Rules:
 - Generated folders such as `js/data-bundle.js`, `js/data-bundles/`, registry manifests, static routes, and sitemap files must not be edited manually.
 - Add or move a source record, then run `./build-bundle.sh` to refresh registries and generated files.
 
+## Record Provenance
+
+Source records may include a `provenance` object with `source`, `verifiedAt`, and `verifiedBy` fields. Add these only when the record has actually been checked in-game; use an ISO date for `verifiedAt` and do not infer verification dates from file or commit timestamps. Detail pages display the available provenance and clearly label missing verification dates.
+
 ## 🤝 How You Can Help
 We are always looking for dedicated players and contributors to help us keep the information up to date! If you have knowledge about the game, data on items, or want to help with formatting, here is how you can get involved:
 
