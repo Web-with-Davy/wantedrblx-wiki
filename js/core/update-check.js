@@ -5,7 +5,6 @@
     const RELOAD_PARAM = '__wanted_version';
     const RELOAD_ATTEMPT_KEY = '__wanted_reload_attempt';
     const CHECK_INTERVAL_MS = 60_000;
-    const RETRY_INTERVAL_MS = 60_000;
     const UPDATE_COUNTDOWN_MS = 10_000;
     let reloadStarted = false;
     let countdownTimer = null;
@@ -22,6 +21,9 @@
         strippedParam = true;
     }
     if (strippedParam) {
+        if (/\/index\.html$/i.test(currentUrl.pathname)) {
+            currentUrl.pathname = currentUrl.pathname.replace(/index\.html$/i, '');
+        }
         window.history.replaceState({}, document.title, `${currentUrl.pathname}${currentUrl.search}${currentUrl.hash}`);
     }
 
@@ -62,12 +64,10 @@
         return null;
     }
 
-    function wasReloadAttemptedRecently(serverVersion) {
+    function wasReloadAttemptedForVersion(serverVersion) {
         try {
             const attempt = JSON.parse(sessionStorage.getItem(RELOAD_ATTEMPT_KEY) || 'null');
-            return attempt?.version === serverVersion
-                && Number.isFinite(attempt?.time)
-                && Date.now() - attempt.time < RETRY_INTERVAL_MS;
+            return attempt?.version === serverVersion;
         } catch (_) {
             return false;
         }
@@ -130,6 +130,11 @@
             navigationStarted = true;
             if (countdownTimer !== null) window.clearTimeout(countdownTimer);
             const reloadUrl = new URL(window.location.href);
+            if (!/\/index\.html$/i.test(reloadUrl.pathname)) {
+                reloadUrl.pathname = reloadUrl.pathname.endsWith('/')
+                    ? `${reloadUrl.pathname}index.html`
+                    : `${reloadUrl.pathname}/index.html`;
+            }
             reloadUrl.searchParams.set(RELOAD_PARAM, `${serverVersion}-${Date.now()}`);
             reloadUrl.searchParams.set('__v', serverVersion);
             window.location.replace(reloadUrl.href);
@@ -179,9 +184,8 @@
                 return;
             }
 
-            // Retry a mismatched deployment once a minute if the CDN or HTML cache is stale.
-            // This avoids permanent suppression after a reload reaches old HTML.
-            if (wasReloadAttemptedRecently(serverVersion)) return;
+            // Avoid repeating a failed refresh notice for the same published version.
+            if (wasReloadAttemptedForVersion(serverVersion)) return;
 
             reloadStarted = true;
             try {
