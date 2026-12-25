@@ -101,8 +101,6 @@ function renderGuidePage(template, { relPath, baseHref, title, description, body
   html = replaceStaticHero(html, bodyHtml);
   html = html.replace(/js\/data-bundle\.js/g, 'js/data-bundles/shared.js');
   if (!includeAds) html = stripTrailingAds(html);
-  // Prevent the SPA home renderer from overwriting standalone guide pages on load.
-  html = html.replace(/<script defer src="js\/core\/bootstrap\.js[^>]*><\/script>/, '');
   return html;
 }
 

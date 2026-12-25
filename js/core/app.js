@@ -387,6 +387,12 @@ function initApp() {
         initGarage((skipped) => {
             window.audioUnlocked = true;
 
+            const currentPath = getRoutePath();
+            if (/^guides(?:\/|$)/i.test(currentPath)) {
+                if (!skipped) playBGM();
+                return;
+            }
+
             if (typeof _handleItemPagePath === 'function' && _handleItemPagePath()) {
                 if (!skipped) playBGM();
                 return;
